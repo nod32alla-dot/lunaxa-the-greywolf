@@ -52,7 +52,12 @@ jobs:
         run: node tools-check.cjs
 
       - name: Build Windows installer and portable executable
-        run: npm run dist:win
+        shell: pwsh
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw "Vite production build failed." }
+          npx electron-builder --win nsis portable --publish never
+          if ($LASTEXITCODE -ne 0) { throw "Electron Builder packaging failed." }
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4

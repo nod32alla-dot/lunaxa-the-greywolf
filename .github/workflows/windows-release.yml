@@ -68,7 +68,10 @@ jobs:
           git apply stage2.patch
           if ($LASTEXITCODE -ne 0) { throw "Could not apply Stage 2 sprite integration." }
           New-Item -ItemType Directory -Force "public/assets/sprites" | Out-Null
-          Copy-Item "art/sprites/*.png" "public/assets/sprites/" -Force
+          $rayBytes = [Convert]::FromBase64String((Get-Content "art/sprites/ray-walk.png.b64" -Raw).Trim())
+          [System.IO.File]::WriteAllBytes("public/assets/sprites/ray-walk.png", $rayBytes)
+          $wolfBytes = [Convert]::FromBase64String((Get-Content "art/sprites/frostfang-walk.png.b64" -Raw).Trim())
+          [System.IO.File]::WriteAllBytes("public/assets/sprites/frostfang-walk.png", $wolfBytes)
 
       - name: Verify required project files
         shell: pwsh

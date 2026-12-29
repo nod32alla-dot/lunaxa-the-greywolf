@@ -56,6 +56,19 @@ jobs:
             $source = $source.Remove($first, $needle.Length)
             [System.IO.File]::WriteAllText("src/main.ts", $source)
           }
+          $encoded2 = (Get-Content "art/stage2.patch.gz.b64" -Raw).Trim()
+          $compressed2 = [Convert]::FromBase64String($encoded2)
+          $inputStream2 = [System.IO.MemoryStream]::new($compressed2)
+          $gzip2 = [System.IO.Compression.GzipStream]::new($inputStream2, [System.IO.Compression.CompressionMode]::Decompress)
+          $outputStream2 = [System.IO.MemoryStream]::new()
+          $gzip2.CopyTo($outputStream2)
+          [System.IO.File]::WriteAllBytes("stage2.patch", $outputStream2.ToArray())
+          git apply --check stage2.patch
+          if ($LASTEXITCODE -ne 0) { throw "Stage 2 sprite integration patch did not apply cleanly." }
+          git apply stage2.patch
+          if ($LASTEXITCODE -ne 0) { throw "Could not apply Stage 2 sprite integration." }
+          New-Item -ItemType Directory -Force "public/assets/sprites" | Out-Null
+          Copy-Item "art/sprites/*.png" "public/assets/sprites/" -Force
 
       - name: Verify required project files
         shell: pwsh
@@ -87,7 +100,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Lunaxa-Windows-${{ github.ref_name }}
+          name: Lunaxa-Windows-stage2-${{ github.run_number }}
           path: |
             release/*.exe
             release/*.blockmap

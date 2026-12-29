@@ -84,10 +84,39 @@ jobs:
           $docBytes = [Convert]::FromBase64String((Get-Content "art/ART_STAGE_3.md.b64" -Raw).Trim())
           [System.IO.File]::WriteAllBytes("docs/ART_STAGE_3.md", $docBytes)
 
+          $encoded4 = (Get-Content "art/stage4.patch.gz.b64" -Raw).Trim()
+          $compressed4 = [Convert]::FromBase64String($encoded4)
+          $inputStream4 = [System.IO.MemoryStream]::new($compressed4)
+          $gzip4 = [System.IO.Compression.GzipStream]::new($inputStream4, [System.IO.Compression.CompressionMode]::Decompress)
+          $outputStream4 = [System.IO.MemoryStream]::new()
+          $gzip4.CopyTo($outputStream4)
+          [System.IO.File]::WriteAllBytes("stage4.patch", $outputStream4.ToArray())
+          git apply --unidiff-zero --check stage4.patch
+          if ($LASTEXITCODE -ne 0) { throw "Stage 4 environment patch did not apply cleanly." }
+          git apply --unidiff-zero stage4.patch
+          if ($LASTEXITCODE -ne 0) { throw "Could not apply Stage 4 environment integration." }
+          New-Item -ItemType Directory -Force "docs" | Out-Null
+          @'
+          # Art Stage 4 — Northern Frontier environments
+
+          ## Delivered
+          - Added a cohesive 32px palette for grass, moss, dirt, stone, paths, water, flowers and autumn foliage.
+          - Added deterministic ground variation so the world no longer reads as one continuous flat grass surface.
+          - Added a textured pond surface with slow horizontal ripple motion.
+          - Refined forest tree silhouettes and canopy layering while preserving depth sorting.
+          - Kept Frosthollow buildings, eastern ruins, the watchtower, quest markers and gameplay interactions in place.
+
+          ## Visual direction
+          Original warm 16-bit pixel art with clear terrain readability, dark outlines and small texture clusters. Stardew Valley and Four Swords remain broad references, not copied assets.
+
+          ## Validation
+          The source checker verifies terrain textures, layered ground, animated water and tree texture integration alongside prior gameplay checks. This is source-level validation, not a full Windows runtime playtest.
+          '@ | Set-Content "docs/ART_STAGE_4.md" -Encoding utf8
+
       - name: Verify required project files
         shell: pwsh
         run: |
-          $required = @("package.json", "src/main.ts", "src/style.css", "electron/main.cjs", "tools-check.cjs", "public/assets/sprites/frosthollow-npcs.png")
+          $required = @("package.json", "src/main.ts", "src/style.css", "electron/main.cjs", "tools-check.cjs", "public/assets/sprites/frosthollow-npcs.png", "docs/ART_STAGE_4.md")
           foreach ($file in $required) {
             if (!(Test-Path $file)) { throw "Required project file is missing: $file" }
           }
@@ -114,7 +143,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Lunaxa-Windows-stage3-${{ github.run_number }}
+          name: Lunaxa-Windows-stage4-${{ github.run_number }}
           path: |
             release/*.exe
             release/*.blockmap

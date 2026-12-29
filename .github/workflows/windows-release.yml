@@ -17,24 +17,27 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Expand uploaded source archive if needed
+      - name: Expand uploaded source archive
         shell: pwsh
         run: |
-          $archive = "Lunaxa-The-Greywolf-Source.zip"
-          if (Test-Path $archive) {
-            Expand-Archive -Path $archive -DestinationPath "_lunaxa_source" -Force
-            $project = Join-Path (Get-Location) "_lunaxa_source/lunaxa-the-greywolf"
-            if (!(Test-Path (Join-Path $project "package.json"))) {
-              throw "The uploaded archive does not contain the expected lunaxa-the-greywolf project folder."
-            }
-            Copy-Item -Path (Join-Path $project "*") -Destination "." -Recurse -Force
+          $archives = @(Get-ChildItem -Path . -File -Filter "Lunaxa-The-Greywolf-Source*.zip")
+          if ($archives.Count -eq 0) {
+            throw "No Lunaxa-The-Greywolf-Source ZIP was found in the repository root."
           }
+          $archive = $archives | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          Expand-Archive -Path $archive.FullName -DestinationPath "_lunaxa_source" -Force
+          $project = Join-Path (Get-Location) "_lunaxa_source/lunaxa-the-greywolf"
+          if (!(Test-Path (Join-Path $project "package.json"))) {
+            throw "The uploaded archive does not contain the expected lunaxa-the-greywolf project folder."
+          }
+          Copy-Item -Path (Join-Path $project "*") -Destination "." -Recurse -Force
 
-      - name: Verify project source
+      - name: Verify required project files
         shell: pwsh
         run: |
-          if (!(Test-Path "package.json") -or !(Test-Path "src/main.ts")) {
-            throw "Project source is missing. Upload Lunaxa-The-Greywolf-Source.zip to the repository root."
+          $required = @("package.json", "src/main.ts", "src/style.css", "electron/main.cjs", "tools-check.cjs")
+          foreach ($file in $required) {
+            if (!(Test-Path $file)) { throw "Required project file is missing: $file" }
           }
 
       - name: Set up Node.js
@@ -43,7 +46,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Run source checks
         run: node tools-check.cjs

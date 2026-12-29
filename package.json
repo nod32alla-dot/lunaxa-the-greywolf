@@ -10,8 +10,8 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "check": "node tools-check.cjs",
-    "dist:win": "npm run build && electron-builder --win nsis portable",
-    "dist:dir": "npm run build && electron-builder --dir"
+    "dist:win": "npm run build && electron-builder --win nsis portable --publish never",
+    "dist:dir": "npm run build && electron-builder --dir --publish never"
   },
   "devDependencies": {
     "electron": "^35.0.0",

@@ -17,11 +17,24 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Expand uploaded source archive if needed
+        shell: pwsh
+        run: |
+          $archive = "Lunaxa-The-Greywolf-Source.zip"
+          if (Test-Path $archive) {
+            Expand-Archive -Path $archive -DestinationPath "_lunaxa_source" -Force
+            $project = Join-Path (Get-Location) "_lunaxa_source/lunaxa-the-greywolf"
+            if (!(Test-Path (Join-Path $project "package.json"))) {
+              throw "The uploaded archive does not contain the expected lunaxa-the-greywolf project folder."
+            }
+            Copy-Item -Path (Join-Path $project "*") -Destination "." -Recurse -Force
+          }
+
       - name: Verify project source
         shell: pwsh
         run: |
           if (!(Test-Path "package.json") -or !(Test-Path "src/main.ts")) {
-            throw "Project source is missing. Upload the complete Lunaxa source archive contents to the repository root first."
+            throw "Project source is missing. Upload Lunaxa-The-Greywolf-Source.zip to the repository root."
           }
 
       - name: Set up Node.js

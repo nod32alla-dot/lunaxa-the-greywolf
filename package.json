@@ -1,0 +1,42 @@
+{
+  "name": "lunaxa-the-greywolf",
+  "version": "0.1.0",
+  "description": "Lunaxa: The Greywolf - a top-down action RPG vertical slice",
+  "main": "electron/main.cjs",
+  "author": "Lunaxa Project",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "dist:win": "npm run build && electron-builder --win nsis portable",
+    "dist:dir": "npm run build && electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "build": {
+    "appId": "com.lunaxa.greywolf",
+    "productName": "Lunaxa - The Greywolf",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "asar": true,
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "Lunaxa-Greywolf-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": { "artifactName": "Lunaxa-Greywolf-${version}-Portable.${ext}" }
+  }
+}

@@ -34,7 +34,7 @@ jobs:
           }
           Copy-Item -Path (Join-Path $project "*") -Destination "." -Recurse -Force
 
-      - name: Apply the new pixel-art direction
+      - name: Apply visual redesign stages
         shell: pwsh
         run: |
           $encoded = (Get-Content "art/redesign.patch.gz.b64" -Raw).Trim()
@@ -48,6 +48,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Pixel-art patch did not apply cleanly." }
           git apply redesign.patch
           if ($LASTEXITCODE -ne 0) { throw "Could not apply the pixel-art redesign." }
+
           $encoded2 = (Get-Content "art/stage2.patch.gz.b64" -Raw).Trim()
           $compressed2 = [Convert]::FromBase64String($encoded2)
           $inputStream2 = [System.IO.MemoryStream]::new($compressed2)
@@ -59,16 +60,34 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Stage 2 sprite integration patch did not apply cleanly." }
           git apply --unidiff-zero stage2.patch
           if ($LASTEXITCODE -ne 0) { throw "Could not apply Stage 2 sprite integration." }
+
           New-Item -ItemType Directory -Force "public/assets/sprites" | Out-Null
           $rayBytes = [Convert]::FromBase64String((Get-Content "art/sprites/ray-walk.png.b64" -Raw).Trim())
           [System.IO.File]::WriteAllBytes("public/assets/sprites/ray-walk.png", $rayBytes)
           $wolfBytes = [Convert]::FromBase64String((Get-Content "art/sprites/frostfang-walk.png.b64" -Raw).Trim())
           [System.IO.File]::WriteAllBytes("public/assets/sprites/frostfang-walk.png", $wolfBytes)
 
+          $encoded3 = (Get-Content "art/stage3.patch.gz.b64" -Raw).Trim()
+          $compressed3 = [Convert]::FromBase64String($encoded3)
+          $inputStream3 = [System.IO.MemoryStream]::new($compressed3)
+          $gzip3 = [System.IO.Compression.GzipStream]::new($inputStream3, [System.IO.Compression.CompressionMode]::Decompress)
+          $outputStream3 = [System.IO.MemoryStream]::new()
+          $gzip3.CopyTo($outputStream3)
+          [System.IO.File]::WriteAllBytes("stage3.patch", $outputStream3.ToArray())
+          git apply --unidiff-zero --check stage3.patch
+          if ($LASTEXITCODE -ne 0) { throw "Stage 3 NPC integration patch did not apply cleanly." }
+          git apply --unidiff-zero stage3.patch
+          if ($LASTEXITCODE -ne 0) { throw "Could not apply Stage 3 NPC integration." }
+
+          $npcBytes = [Convert]::FromBase64String((Get-Content "art/sprites/frosthollow-npcs.png.b64" -Raw).Trim())
+          [System.IO.File]::WriteAllBytes("public/assets/sprites/frosthollow-npcs.png", $npcBytes)
+          $docBytes = [Convert]::FromBase64String((Get-Content "art/ART_STAGE_3.md.b64" -Raw).Trim())
+          [System.IO.File]::WriteAllBytes("docs/ART_STAGE_3.md", $docBytes)
+
       - name: Verify required project files
         shell: pwsh
         run: |
-          $required = @("package.json", "src/main.ts", "src/style.css", "electron/main.cjs", "tools-check.cjs")
+          $required = @("package.json", "src/main.ts", "src/style.css", "electron/main.cjs", "tools-check.cjs", "public/assets/sprites/frosthollow-npcs.png")
           foreach ($file in $required) {
             if (!(Test-Path $file)) { throw "Required project file is missing: $file" }
           }
@@ -95,7 +114,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Lunaxa-Windows-stage2-${{ github.run_number }}
+          name: Lunaxa-Windows-stage3-${{ github.run_number }}
           path: |
             release/*.exe
             release/*.blockmap

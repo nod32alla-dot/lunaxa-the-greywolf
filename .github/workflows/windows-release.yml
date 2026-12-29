@@ -113,10 +113,37 @@ jobs:
           The source checker verifies terrain textures, layered ground, animated water and tree texture integration alongside prior gameplay checks. This is source-level validation, not a full Windows runtime playtest.
           '@ | Set-Content "docs/ART_STAGE_4.md" -Encoding utf8
 
+      - name: Apply Phase 5 combat and enemy behaviour
+        shell: pwsh
+        run: |
+          foreach ($entry in @(@{Input="art/stage5-main.ts.gz.b64"; Output="src/main.ts"}, @{Input="art/stage5-check.cjs.gz.b64"; Output="tools-check.cjs"})) {
+            $encoded5 = (Get-Content $entry.Input -Raw).Trim()
+            $compressed5 = [Convert]::FromBase64String($encoded5)
+            $inputStream5 = [System.IO.MemoryStream]::new($compressed5)
+            $gzip5 = [System.IO.Compression.GzipStream]::new($inputStream5, [System.IO.Compression.CompressionMode]::Decompress)
+            $outputStream5 = [System.IO.MemoryStream]::new()
+            $gzip5.CopyTo($outputStream5)
+            [System.IO.File]::WriteAllBytes($entry.Output, $outputStream5.ToArray())
+            $gzip5.Dispose(); $inputStream5.Dispose(); $outputStream5.Dispose()
+          }
+          @'
+          # Art Stage 5 — Combat and enemy behaviour
+
+          ## Delivered
+          - Added a short, responsive attack action with a directional swing, weapon impact feedback and a brief attack recovery window.
+          - Improved dodge feedback with a short-lived afterimage, dust bursts, repositioning and an invulnerability window.
+          - Added visible enemy attack telegraphs with distinct wind-up timings and attack ranges for Frostfang Wolves and Mire Stalkers.
+          - Added explicit enemy approach, wind-up, recovery and stagger states. Enemies now pause to telegraph attacks and can be interrupted by Ray’s strikes.
+          - Improved hit reactions with recoil, stagger, damage numbers and impact bursts; telegraph objects are cleaned up when enemies die.
+          - Preserved existing loot, XP, contract, equipment, skill, quest and save systems.
+
+          ## Validation
+          The source checker now verifies combat action states, enemy telegraphs, recovery/stagger transitions and telegraph cleanup. Windows packaging remains the integration build; this is not a substitute for a manual gameplay playtest.
+          '@ | Set-Content "docs/ART_STAGE_5.md" -Encoding utf8
       - name: Verify required project files
         shell: pwsh
         run: |
-          $required = @("package.json", "src/main.ts", "src/style.css", "electron/main.cjs", "tools-check.cjs", "public/assets/sprites/frosthollow-npcs.png", "docs/ART_STAGE_4.md")
+          $required = @("package.json", "src/main.ts", "src/style.css", "electron/main.cjs", "tools-check.cjs", "public/assets/sprites/frosthollow-npcs.png", "docs/ART_STAGE_4.md", "docs/ART_STAGE_5.md")
           foreach ($file in $required) {
             if (!(Test-Path $file)) { throw "Required project file is missing: $file" }
           }
@@ -143,7 +170,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Lunaxa-Windows-stage4-${{ github.run_number }}
+          name: Lunaxa-Windows-stage5-${{ github.run_number }}
           path: |
             release/*.exe
             release/*.blockmap

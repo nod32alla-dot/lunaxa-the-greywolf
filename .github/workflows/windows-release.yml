@@ -55,12 +55,9 @@ jobs:
           $outputStream2 = [System.IO.MemoryStream]::new()
           $gzip2.CopyTo($outputStream2)
           [System.IO.File]::WriteAllBytes("stage2.patch", $outputStream2.ToArray())
-          Write-Host "SOURCE HASH:" (Get-FileHash "src/main.ts").Hash
-          Write-Host "SOURCE LINES 100-120:"
-          (Get-Content "src/main.ts" | Select-Object -Skip 99 -First 21) | ForEach-Object { Write-Host $_ }
-          git apply --check stage2.patch
+          git apply --unidiff-zero --check stage2.patch
           if ($LASTEXITCODE -ne 0) { throw "Stage 2 sprite integration patch did not apply cleanly." }
-          git apply stage2.patch
+          git apply --unidiff-zero stage2.patch
           if ($LASTEXITCODE -ne 0) { throw "Could not apply Stage 2 sprite integration." }
           New-Item -ItemType Directory -Force "public/assets/sprites" | Out-Null
           $rayBytes = [Convert]::FromBase64String((Get-Content "art/sprites/ray-walk.png.b64" -Raw).Trim())

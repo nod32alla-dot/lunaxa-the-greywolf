@@ -39,7 +39,7 @@ jobs:
         run: |
           $encoded = (Get-Content "art/redesign.patch.gz.b64" -Raw).Trim()
           $compressed = [Convert]::FromBase64String($encoded)
-          $inputStream = [System.IO.MemoryStream]::new(,$compressed)
+          $inputStream = [System.IO.MemoryStream]::new($compressed)
           $gzip = [System.IO.Compression.GzipStream]::new($inputStream, [System.IO.Compression.CompressionMode]::Decompress)
           $outputStream = [System.IO.MemoryStream]::new()
           $gzip.CopyTo($outputStream)

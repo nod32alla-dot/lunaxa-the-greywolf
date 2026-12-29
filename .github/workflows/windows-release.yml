@@ -48,14 +48,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Pixel-art patch did not apply cleanly." }
           git apply redesign.patch
           if ($LASTEXITCODE -ne 0) { throw "Could not apply the pixel-art redesign." }
-          $source = [System.IO.File]::ReadAllText("src/main.ts")
-          $needle = "  playerAttack(){return this.save.attack+this.save.skills.edge*4+(this.getItem('weapon')?.damage||0)}"
-          $first = $source.IndexOf($needle)
-          $last = $source.LastIndexOf($needle)
-          if ($first -ge 0 -and $first -ne $last) {
-            $source = $source.Remove($first, $needle.Length)
-            [System.IO.File]::WriteAllText("src/main.ts", $source)
-          }
           $encoded2 = (Get-Content "art/stage2.patch.gz.b64" -Raw).Trim()
           $compressed2 = [Convert]::FromBase64String($encoded2)
           $inputStream2 = [System.IO.MemoryStream]::new($compressed2)

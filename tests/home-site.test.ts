@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { findSafePosition, moveWithCollisions } from '../src/player/movement';
+import { isMattsonHomeYard, MATTSON_HOME, mattsonHouseCollision } from '../src/world/home-site';
+
+const bounds = { left: 0, top: 0, right: 2600, bottom: 1900 };
+
+test('new-game spawn is in the Mattson yard and outside the house footprint', () => {
+  const collision = mattsonHouseCollision();
+  const safe = findSafePosition(MATTSON_HOME.spawn, 13, bounds, [collision]);
+  assert.deepEqual(safe, MATTSON_HOME.spawn);
+  assert.equal(isMattsonHomeYard(MATTSON_HOME.spawn), true);
+});
+
+test('house footprint blocks movement through the visible walls', () => {
+  const collision = mattsonHouseCollision();
+  const result = moveWithCollisions(
+    { x: MATTSON_HOME.center.x, y: collision.y + collision.height + 14 },
+    { x: 0, y: -1 },
+    180,
+    0.05,
+    13,
+    bounds,
+    [collision]
+  );
+  assert.equal(result.collidedY, true);
+});
+
+test('the house doorstep is reachable from the opening spawn', () => {
+  const distance = Math.hypot(
+    MATTSON_HOME.spawn.x - MATTSON_HOME.doorstep.x,
+    MATTSON_HOME.spawn.y - MATTSON_HOME.doorstep.y
+  );
+  assert.ok(distance < 80);
+});

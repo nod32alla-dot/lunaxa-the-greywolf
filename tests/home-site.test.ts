@@ -62,3 +62,16 @@ test('a fresh save starts inside the Mattson family home', () => {
   assert.deepEqual({ x: save.playerX, y: save.playerY }, MATTSON_INTERIOR.spawn);
   assert.equal(isInsideMattsonHome({ x: save.playerX, y: save.playerY }), true);
 });
+
+
+test('isometric house interaction anchors stay inside the playable room', () => {
+  for (const anchor of [MATTSON_INTERIOR.note, MATTSON_INTERIOR.portrait, MATTSON_INTERIOR.blade, MATTSON_INTERIOR.exit]) {
+    assert.equal(isInsideMattsonHome(anchor), true);
+  }
+});
+
+test('isometric house anchors are separated from Ray’s opening spawn', () => {
+  for (const anchor of [MATTSON_INTERIOR.note, MATTSON_INTERIOR.portrait, MATTSON_INTERIOR.blade]) {
+    assert.ok(Math.hypot(anchor.x - MATTSON_INTERIOR.spawn.x, anchor.y - MATTSON_INTERIOR.spawn.y) > 35);
+  }
+});

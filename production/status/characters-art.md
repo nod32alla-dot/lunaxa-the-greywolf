@@ -1,28 +1,26 @@
 # Workstream 4 — Characters and visual assets
 
-**State:** Pipeline contract prepared; actual art production outstanding  
+**State:** First in-game player sprite integrated; NPC and environment art production remains open.  
 **Owned paths:** `src/characters/**`, `public/assets/**`, art documents and asset tests.
 
 ## Delivered
 
-- Existing Phaser scene still renders actors and environment using generated Graphics/placeholders.
-- Directional animation state selector defines priority: dead, hurt, dodge, attack, walk, idle.
-- New sprite-sheet contract validates frame grid, dimensions and duplicate/missing/out-of-range clips.
-- Required player state/facing combinations are enumerated (six states × four directions).
+- Added an original crisp-pixel SVG sprite sheet for Ray at `public/assets/ray-directional.svg`.
+- Sheet contains 12 aligned 32×40 frames: three directional movement frames for down, left, right and up.
+- Integrated the sheet into Phaser preload and created four directional walk animations.
+- Replaced Ray's placeholder geometric actor with the sprite while preserving the existing container, camera, collision and depth model.
+- Added regression tests for sheet dimensions, frame count, palette and sprite-contract compatibility.
 
-## Evidence
+## Verification
 
-- `src/characters/animation.ts` exists from the preceding implementation cycle.
-- `src/characters/asset-contract.ts`: `c1ec385`
-- `tests/character-asset-contract.test.ts`: `cfe59ae`
-- Asset-contract CI test passed.
+- CI is required for the current art integration branch before merge.
+- The sprite sheet is a first-pass in-game asset, not a final production character sheet.
+- NPC atlas remains in use; enemy and environment art have not yet been replaced.
 
-## Limitations
+## Art direction
 
-- No actual directional Ray spritesheet, NPC sheets, enemy sheets, terrain tile set or integrated animation frame assets have been committed.
-- Animation selection is not yet wired to real sprite frames.
-- No approved reference sheet or paid-generation spend cap exists.
+Keep Ray's established identity: ash-brown hair, weathered steel-blue mantle, charcoal/iron layers, ochre belt and understated northern ranger silhouette. Preserve the 16-bit palette and crisp pixel edges. Do not replace established canon or introduce a different art style.
 
 ## Next handoff
 
-Lock the art scale/palette/pivots in `art/LOOK.md`; make a low-cost review brief and validate a single Ray idle/walk test sheet before expanding to six player states and enemy/NPC sets. Do not launch billed generation without the agreed spend cap. A manifest alone is not an art deliverable.
+Expand Ray to idle, attack, dodge, hurt and death states; then produce enemy/NPC sheets and replace placeholder environment props in small reviewable batches. Keep frame dimensions and pivots consistent. A full six-state, four-direction player set remains outstanding.

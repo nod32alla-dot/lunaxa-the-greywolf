@@ -47,7 +47,7 @@ class GameScene extends Phaser.Scene {
   cursors!:Phaser.Types.Input.Keyboard.CursorKeys; keys!:Record<string,Phaser.Input.Keyboard.Key>; solids:Rect[]=[]; enemies:Phaser.GameObjects.Container[]=[]; enemySequence=0; attackSequence=0; currentAttackId=''; strikeLedger:HitLedger={}; npcs:Phaser.GameObjects.Container[]=[]; pickups:Phaser.GameObjects.Container[]=[]; interactables:Phaser.GameObjects.Container[]=[];
   inventoryPage=0;timePlayed=0;lastAutosave=0;playtestFrame=0;playtestEnabled=false;lastAttack=-9;lastDodge=-9;invulnerable=0;facing='down';locked=false;empoweredStrike=false;hudStats!:Phaser.GameObjects.Text;hudLevel!:Phaser.GameObjects.Text;regionText!:Phaser.GameObjects.Text;mobileVector=new Phaser.Math.Vector2();touchGroup!:Phaser.GameObjects.Container;raySprite!:Phaser.GameObjects.Sprite;telegraphGraphics!:Phaser.GameObjects.Graphics;contractKills=0;ventState:HazardState=createHazardState();ventGraphics!:Phaser.GameObjects.Graphics;ventX=1640;ventY=1450;runeProgress=0;
   constructor(){super('GameScene')}
-  preload(){this.load.spritesheet('frontier-effects','/assets/frontier-effects.svg',{frameWidth:32,frameHeight:32});this.load.spritesheet('frontier-terrain','/assets/frontier-terrain.svg',{frameWidth:32,frameHeight:32});this.load.spritesheet('ray-directional','/assets/ray-directional.svg',{frameWidth:32,frameHeight:40});this.load.spritesheet('frontier-enemies','/assets/enemies-frontier.svg',{frameWidth:32,frameHeight:32});this.load.spritesheet('frosthollow-npcs','data:image/png;base64,'+npcAtlasBase64.trim(),{frameWidth:64,frameHeight:64})}
+  preload(){this.load.spritesheet('frontier-effects','/assets/frontier-effects.svg',{frameWidth:32,frameHeight:32});this.load.spritesheet('frontier-terrain','/assets/frontier-terrain.svg',{frameWidth:32,frameHeight:32});this.load.spritesheet('ray-directional','/assets/ray-directional.svg',{frameWidth:32,frameHeight:40});this.load.spritesheet('frontier-enemies','/assets/enemies-frontier.svg',{frameWidth:32,frameHeight:32});this.load.spritesheet('frosthollow-npcs','data:image/png;base64,'+npcAtlasBase64.trim(),{frameWidth:64,frameHeight:64});this.load.image('mattson-house','/assets/mattson-house.svg');this.load.image('mattson-path','/assets/mattson-path.svg')}
   create(){try{const s=localStorage.getItem(KEY);if(s)this.save=loadSave(s)}catch{this.save=createFreshSave()}
     this.makeTextures();this.anims.create({key:'water-ripple',frames:this.anims.generateFrameNumbers('frontier-effects',{start:0,end:3}),frameRate:5,repeat:-1});this.anims.create({key:'campfire-flame',frames:this.anims.generateFrameNumbers('frontier-effects',{start:4,end:7}),frameRate:9,repeat:-1});for(const [motion,rate,repeat] of [['idle',4,-1],['walk',7,-1],['attack',12,0],['dodge',14,0],['hurt',10,0],['dead',5,0]] as const){for(const [directionIndex,direction] of ['down','left','right','up'].entries()){const row=(['idle','walk','attack','dodge','hurt','dead'].indexOf(motion)*4)+directionIndex;this.anims.create({key:'ray-'+motion+'-'+direction,frames:this.anims.generateFrameNumbers('ray-directional',{start:row*3,end:row*3+2}),frameRate:rate,repeat})}}this.world=this.add.container(0,0);this.telegraphGraphics=this.add.graphics().setDepth(2600);this.world.add(this.telegraphGraphics);this.makeWorld();this.makeHero();const preferredSpawn={x:this.save.playerX,y:this.save.playerY};const safeSpawn=findSafePosition(preferredSpawn,13,{left:0,top:0,right:WW,bottom:WH},this.solids,16,10);const initialSpawn=safeSpawn||MATTSON_HOME.spawn;this.player.setPosition(initialSpawn.x,initialSpawn.y);this.player.setDepth(this.player.y+25);this.cameras.main.setBounds(0,0,WW,WH);this.cameras.main.startFollow(this.player,true,.09,.09);this.cameras.main.setZoom(.95);this.cameras.main.setDeadzone(90,70);
     this.physics.world.setBounds(0,0,WW,WH);this.cursors=this.input.keyboard!.createCursorKeys();this.keys=this.input.keyboard!.addKeys('W,A,S,D,SPACE,K,E,I,C,J,M,ESC,SHIFT,ONE,TWO,THREE') as Record<string,Phaser.Input.Keyboard.Key>;
@@ -107,16 +107,13 @@ class GameScene extends Phaser.Scene {
   }
   makeHomeGround(){
     // A bounded, legible courtyard gives the opening a clear focal point and readable routes.
-    const lawn=this.add.ellipse(520,790,690,430,0x58644d,.34).setStrokeStyle(4,0x879071,.24).setDepth(4);
-    this.world.add(lawn);
-    const path=this.add.graphics();path.fillStyle(0x756d59,.78).fillPoints([
-      new Phaser.Geom.Point(470,635),new Phaser.Geom.Point(570,635),
-      new Phaser.Geom.Point(590,920),new Phaser.Geom.Point(450,920)
-    ],true);path.setDepth(5);this.world.add(path);
-    for(let i=0;i<11;i++){
-      const y=654+i*23,stone=this.add.ellipse(520+(i%2?5:-5),y,34,15,0x92866c,.82).setStrokeStyle(1,0x5b5749);
-      stone.setDepth(y+1);this.world.add(stone);
-    }
+    // The approach is a real repeating pixel tile, not a smooth painted oval:
+    // it connects the front step to the courtyard gate without breaking walkability.
+    const landing=this.add.tileSprite(520,666,176,48,'mattson-path').setOrigin(.5).setDepth(5);
+    const path=this.add.tileSprite(520,802,112,264,'mattson-path').setOrigin(.5).setDepth(5);
+    this.world.add([landing,path]);
+    const yardEdge=this.add.graphics();yardEdge.lineStyle(8,0x29382f,.34);
+    yardEdge.strokeRect(256,626,528,294);yardEdge.setDepth(4);this.world.add(yardEdge);
     const garden=(x:number,y:number)=>{
       const bed=this.add.container(x,y);
       bed.add([this.add.ellipse(0,25,136,20,0x17251d,.35),this.add.rectangle(0,0,116,42,0x65513a).setStrokeStyle(3,0x3e3529),this.add.rectangle(0,-1,102,29,0x3f382b)]);
@@ -154,35 +151,11 @@ class GameScene extends Phaser.Scene {
   }
   makeHouse(x:number,y:number){
     this.solids.push(mattsonHouseCollision());
-    const c=this.add.container(x,y);
-    c.add([
-      this.add.ellipse(0,124,352,50,0x101b17,.48),
-      this.add.rectangle(0,86,258,22,0x575e55).setStrokeStyle(3,0x343d36),
-      this.add.rectangle(0,36,238,112,0x79533d).setStrokeStyle(4,0x392c25),
-      this.add.rectangle(-105,38,18,102,0x60422f),
-      this.add.rectangle(105,38,18,102,0x60422f),
-      this.add.rectangle(0,-14,246,16,0x9a704b),
-      this.add.triangle(0,-82,-156,68,0,-125,156,68,0x344039).setStrokeStyle(4,0x202b27),
-      this.add.triangle(0,-83,-139,57,0,-111,139,57,0x445045),
-      this.add.rectangle(82,-129,27,72,0x62685d).setStrokeStyle(3,0x3b443c),
-      this.add.rectangle(82,-169,38,13,0x4c554c).setStrokeStyle(2,0x303932),
-      this.add.rectangle(-78,25,38,46,0x40372d).setStrokeStyle(3,0x2e2a24),
-      this.add.rectangle(-78,25,25,33,0xc49a61).setStrokeStyle(2,0x322a22),
-      this.add.rectangle(78,25,38,46,0x40372d).setStrokeStyle(3,0x2e2a24),
-      this.add.rectangle(78,25,25,33,0xc49a61).setStrokeStyle(2,0x322a22),
-      this.add.rectangle(-78,25,3,44,0x554536),this.add.rectangle(78,25,3,44,0x554536),
-      this.add.rectangle(-78,25,38,3,0x554536),this.add.rectangle(78,25,38,3,0x554536),
-      this.add.rectangle(0,48,46,78,0x342820).setStrokeStyle(3,0x241e1a),
-      this.add.rectangle(0,48,31,63,0x59402d).setStrokeStyle(2,0x2c241f),
-      this.add.circle(14,50,3,0xe0b76d),
-      this.add.rectangle(0,-4,96,20,0x59412e).setStrokeStyle(2,0x302820),
-      this.add.text(0,-4,'MATTSON',{fontFamily:'Georgia',fontSize:'10px',color:'#f0d9a1'}).setOrigin(.5),
-      this.add.rectangle(0,110,132,12,0x73543a).setStrokeStyle(2,0x3d3026),
-      this.add.rectangle(0,121,86,10,0x8c7254).setStrokeStyle(2,0x514536),
-      this.add.rectangle(-62,76,8,54,0x594331),
-      this.add.rectangle(62,76,8,54,0x594331)
-    ]);
-    c.setDepth(y+108);this.world.add(c);
+    // One authored 352×256 pixel-art sprite owns the roof, façade and porch.
+    // Its bottom edge is the building's depth anchor; the wall footprint is
+    // defined separately in home-site.ts and remains clear of the threshold.
+    const house=this.add.image(x,y+118,'mattson-house').setOrigin(.5,1);
+    house.setDepth(y+118);this.world.add(house);
     const doorstep=this.add.container(MATTSON_HOME.doorstep.x,MATTSON_HOME.doorstep.y);
     doorstep.setData({name:'Mattson House',role:'home'});doorstep.setDepth(MATTSON_HOME.doorstep.y+10);
     this.world.add(doorstep);this.interactables.push(doorstep);

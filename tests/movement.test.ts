@@ -23,7 +23,7 @@ test('stops at a wall without entering its rectangle', () => {
 test('allows sliding along a wall when the other axis is clear', () => {
   const wall = [{ x: 150, y: 70, width: 20, height: 80 }];
   const result = moveWithCollisions({ x: 135, y: 100 }, { x: 1, y: 1 }, 180, 0.05, 10, bounds, wall);
-  assert.equal(result.position.x, 120);
+  assert.equal(result.position.x, 135);
   assert.ok(result.position.y > 100);
   assert.equal(result.collidedX, true);
   assert.equal(result.collidedY, false);

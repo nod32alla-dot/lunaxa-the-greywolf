@@ -108,7 +108,7 @@ class GameScene extends Phaser.Scene {
     this.makeResourceNode(1590,1510,'cavern-ore-01','Cavern iron vein','Iron Ore',2,0x9aa8a6);
     this.makeResourceNode(1980,930,'ruins-herb-01','Ashroot growth','Wild Herb',1,0xa1a06d);
     this.makeResourceNode(2310,900,'ruins-shard-01','Resonant crystal','Ancient Shard',1,0x83c6ca);
-    if(oldRoadGateState(this.save.flags).unlocked)this.makeTravelGate(2260,750,'sunken-cavern','Old Road descent');
+    if(oldRoadGateState(this.save.flags).unlocked){this.makeTravelGate(2260,750,'sunken-cavern','Old Road descent');this.save.flags.oldRoadDescentOpened=true;}
   }
 
   makeGreywoodClue(x:number,y:number,clue:'north'|'ruins',name:string){const c=this.add.container(x,y);c.add([this.add.ellipse(0,12,44,14,0x111b18,.5),this.add.rectangle(0,0,22,34,0x5b6255).setStrokeStyle(2,0x9a9b7a),this.add.text(0,-2,'ᚷ',{fontFamily:'Georgia',fontSize:'18px',color:'#e6d19a'}).setOrigin(.5)]);c.setData({name,role:'greywood-clue',clue});c.setDepth(y+18);this.world.add(c);this.interactables.push(c);if(this.save.flags['greywoodClue'+(clue==='north'?'North':'Ruins')])c.setAlpha(.35)}

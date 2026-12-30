@@ -16,7 +16,7 @@ function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#19
  for(const a of ordered){const c=corners(a),top=c.map(q=>({x:q.x,y:q.y-a.h*unit}));const s=specs[a.kind];
  poly([c[1],c[2],top[2],top[1]],shade(s.color,-24));poly([c[2],c[3],top[3],top[2]],shade(s.color,-40));poly(top,s.color,a.id===selected?'#fff0a8':'#26342e');
  if(showCollision){poly(c,'rgba(232,144,66,.13)','#e99a50')}
- const center=p(a.x+a.w/2,a.y+a.d/2,-a.h*unit);ctx.fillStyle='#f1e9d4';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(s.label,center.x,center.y-4);
+ const center=p(a.x+a.w/2,a.y+a.d/2,a.h);ctx.fillStyle='#f1e9d4';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(s.label,center.x,center.y-4);
  if(a.id===selected){ctx.strokeStyle='#f7d778';ctx.lineWidth=2;ctx.strokeRect(center.x-3,center.y-3,6,6);ctx.lineWidth=1}
  }
  ctx.fillStyle='#c5d1c0';ctx.font='13px ui-monospace';ctx.textAlign='left';ctx.fillText('ROOM BLOCKOUT  ·  12 × 8 GRID CELLS  ·  32 WORLD UNITS / CELL',20,28);

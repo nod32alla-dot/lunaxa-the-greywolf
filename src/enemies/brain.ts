@@ -20,8 +20,8 @@ export function tickEnemyBrain(brain: EnemyBrain, distance: number, dt: number, 
   else if (next.state === 'attack' && next.timer === 0) { next.state = 'recovery'; next.timer = cfg.recovery; }
   else if (next.state === 'recovery' && next.timer === 0) { next.state = 'pursue'; next.timer = 0.12; }
   else if (next.state === 'patrol' || next.state === 'investigate' || next.state === 'pursue') {
-    if (distance <= cfg.attackRange) { next.state = 'windup'; next.timer = cfg.windup; }
-    else if (cfg.style === 'skirmisher' && distance < cfg.preferredRange * 0.72) { next.state = 'retreat'; next.timer = 0.35; }
+    if (cfg.style === 'skirmisher' && distance < cfg.preferredRange * 0.72) { next.state = 'retreat'; next.timer = 0.35; }
+    else if (distance <= cfg.attackRange) { next.state = 'windup'; next.timer = cfg.windup; }
     else if (distance > 190) { next.state = distance > 300 ? 'investigate' : 'pursue'; next.timer = 0; }
     else { next.state = 'pursue'; next.timer = 0; }
   }

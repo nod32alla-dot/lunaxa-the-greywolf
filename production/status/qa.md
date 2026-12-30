@@ -20,10 +20,16 @@
 ## Limitations
 
 - Performance inspector is not yet connected to sampled runtime metrics.
-- No `window.__GAME_DIAGNOSTICS__` / gated test-hook contract has been implemented; automated browser gameplay tests are therefore not yet possible.
+- Gated `?test=1` gameplay diagnostics and limited test hooks are now integrated. Browser gameplay tests still need a built-game runner and a complete scripted playtest pass.
 - No human gameplay playthrough, real phone test, Windows installer launch test, portable build test or measured p95/p99 frame-time result has been recorded.
 - The current Windows build script exists but a release artifact is not verified by the present workflow.
 
+## New evidence
+
+- `src/qa/diagnostics.ts`: `d75579f`
+- `tests/playtest-diagnostics.test.ts`: `17e10f2`
+- Gated diagnostics/test-hook scene integration: `f7fd265` (CI pending at time of this status edit).
+
 ## Next handoff
 
-Add gated diagnostics and deterministic test hooks, then run a built-game browser smoke check and scripted movement/progression test. Add a separate Windows packaging job and record installer/portable launch evidence on Windows. Keep emulated mobile checks labelled as emulation.
+Run a built-game browser smoke check and scripted movement/progression test. Add a separate Windows packaging job and record installer/portable launch evidence on Windows. Keep emulated mobile checks labelled as emulation.

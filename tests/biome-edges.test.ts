@@ -15,3 +15,19 @@ test('forest, cavern and ruin transition palettes are represented', () => {
     assert.ok(atlas.includes(color), color);
   }
 });
+
+const scene = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8');
+
+test('scene loads the biome edge atlas and applies all three regional borders', () => {
+  assert.match(scene, /spritesheet\('biome-edges','\/assets\/biome-edges\.svg',\{frameWidth:32,frameHeight:32\}\)/);
+  assert.match(scene, /makeBiomeBorder\(850,100,950,1600,0,4\)/);
+  assert.match(scene, /makeBiomeBorder\(1450,1050,620,650,4,5\)/);
+  assert.match(scene, /makeBiomeBorder\(1780,350,820,850,8,5\)/);
+});
+
+test('scene loads the modular prop atlas and uses it for key landmarks', () => {
+  assert.match(scene, /spritesheet\('frontier-props','\/assets\/frontier-props\.svg',\{frameWidth:64,frameHeight:64\}\)/);
+  for (const frame of [0, 2, 3, 4, 5, 7, 8]) {
+    assert.ok(scene.includes(`'frontier-props',${frame}`), `missing prop frame ${frame}`);
+  }
+});

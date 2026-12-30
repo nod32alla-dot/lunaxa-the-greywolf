@@ -1,0 +1,3 @@
+export type RunePuzzleStep = { progress:number; solved:boolean; reset:boolean };
+export const RUIN_RUNE_SEQUENCE = [2,1,3] as const;
+export function advanceRunePuzzle(progress:number,pressed:number,sequence:readonly number[]=RUIN_RUNE_SEQUENCE):RunePuzzleStep { const safeProgress=Number.isInteger(progress)?Math.max(0,Math.min(progress,sequence.length)):0; if(sequence.length===0)return {progress:0,solved:true,reset:false}; if(pressed!==sequence[safeProgress])return {progress:0,solved:false,reset:true}; const next=safeProgress+1;return {progress:next,solved:next===sequence.length,reset:false}; }

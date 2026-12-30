@@ -29,7 +29,7 @@ export class MattsonInteriorScene extends Phaser.Scene {
   create(): void {
     this.cameras.main.setBackgroundColor('#1b211d'); this.drawRoom(); this.drawFurniture(); this.drawStoryObjects();
     const p = gridToScreen(this.playerGrid, ORIGIN);
-    this.player = this.add.image(p.x, p.y, 'ray-interior').setOrigin(0.5, 0.88).setDepth(1000 + p.y);
+    this.player = this.add.image(p.x, p.y, 'ray-interior').setOrigin(0.5, 0.9).setDepth(1000 + p.y);
     this.cursors = this.input.keyboard!.createCursorKeys();
     this.keys = this.input.keyboard!.addKeys('W,A,S,D,E,ESC') as Record<string, Phaser.Input.Keyboard.Key>;
     this.createHud(); this.cameras.main.setZoom(1.08); this.cameras.main.centerOn(640, 390);

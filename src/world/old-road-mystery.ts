@@ -15,7 +15,7 @@ export function oldRoadMystery(flags: Record<string, boolean>): OldRoadMystery {
     stage: 'descent-confirmed',
     title: 'The Road Beneath the Ridge',
     journal: 'The waystone confirms the surveyor’s final deduction: the old road descends below the eastern ridge. Its route predates the present ruins, and its builders marked the passage with the same worn wolf sign found at the Pilgrim’s Stone.',
-    nextLead: 'The lower passage remains unexplored.'
+    nextLead: 'Align the three ancient runes in the Old Ruins to reveal the buried descent.'
   };
   if (has(flags, 'surveyors-last-camp')) return {
     stage: 'surveyors-record',

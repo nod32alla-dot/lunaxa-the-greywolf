@@ -12,7 +12,8 @@ test('attack exposes every tick of the active window for hitbox sampling', () =>
   assert.equal(first.activeFrame, true);
   assert.equal(combat.update(0.01).activeFrame, true);
   assert.equal(combat.update(0.05).activeFrame, true);
-  assert.equal(combat.update(0.05).phase, 'recovery');
+  assert.equal(combat.update(0.05).activeFrame, true);
+  assert.equal(combat.update(0.04).phase, 'recovery');
   assert.equal(combat.update(0.05).activeFrame, false);
   assert.equal(combat.update(0.05).phase, 'recovery');
   assert.equal(combat.update(0.05).phase, 'recovery');

@@ -9,9 +9,8 @@
     "start": "electron .",
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "check": "node tools-check.cjs",
-    "dist:win": "npm run build && electron-builder --win nsis portable --publish never",
-    "dist:dir": "npm run build && electron-builder --dir --publish never"
+    "dist:win": "npm run build && electron-builder --win nsis portable",
+    "dist:dir": "npm run build && electron-builder --dir"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -25,11 +24,21 @@
   "build": {
     "appId": "com.lunaxa.greywolf",
     "productName": "Lunaxa - The Greywolf",
-    "directories": { "output": "release", "buildResources": "build" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
     "asar": true,
     "win": {
-      "target": ["nsis", "portable"],
+      "target": [
+        "nsis",
+        "portable"
+      ],
       "artifactName": "Lunaxa-Greywolf-${version}-${arch}.${ext}"
     },
     "nsis": {
@@ -38,6 +47,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     },
-    "portable": { "artifactName": "Lunaxa-Greywolf-${version}-Portable.${ext}" }
+    "portable": {
+      "artifactName": "Lunaxa-Greywolf-${version}-Portable.${ext}"
+    }
   }
 }

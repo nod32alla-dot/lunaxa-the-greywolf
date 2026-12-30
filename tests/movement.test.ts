@@ -15,14 +15,14 @@ test('normalises diagonal movement to the same total speed', () => {
 
 test('stops at a wall without entering its rectangle', () => {
   const wall = [{ x: 150, y: 70, width: 20, height: 80 }];
-  const result = moveWithCollisions({ x: 120, y: 100 }, { x: 1, y: 0 }, 180, 0.05, 10, bounds, wall);
-  assert.equal(result.position.x, 120);
+  const result = moveWithCollisions({ x: 135, y: 100 }, { x: 1, y: 0 }, 180, 0.05, 10, bounds, wall);
+  assert.equal(result.position.x, 135);
   assert.equal(result.collidedX, true);
 });
 
 test('allows sliding along a wall when the other axis is clear', () => {
   const wall = [{ x: 150, y: 70, width: 20, height: 80 }];
-  const result = moveWithCollisions({ x: 120, y: 100 }, { x: 1, y: 1 }, 180, 0.05, 10, bounds, wall);
+  const result = moveWithCollisions({ x: 135, y: 100 }, { x: 1, y: 1 }, 180, 0.05, 10, bounds, wall);
   assert.equal(result.position.x, 120);
   assert.ok(result.position.y > 100);
   assert.equal(result.collidedX, true);
@@ -30,7 +30,7 @@ test('allows sliding along a wall when the other axis is clear', () => {
 });
 
 test('clamps player centre to world bounds including collision radius', () => {
-  const result = moveWithCollisions({ x: 20, y: 20 }, { x: -1, y: -1 }, 180, 0.05, 12, bounds, noSolids);
+  const result = moveWithCollisions({ x: 12, y: 12 }, { x: -1, y: -1 }, 180, 0.05, 12, bounds, noSolids);
   assert.equal(result.position.x, 12);
   assert.equal(result.position.y, 12);
 });

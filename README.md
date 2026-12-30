@@ -58,7 +58,7 @@ Output is written to `release/`:
 - `Lunaxa-Greywolf-0.1.0-x64.exe` — assisted Windows installer (NSIS).
 - `Lunaxa-Greywolf-0.1.0-Portable.exe` — portable Windows build.
 
-A Windows `.exe` is not produced by this Linux build environment. The scripts and Electron Builder configuration are prepared for that final Windows packaging step.
+A Windows `.exe` is not produced by a Linux renderer build. The repository now includes a native Windows packaging workflow. Open **Actions → Windows packaging → Run workflow** on the redesign branch; after it succeeds, download the `lunaxa-windows-<commit>` artifact containing the installer and portable executable. The workflow has been configured but its first run has not yet been verified.
 
 ## Engineering notes
 
@@ -75,7 +75,7 @@ A Windows `.exe` is not produced by this Linux build environment. The scripts an
 - Three quest outcomes are implemented as persistent state changes and reward/reputation differences; long-term callbacks await additional regions and quests.
 - Touch controls are included as an adaptive input overlay but the primary target is Windows desktop. Real-phone acceptance is not yet recorded.
 - Four region definitions are present, but the world is still rendered in one large Phaser scene with regional overlays; separate authored region scenes and tilemaps remain planned.
-- The latest CI workflow verifies dependency installation, TypeScript, unit tests and Vite build. This is not a substitute for manual gameplay acceptance or Windows installer/portable launch tests.
+- The latest CI workflow verifies dependency installation, TypeScript, unit tests and Vite build, then uploads the renderer artifact. This is not a substitute for manual gameplay acceptance or Windows installer/portable launch tests.
 - Actual directional character sprite sheets, integrated tile sets, final audio and a full campaign are not yet delivered.
 
 

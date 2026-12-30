@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" shape-rendering="crispEdges">
+<defs>
+ <pattern id="planks" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#9b7650"/><path d="M0 1H64M0 30H64M32 1V15M12 16V30" stroke="#6c4d35" stroke-width="3"/><path d="M4 6h18M39 23h16" stroke="#c49a69" stroke-width="2" opacity=".7"/></pattern>
+ <pattern id="stone" width="54" height="32" patternUnits="userSpaceOnUse"><rect width="54" height="32" fill="#77796b"/><path d="M0 1H54M0 30H54M26 1v14M8 16v14M44 16v14" stroke="#4c574d" stroke-width="3"/><path d="M5 5h15M32 22h14" stroke="#a1a08a" stroke-width="2" opacity=".5"/></pattern>
+ <pattern id="rug" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#344c48"/><path d="M12 2l9 10-9 10L3 12z" fill="none" stroke="#c59b61" stroke-width="3"/><rect x="10" y="10" width="4" height="4" fill="#d8b77d"/></pattern>
+</defs>
+<!-- shadow and isometric floor -->
+<path d="M480 95L885 300 480 535 75 300Z" fill="#101b19" opacity=".8"/>
+<path d="M480 70L875 275 480 505 85 275Z" fill="#5a4937" stroke="#2a3029" stroke-width="16"/>
+<path d="M480 88L850 278 480 487 110 278Z" fill="url(#planks)" stroke="#bd9565" stroke-width="7"/>
+<!-- rear walls, left and right -->
+<path d="M85 275V105L480 0V70Z" fill="#6c6555" stroke="#292f2a" stroke-width="12"/>
+<path d="M85 105L480 0L480 70L85 275Z" fill="url(#stone)" opacity=".94"/>
+<path d="M875 275V105L480 0V70Z" fill="#8c8068" stroke="#292f2a" stroke-width="12"/>
+<path d="M875 105L480 0L480 70L875 275Z" fill="#8e7a60" opacity=".85"/>
+<!-- timber beams -->
+<path d="M85 105L480 0L480 26L85 132Z" fill="#49372a"/><path d="M875 105L480 0L480 26L875 132Z" fill="#49372a"/>
+<path d="M85 275L480 70L480 90L85 295Z" fill="#4d392b"/><path d="M875 275L480 70L480 90L875 295Z" fill="#4d392b"/>
+<!-- windows -->
+<path d="M200 132L315 102L315 186L200 218Z" fill="#302e2a" stroke="#49372b" stroke-width="10"/>
+<path d="M211 139L304 114L304 177L211 203Z" fill="#8da9a0" stroke="#d0b17b" stroke-width="6"/><path d="M258 126V190M211 171L304 146" stroke="#614b35" stroke-width="7"/>
+<path d="M620 101L744 134L744 216L620 183Z" fill="#302e2a" stroke="#49372b" stroke-width="10"/><path d="M632 111L732 139L732 203L632 176Z" fill="#78958e" stroke="#d0b17b" stroke-width="6"/><path d="M682 125V190M632 143L732 171" stroke="#614b35" stroke-width="7"/>
+<!-- fireplace on rear wall -->
+<path d="M410 48L510 22L555 35L555 165L455 193L410 165Z" fill="#4a3930" stroke="#2a2d28" stroke-width="9"/>
+<path d="M430 65L500 46L535 56L535 146L465 165L430 145Z" fill="#252c29" stroke="#8a7354" stroke-width="8"/>
+<path d="M461 135L477 102L490 132L505 91L519 141L503 151L476 157Z" fill="#c56e36"/><path d="M480 143L490 116L501 145Z" fill="#f0c16e"/>
+<path d="M395 43L510 12L570 29L455 61Z" fill="#8c6844" stroke="#4a382a" stroke-width="8"/>
+<!-- side cabinets and shelves -->
+<path d="M122 232L225 178L286 210L183 267Z" fill="#543b2b" stroke="#302820" stroke-width="8"/><path d="M140 228L224 186L266 207L182 252Z" fill="#a47a4c"/>
+<path d="M150 209L188 189L188 148L150 168Z" fill="#4a392d" stroke="#2e2b25" stroke-width="6"/><path d="M157 172L181 160M157 185L181 173M157 198L181 186" stroke="#d0a56b" stroke-width="6"/>
+<path d="M687 210L782 252L838 222L743 177Z" fill="#533b2b" stroke="#302820" stroke-width="8"/><path d="M708 207L782 240L817 221L744 188Z" fill="#9b7247"/>
+<!-- wall portrait -->
+<path d="M468 81L526 66L526 112L468 128Z" fill="#3d3027" stroke="#d1aa6c" stroke-width="7"/><path d="M477 88L517 77L517 105L477 117Z" fill="#8e7956"/><circle cx="490" cy="96" r="8" fill="#c4a27a"/><circle cx="506" cy="92" r="8" fill="#77896e"/>
+<!-- hearth rug -->
+<path d="M480 265L690 372L480 488L270 372Z" fill="url(#rug)" stroke="#c59b61" stroke-width="12"/>
+<path d="M480 282L660 374L480 470L300 374Z" fill="none" stroke="#e0bd7d" stroke-width="4"/>
+<!-- large table -->
+<path d="M405 255L550 180L690 252L545 329Z" fill="#6e4a2f" stroke="#30271f" stroke-width="9"/>
+<path d="M405 255L545 329L545 355L405 281Z" fill="#493425"/><path d="M545 329L690 252L690 278L545 355Z" fill="#3c2d24"/>
+<path d="M423 252L550 194L672 255L545 315Z" fill="#a67c4f" stroke="#d1a36b" stroke-width="5"/>
+<path d="M475 236L524 216L560 234L511 255Z" fill="#e5d6b5" stroke="#80674b" stroke-width="3"/>
+<path d="M486 232l28 -12 13 7 -28 13z" fill="#b28a57"/>
+<!-- chair left -->
+<path d="M332 320L380 294L426 318L378 346Z" fill="#67462e" stroke="#35291f" stroke-width="7"/><path d="M344 309L344 267L390 244L390 286Z" fill="#795438" stroke="#35291f" stroke-width="7"/>
+<!-- chair right -->
+<path d="M637 357L684 332L731 355L684 382Z" fill="#67462e" stroke="#35291f" stroke-width="7"/><path d="M651 346L651 306L698 282L698 322Z" fill="#795438" stroke="#35291f" stroke-width="7"/>
+<!-- chest and training sword -->
+<path d="M235 370L315 328L385 364L305 408Z" fill="#67472e" stroke="#34291f" stroke-width="8"/><path d="M235 370V405L305 444V408Z" fill="#493426"/><path d="M305 408L385 364V398L305 444Z" fill="#3c2b21"/><path d="M275 365L330 337" stroke="#d2a365" stroke-width="6"/>
+<!-- lamp / pot plants -->
+<path d="M760 345L790 330L820 346L790 363Z" fill="#80563b"/><path d="M770 342L790 302L810 342Z" fill="#456347"/><path d="M777 330L759 309L784 320L796 292L800 323L825 311L807 338Z" fill="#6f9258"/>
+<path d="M170 405L202 388L235 405L202 423Z" fill="#9c593c"/><path d="M177 401L202 360L228 401Z" fill="#456347"/><path d="M188 389L170 371L196 382L206 350L210 383L234 370L217 399Z" fill="#71935a"/>
+<!-- floor boards and scattered domestic details -->
+<path d="M160 282L480 450M225 248L545 415M290 214L610 381M355 180L675 347M545 122L225 290M610 156L290 324M675 190L355 358M740 224L420 392" stroke="#694b35" stroke-width="3" opacity=".6"/>
+<path d="M390 430l18 -10 18 10 -18 10z" fill="#c5a16b"/><path d="M425 449l10 -6 10 6 -10 6z" fill="#d8c49b"/>
+<!-- foreground low wall / open entrance -->
+<path d="M85 275L110 288L110 350L85 337Z" fill="#574333"/><path d="M875 275L850 288L850 350L875 337Z" fill="#574333"/>
+<path d="M85 337L110 350L110 367L85 354Z" fill="#3e3026"/><path d="M875 337L850 350L850 367L875 354Z" fill="#3e3026"/>
+<path d="M405 505L480 545L555 505" fill="none" stroke="#6b4a30" stroke-width="16"/>
+<!-- warm light -->
+<path d="M480 125L300 330L480 430L690 330Z" fill="#f2c16c" opacity=".055"/>
+</svg>

@@ -83,7 +83,9 @@ export function loadSave(serialized: string): Save {
     reputation: numericRecord(raw.reputation, defaults.reputation),
     flags: booleanRecord(raw.flags),
     bestLevel: finite(raw.bestLevel, defaults.bestLevel, 1),
-    contractKills: finite(raw.contractKills, defaults.contractKills),\n    playerX: finite(raw.playerX, defaults.playerX, 13),\n    playerY: finite(raw.playerY, defaults.playerY, 13)
+    contractKills: finite(raw.contractKills, defaults.contractKills),
+    playerX: finite(raw.playerX, defaults.playerX, 13),
+    playerY: finite(raw.playerY, defaults.playerY, 13)
   };
   result.health = Math.min(result.health, result.maxHealth);
   result.equipped.weapon = inventory.some(item => item.id === result.equipped.weapon && item.slot === 'weapon') ? result.equipped.weapon : '';

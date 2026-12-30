@@ -16,8 +16,33 @@ test('diagnostics expose serializable player, quest and entity state', () => {
   assert.equal(snapshot.frame, 12);
   assert.equal(snapshot.player.region, 'frosthollow');
   assert.equal(snapshot.entities[0].label, 'Mara');
-  assert.deepEqual(snapshot.goal, { label: 'Dispatch', x: 1905, y: 625 });
+  assert.deepEqual(snapshot.entities[0] && {
+    dx: snapshot.entities[0].dx, dy: snapshot.entities[0].dy, distance: snapshot.entities[0].distance
+  }, { dx: 5, dy: 0, distance: 5 });
+  assert.deepEqual(snapshot.goal, {
+    label: 'Dispatch', x: 1905, y: 625, dx: 1895, dy: 605, distance: Math.hypot(1895, 605)
+  });
   assert.doesNotThrow(() => JSON.stringify(snapshot));
+});
+
+test('nearest active enemy, interactable and pickup are exposed independently', () => {
+  const snapshot = createPlaytestDiagnostics({
+    frame: 1, score: 0, complete: false,
+    player: { x: 100, y: 100, hp: 50, maxHp: 50, level: 1 },
+    entities: [
+      { id: 'far-enemy', kind: 'enemy', label: 'Wolf', x: 180, y: 100, active: true, hp: 20 },
+      { id: 'near-enemy', kind: 'enemy', label: 'Slime', x: 110, y: 100, active: true, hp: 5 },
+      { id: 'inactive-enemy', kind: 'enemy', label: 'Dead', x: 101, y: 100, active: false },
+      { id: 'mara', kind: 'interactable', label: 'Mara', x: 100, y: 120, active: true },
+      { id: 'coin', kind: 'pickup', label: 'Gold', x: 103, y: 104, active: true }
+    ],
+    quest: 'available', objective: 'Talk to Mara'
+  });
+  assert.equal(snapshot.nearestEnemy?.id, 'near-enemy');
+  assert.equal(snapshot.nearestEnemy?.distance, 10);
+  assert.equal(snapshot.nearestInteractable?.id, 'mara');
+  assert.equal(snapshot.nearestPickup?.id, 'coin');
+  assert.equal(snapshot.nearestPickup?.dx, 3);
 });
 
 test('invalid entity coordinates and invalid goal positions are omitted', () => {
@@ -38,4 +63,5 @@ test('invalid entity coordinates and invalid goal positions are omitted', () => 
   assert.equal(snapshot.player.maxHp, 1);
   assert.equal(snapshot.entities.length, 0);
   assert.equal('goal' in snapshot, false);
+  assert.equal('nearestEnemy' in snapshot, false);
 });

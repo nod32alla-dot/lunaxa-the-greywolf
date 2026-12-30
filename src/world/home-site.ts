@@ -7,8 +7,8 @@ import type { Rect, Point } from '../player/movement';
 export const MATTSON_HOME = {
   center: { x: 520, y: 550 },
   spawn: { x: 520, y: 720 },
-  doorstep: { x: 520, y: 678 },
-  collision: { x: 404, y: 528, width: 232, height: 118 }
+  doorstep: { x: 520, y: 668 },
+  collision: { x: 404, y: 566, width: 232, height: 82 }
 } as const;
 
 export function mattsonHouseCollision(): Rect {

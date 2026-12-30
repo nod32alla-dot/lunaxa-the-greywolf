@@ -9,6 +9,7 @@ test('fresh save starts at level one with the canonical faction records', () => 
   assert.deepEqual(Object.keys(save.reputation).sort(), [
     'Auvranes', 'Arcane Custody', 'Mattsons', 'Netherwingers', 'Royal Guard'
   ].sort());
+  assert.deepEqual(save.contractProgress, {});
 });
 
 test('invalid JSON safely falls back to a fresh save', () => {
@@ -24,6 +25,24 @@ test('older partial saves are migrated with missing fields defaulted', () => {
   assert.equal(save.quest, 'investigating');
   assert.equal(save.skills.edge, 0);
   assert.equal(save.equipped.weapon, '');
+});
+
+test('legacy single hunter contract migrates to the persistent contract map', () => {
+  const save = loadSave(JSON.stringify({ flags: { contract: true }, contractKills: 1 }));
+  assert.deepEqual(save.contractProgress['woodland-clearance'], {
+    accepted: true, claimed: false, counts: { wolves: 1 }
+  });
+});
+
+test('multiple contract records round-trip while invalid counts are discarded', () => {
+  const save = loadSave(JSON.stringify({ contractProgress: {
+    'woodland-clearance': { accepted: true, claimed: false, counts: { wolves: 2, bad: -1, nope: '4' } },
+    'herb-request': { accepted: false, claimed: false, counts: { herbs: 3.8 } }
+  }}));
+  assert.deepEqual(save.contractProgress, {
+    'woodland-clearance': { accepted: true, claimed: false, counts: { wolves: 2 } },
+    'herb-request': { accepted: false, claimed: false, counts: { herbs: 3 } }
+  });
 });
 
 test('invalid inventory entries and dangling equipment references are rejected', () => {

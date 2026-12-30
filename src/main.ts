@@ -23,7 +23,7 @@ import { advanceRunePuzzle } from './world/rune-puzzle';
 import { discoverClue } from './quests/clue-discovery';
 import { acceptPassengerQuest, resolvePassengerQuest } from './quests/passenger-flow';
 import { clampEncounterSpawn, encounterProfile } from './world/encounters';
-import { npcRoutine } from './world/npc-routines';
+import { npcGreeting, npcRoutine } from './world/npc-routines';
 import { gatherNode } from './world/gathering';
 import { craftRecipe, RECIPES, type RecipeId } from './rpg/crafting';
 import { useHealingDraught } from './rpg/consumables';

@@ -194,13 +194,14 @@ class GameScene extends Phaser.Scene {
       this.add.rectangle(520,1556,92,12,0x4b392d),
       this.add.rectangle(520,1548,72,8,0x94734c)
     ]);
+    for(let i=3;i<room.list.length;i++){const prop=room.list[i] as Phaser.GameObjects.GameObject&{y?:number};if(typeof prop.y==='number')prop.setDepth(prop.y+20)}
     const seams=this.add.graphics();seams.lineStyle(2,0x7b6b50,.5);
     for(let y=1248;y<1540;y+=32)seams.lineBetween(342,y,698,y);
     for(let x=360;x<700;x+=64)seams.lineBetween(x,1248,x,1540);
     room.add(seams);
     room.add(this.add.rectangle(520,1478,178,64,0x59604c).setStrokeStyle(4,0x354239));
     room.add(this.add.rectangle(520,1478,144,42,0x8a7958).setStrokeStyle(3,0x4d4938));
-    const lamp=this.add.container(520,1262);lamp.add([this.add.rectangle(0,0,18,22,0x46372c),this.add.rectangle(0,-4,10,10,0xd5a15c),this.add.circle(0,-12,5,0xe4ba75,.8)]);room.add(lamp);
+    const lamp=this.add.container(520,1262);lamp.add([this.add.rectangle(0,0,18,22,0x46372c),this.add.rectangle(0,-4,10,10,0xd5a15c),this.add.circle(0,-12,5,0xe4ba75,.8)]);lamp.setDepth(1282);room.add(lamp);
     const note=this.add.container(MATTSON_INTERIOR.note.x,MATTSON_INTERIOR.note.y);
     note.add([this.add.ellipse(0,10,38,12,0x4a3d2c,.4),this.add.rectangle(0,0,28,20,0xe1d3ae).setStrokeStyle(2,0x65553d),this.add.line(0,-3,-8,0,8,0,0x8a7555),this.add.text(0,-25,'NOTE',{fontFamily:'Georgia',fontSize:'10px',color:'#f0d9a1',stroke:'#29352d',strokeThickness:3}).setOrigin(.5)]);
     note.setDepth(MATTSON_INTERIOR.note.y+20);note.setData({name:'Edrin’s note',role:'home-note'});room.add(note);this.interactables.push(note);

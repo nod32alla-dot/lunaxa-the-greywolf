@@ -5,9 +5,9 @@ export const MATTSON_INTERIOR = {
   bounds: { left: 300, top: 1190, right: 740, bottom: 1590 },
   spawn: { x: 520, y: 1460 },
   exit: { x: 520, y: 1542 },
-  note: { x: 408, y: 1450 },
-  portrait: { x: 628, y: 1332 },
-  blade: { x: 650, y: 1462 },
+  note: { x: 520, y: 1382 },
+  portrait: { x: 520, y: 1255 },
+  blade: { x: 310, y: 1430 },
   walls: [
     { x: 300, y: 1190, width: 440, height: 24 },
     { x: 300, y: 1190, width: 24, height: 400 },

@@ -11,7 +11,7 @@ Do not create production props as isolated pictures and then compensate for thei
 - Screen projection: 64 × 32 pixels per cell (one world-axis step projects 32 px horizontally and 16 px vertically).
 - Elevation: one height unit = 32 projected pixels.
 - Room blockout: 12 × 8 cells, with a one-cell structural margin.
-- Asset origin: bottom-centre ground contact (not visual centre).
+- Asset placement origin: north-west corner of its ground footprint in grid space; sprite artwork must separately declare its ground-contact pivot in the production import metadata.
 - Footprint: integer grid width/depth; collision derives from this footprint unless a reviewed custom polygon is required.
 - Depth: sort by projected ground-contact depth; vertical artwork must not move the ground pivot.
 - Rotation: rotate footprint and interaction anchors in 90-degree increments around the ground pivot.

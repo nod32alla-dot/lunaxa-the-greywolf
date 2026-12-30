@@ -27,3 +27,12 @@ test('yard props have unique IDs and do not obstruct the opening spawn', () => {
     if (prop.collision) assert.equal(overlapsRect(player, prop.collision), false, prop.id);
   }
 });
+
+
+test('the opening threshold is reachable and the noticeboard does not steal Mara interaction', () => {
+  const { start, door } = MATTSON_HOMESTEAD;
+  assert.ok(Math.hypot(start.x - door.x, start.y - door.y) <= 80);
+  const board = HOMESTEAD_PROPS.find(prop => prop.id === 'noticeboard');
+  assert.ok(board);
+  assert.ok(Math.hypot(board!.x - 650, board!.y - 885) > 80);
+});

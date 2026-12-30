@@ -57,7 +57,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     this.createProps();
     this.createNpcs();
     const start = gridToScreen(this.playerGrid, this.origin);
-    this.player = this.add.image(start.x, start.y, 'ray-iso').setOrigin(0.5, 0.88).setDepth(100 + start.y);
+    this.player = this.add.image(start.x, start.y, 'ray-iso').setOrigin(0.5, 0.9).setDepth(100 + start.y);
     this.cameras.main.setBounds(0, 0, 1280, 720);
     this.cameras.main.setZoom(1.12);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);

@@ -61,7 +61,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     this.createProps();
     this.createNpcs();
     const start = gridToScreen(this.playerGrid, this.origin);
-    this.player = this.add.image(start.x, start.y, 'ray-front').setOrigin(0.5, 0.92).setScale(1.12).setDepth(100 + start.y);
+    this.player = this.add.image(start.x, start.y, 'ray-front').setOrigin(0.5, 0.92).setScale(0.56).setDepth(100 + start.y);
     this.cameras.main.setBounds(0, 0, 1280, 720);
     this.cameras.main.setZoom(1.12);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
@@ -197,7 +197,6 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
         this.player.setTexture(direction === 'side' ? 'ray-side' : direction === 'back' ? 'ray-back' : 'ray-front');
       }
       this.player.setFlipX(vector.row < 0 && direction === 'side');
-      this.player.y += this.playerMoving ? Math.sin(_time / 105) * 0.35 : 0;
       this.player.setDepth(100 + movingPoint.y);
     }
     const npc = this.nearestNpc();

@@ -27,7 +27,7 @@ test('Edrin, Tomas and Sella gather around the campfire in the evening', () => {
     const routine = npcRoutine(name, 200);
     assert.equal(routine?.phase, 'evening');
     assert.match(routine?.activity ?? '', /campfire|gathering|fire/i);
-    assert.ok(Math.hypot((routine?.target.x ?? 0) - 550, (routine?.target.y ?? 810)) < 90);
+    assert.ok(Math.hypot((routine?.target.x ?? 0) - 550, (routine?.target.y ?? 810) - 810) < 90);
   }
 });
 

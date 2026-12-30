@@ -6,7 +6,7 @@ import { createFreshSave } from '../src/persistence/save';
 
 const bounds = { left: 0, top: 0, right: 2600, bottom: 1900 };
 
-test('new-game spawn is in the Mattson yard and outside the house footprint', () => {
+test('courtyard return point is in the Mattson yard and outside the house footprint', () => {
   const collision = mattsonHouseCollision();
   const safe = findSafePosition(MATTSON_HOME.spawn, 13, bounds, [collision]);
   assert.deepEqual(safe, MATTSON_HOME.spawn);

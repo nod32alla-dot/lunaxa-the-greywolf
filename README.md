@@ -4,16 +4,16 @@ A Windows-first, top-down 2D action RPG vertical slice set in the northern front
 
 ## Current vertical slice
 
-- Frosthollow settlement, forest frontier, trade road, eastern ruins and a watchtower.
+- Opening at the Mattson family house in Frosthollow: a readable courtyard, front path, solid house footprint and safe rest/save interaction. The northern road leads onward to the forest, eastern ruins and cavern.
 - Keyboard movement and directional close-range attacks; dodge with temporary invulnerability.
 - Enemy patrol/investigation/pursuit, wind-up, attack, recovery, stagger, retreat, obstacle-aware sight, knockback feedback, hit flashes, particles and loot pickups.
 - XP/level progression and skill points; four initial skill tracks.
 - Data-driven rarity tiers, generated equipment, affixes/unique effects and equipment slots.
 - Materials, a basic workbench tempering recipe, a quartermaster shop and currency.
-- NPC dialogue and the branching investigation quest **The Last Passenger**.
+- A homecoming introduction with Edrin, followed by NPC dialogue and the branching investigation quest **The Last Passenger**.
 - Reputation values for the established factions. Outcomes record player choices for later content.
 - Bestiary/contract hooks, journal, local map, character sheet and inventory panels.
-- Autosave and manual save to browser/Electron local storage.
+- Autosave and manual save to browser/Electron local storage; the Mattson House and courtyard fire are safe rest points.
 
 The world is an original proposed game implementation. It preserves the known Lunaxa canon; quest events, loot, local NPCs and this first playable region are prototype additions, not claims about established canon.
 

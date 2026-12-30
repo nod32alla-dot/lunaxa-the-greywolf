@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" shape-rendering="crispEdges">
+  <ellipse cx="160" cy="226" rx="151" ry="11" fill="#101a16" opacity=".48"/>
+  <g stroke="#252d28" stroke-width="4" stroke-linejoin="miter">
+    <rect x="42" y="83" width="236" height="132" fill="#65513d"/>
+    <path d="M42 105L42 203 160 224 160 86Z" fill="#594330"/>
+    <path d="M160 86L278 105 278 203 160 224Z" fill="#76563d"/>
+  </g>
+  <g stroke="#252d28" stroke-width="4" stroke-linejoin="miter">
+    <path d="M15 91L160 8 305 91 291 129 160 58 29 129Z" fill="#263b3b"/>
+    <path d="M15 91L160 8 160 58 29 129Z" fill="#30484a"/>
+    <path d="M160 8L305 91 291 129 160 58Z" fill="#1d3033"/>
+    <path d="M28 92L160 20 292 92" fill="none" stroke="#65746b" stroke-width="5"/>
+    <path d="M41 111L160 49 279 111" fill="none" stroke="#52645d" stroke-width="4"/>
+    <path d="M53 125L160 69 267 125" fill="none" stroke="#18292b" stroke-width="3"/>
+  </g>
+  <g fill="#425451" stroke="#1b2a2a" stroke-width="2">
+    <path d="M48 83L74 68 89 76 63 92Z"/>
+    <path d="M92 58L118 43 132 51 106 66Z"/>
+    <path d="M138 32L160 19 181 31 160 44Z"/>
+    <path d="M186 51L212 66 198 74 172 59Z"/>
+    <path d="M229 75L255 90 241 98 215 83Z"/>
+  </g>
+  <g fill="none" stroke="#708078" stroke-width="3" opacity=".85">
+    <path d="M42 100L86 76M75 117L119 92M111 136L151 113"/>
+    <path d="M192 112L231 135M219 92L263 116M171 81L205 99"/>
+  </g>
+  <g>
+    <rect x="61" y="119" width="50" height="50" fill="#2b3932" stroke="#342c25" stroke-width="5"/>
+    <rect x="68" y="126" width="36" height="35" fill="#d19a55"/>
+    <rect x="73" y="131" width="26" height="25" fill="#f0c778"/>
+    <path d="M86 126V161M68 143H104" stroke="#49372b" stroke-width="5"/>
+    <rect x="209" y="119" width="50" height="50" fill="#2b3932" stroke="#342c25" stroke-width="5"/>
+    <rect x="216" y="126" width="36" height="35" fill="#b98247"/>
+    <rect x="221" y="131" width="26" height="25" fill="#e5b66b"/>
+    <path d="M234 126V161M216 143H252" stroke="#49372b" stroke-width="5"/>
+    <rect x="59" y="115" width="54" height="8" fill="#362c25"/>
+    <rect x="207" y="115" width="54" height="8" fill="#362c25"/>
+  </g>
+  <g stroke="#32271f" stroke-width="4">
+    <rect x="128" y="137" width="64" height="79" rx="1" fill="#49382b"/>
+    <rect x="135" y="144" width="50" height="72" fill="#684a32"/>
+    <path d="M147 146V214M160 146V214M173 146V214" stroke="#8b6946" stroke-width="3"/>
+    <rect x="169" y="176" width="7" height="7" fill="#d0a363" stroke="none"/>
+    <path d="M127 137H193" stroke="#a17c50" stroke-width="6"/>
+  </g>
+  <path d="M146 128L160 113 174 128 160 138Z" fill="#9a8057" stroke="#312b24" stroke-width="3"/>
+  <path d="M151 128L160 119 169 128 160 134Z" fill="#d3bb82"/>
+  <g stroke="#2a302b" stroke-width="4">
+    <rect x="34" y="198" width="252" height="17" fill="#6f7061"/>
+    <path d="M42 203H278M58 214H263" stroke="#9a9781" stroke-width="4"/>
+    <rect x="119" y="213" width="82" height="11" fill="#5c5648"/>
+    <rect x="127" y="224" width="66" height="7" fill="#88765a"/>
+  </g>
+  <g fill="#9b8a6b">
+    <rect x="43" y="188" width="17" height="9"/><rect x="66" y="191" width="15" height="8"/>
+    <rect x="239" y="191" width="17" height="8"/><rect x="263" y="188" width="13" height="9"/>
+  </g>
+  <g stroke="#2b302b" stroke-width="4">
+    <rect x="48" y="18" width="29" height="52" fill="#68513b"/>
+    <rect x="43" y="11" width="39" height="11" fill="#4e493e"/>
+    <path d="M55 27H70M55 38H70M55 49H70" stroke="#96795a" stroke-width="3"/>
+  </g>
+  <g fill="#b8a17a">
+    <rect x="18" y="128" width="9" height="31"/><rect x="293" y="128" width="9" height="31"/>
+  </g>
+  <g fill="#d6a45f">
+    <rect x="76" y="145" width="6" height="6"/><rect x="224" y="145" width="6" height="6"/>
+  </g>
+  <g fill="#34483d" stroke="#1f3029" stroke-width="3">
+    <path d="M25 178L37 164 49 178V204H25Z"/>
+    <path d="M271 178L283 164 295 178V204H271Z"/>
+  </g>
+  <g fill="#c2a16c" stroke="#493b2d" stroke-width="2">
+    <rect x="13" y="211" width="14" height="8"/><rect x="293" y="211" width="14" height="8"/>
+  </g>
+</svg>

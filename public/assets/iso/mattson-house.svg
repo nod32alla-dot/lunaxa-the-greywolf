@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="192" viewBox="0 0 256 192" shape-rendering="crispEdges">
+<path d="M26 72 128 18 230 72 128 128Z" fill="#5d4634" stroke="#241f1a" stroke-width="4"/>
+<path d="M26 72 128 18 128 31 39 78Z" fill="#8b6542"/>
+<path d="M128 18 230 72 217 79 128 31Z" fill="#6d4c32"/>
+<path d="M39 78 128 128 128 184 39 132Z" fill="#9b7953" stroke="#32281f" stroke-width="3"/>
+<path d="M128 128 217 79 217 135 128 184Z" fill="#71563d" stroke="#32281f" stroke-width="3"/>
+<path d="M55 89 112 121 112 163 55 132Z" fill="#c5a16b"/>
+<path d="M144 125 202 93 202 137 144 170Z" fill="#8e6b47"/>
+<path d="M72 104 96 117 96 143 72 130Z" fill="#314c4b" stroke="#33271f" stroke-width="3"/>
+<path d="M157 123 184 108 184 132 157 147Z" fill="#293d40" stroke="#33271f" stroke-width="3"/>
+<path d="M118 146 139 134 139 183 118 194Z" fill="#3b2d24" stroke="#211b17" stroke-width="3"/>
+<path d="M128 18 230 72 128 128 26 72Z" fill="#3e4d48" opacity=".18"/>
+<path d="M128 18 230 72 128 128 26 72Z" fill="none" stroke="#241f1a" stroke-width="4"/>
+<path d="M29 71 128 17 227 71 212 79 128 34 44 79Z" fill="#75452f"/>
+<path d="M29 71 128 17 227 71 212 79 128 34 44 79Z" fill="none" stroke="#2a211c" stroke-width="3"/>
+<path d="M118 151 139 139 139 179 118 191Z" fill="#4b3528"/>
+<path d="M128 161 134 157 134 169 128 173Z" fill="#d5b16d"/>
+<path d="M42 133 128 182 217 133" fill="none" stroke="#493626" stroke-width="4"/>
+</svg>

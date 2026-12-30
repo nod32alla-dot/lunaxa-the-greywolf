@@ -33,3 +33,10 @@ test('the house doorstep is reachable from the opening spawn', () => {
   );
   assert.ok(distance < 80);
 });
+
+test('the front doorstep is outside the wall collision and reachable', () => {
+  const collision = mattsonHouseCollision();
+  const safe = findSafePosition(MATTSON_HOME.doorstep, 13, bounds, [collision]);
+  assert.deepEqual(safe, MATTSON_HOME.doorstep);
+  assert.ok(MATTSON_HOME.doorstep.y > collision.y + collision.height);
+});

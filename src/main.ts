@@ -122,7 +122,10 @@ class GameScene extends Phaser.Scene {
     this.makeLabel(3100,360,'THE BURIED ROAD');
     this.makeTravelGate(2780,940,'old-ruins','Return to the Old Ruins');
     this.makeDungeonSeal(2910,630,1);this.makeDungeonSeal(3180,940,3);this.makeDungeonSeal(3410,1310,2);
-    this.makeExplorationCache(3420,520,'buried-road-vault','Vault of the First Road',{gold:100,materials:{'Ancient Shard':2},xp:100});\n    this.makeDungeonInscription(3140,1190);\n    this.spawnFirstRoadSentinel()
+    this.makeExplorationCache(3420,520,'buried-road-vault','Vault of the First Road',{gold:100,materials:{'Ancient Shard':2},xp:100});
+    this.makeDungeonInscription(3140,1190);
+    this.makeDungeonTrap(3090,760,'west');this.makeDungeonTrap(3370,1120,'east');
+    this.spawnFirstRoadSentinel()
   }
   spawnFirstRoadSentinel(){if(this.save.flags.firstRoadSentinelDefeated||this.enemies.some(enemy=>enemy.getData('type')==='First Road Sentinel'))return;const guardian=this.spawnEnemy(3460,1430,4);guardian.setData({type:FIRST_ROAD_SENTINEL.name,hp:FIRST_ROAD_SENTINEL.hp,maxHp:FIRST_ROAD_SENTINEL.hp,damage:FIRST_ROAD_SENTINEL.damage,speed:FIRST_ROAD_SENTINEL.speed,wardenPhase:1});const sprite=guardian.getAt(4) as Phaser.GameObjects.Image;sprite.setTint(0x9c8b70);this.makeLabel(3460,1360,'FIRST ROAD SENTINEL')}
   dungeonTraps:{x:number;y:number;state:HazardState;graphics:Phaser.GameObjects.Graphics;side:string}[]=[];

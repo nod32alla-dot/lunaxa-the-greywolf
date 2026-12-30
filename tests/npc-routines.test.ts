@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { npcRoutine, villagePhase } from '../src/world/npc-routines';
+import { npcGreeting, npcRoutine, villagePhase } from '../src/world/npc-routines';
 
 test('village clock advances through a repeatable daily cycle', () => {
   assert.equal(villagePhase(0), 'morning');

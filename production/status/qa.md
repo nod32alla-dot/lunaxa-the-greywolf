@@ -22,14 +22,16 @@
 - Performance inspector is not yet connected to sampled runtime metrics.
 - Gated `?test=1` gameplay diagnostics and limited test hooks are now integrated. Browser gameplay tests still need a built-game runner and a complete scripted playtest pass.
 - No human gameplay playthrough, real phone test, Windows installer launch test, portable build test or measured p95/p99 frame-time result has been recorded.
-- The current Windows build script exists but a release artifact is not verified by the present workflow.
+- The native Windows packaging workflow now exists as a manual/tag-triggered workflow and uploads installer plus portable EXE artifacts. It has not yet been run, so its packages are not verified.
 
 ## New evidence
 
 - `src/qa/diagnostics.ts`: `d75579f`
 - `tests/playtest-diagnostics.test.ts`: `17e10f2`
-- Gated diagnostics/test-hook scene integration: `f7fd265` (CI pending at time of this status edit).
+- Gated diagnostics/test-hook scene integration: `f7fd265`; CI run `52654426691`: success.
+- Renderer artifact upload is configured in `.github/workflows/redesign-verify.yml` (commit `c1dde34`).
+- Native Windows installer/portable packaging is configured in `.github/workflows/windows-package.yml` (commit `3bb4cc1`); manual/tagged run still required.
 
 ## Next handoff
 
-Run a built-game browser smoke check and scripted movement/progression test. Add a separate Windows packaging job and record installer/portable launch evidence on Windows. Keep emulated mobile checks labelled as emulation.
+Run a built-game browser smoke check and scripted movement/progression test against the renderer artifact. Manually run the Windows packaging workflow and record installer/portable launch evidence on Windows. Keep emulated mobile checks labelled as emulation.

@@ -110,10 +110,8 @@ class GameScene extends Phaser.Scene {
     // The approach is a real repeating pixel tile, not a smooth painted oval:
     // it connects the front step to the courtyard gate without breaking walkability.
     const landing=this.add.tileSprite(520,666,176,48,'mattson-path').setOrigin(.5).setDepth(5);
-    const path=this.add.tileSprite(520,802,112,264,'mattson-path').setOrigin(.5).setDepth(5);
+    const path=this.add.tileSprite(520,820,112,304,'mattson-path').setOrigin(.5).setDepth(5);
     this.world.add([landing,path]);
-    const yardEdge=this.add.graphics();yardEdge.lineStyle(8,0x29382f,.34);
-    yardEdge.strokeRect(256,626,528,294);yardEdge.setDepth(4);this.world.add(yardEdge);
     const garden=(x:number,y:number)=>{
       const bed=this.add.container(x,y);
       bed.add([this.add.ellipse(0,25,136,20,0x17251d,.35),this.add.rectangle(0,0,116,42,0x65513a).setStrokeStyle(3,0x3e3529),this.add.rectangle(0,-1,102,29,0x3f382b)]);

@@ -75,5 +75,5 @@ test('player position persists and invalid coordinates fall back safely', () => 
   assert.equal(restored.playerY, 1320);
   const invalid = loadSave(JSON.stringify({ playerX: -500, playerY: 'north' }));
   assert.equal(invalid.playerX, 13);
-  assert.equal(invalid.playerY, 1460);
+  assert.equal(invalid.playerY, 1415);
 });

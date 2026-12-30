@@ -12,7 +12,7 @@ type StoryObject = { id: 'portrait' | 'letter' | 'blade'; label: string; at: Gri
 
 export class MattsonInteriorScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Image;
-  private playerDirection: 'front' | 'back' | 'side' = 'front';
+  private playerDirection = 0;
   private playerGrid: GridPoint = { ...START };
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -20,18 +20,18 @@ export class MattsonInteriorScene extends Phaser.Scene {
   private objective!: Phaser.GameObjects.Text;
   private dialogue?: Phaser.GameObjects.Container;
   private moveSpeed = 2.65;
-  private readonly playerRenderScale = 0.56;
+  private readonly playerRenderScale = 1.55;
   private objects: StoryObject[] = [
     { id: 'portrait', label: 'family portrait', at: { col: 4.5, row: 2.5 }, line: 'The Mattson family portrait. Ray is there, younger and solemn, standing between the people who chose to call him their own. The frame has been dusted recently.' },
     { id: 'letter', label: 'old letter', at: { col: 7.5, row: 2.5 }, line: 'A folded letter, its edges softened by years. The handwriting is familiar, but the last lines have been crossed out. Someone did not want this message read.' },
     { id: 'blade', label: 'keepsake blade', at: { col: 9.5, row: 5.5 }, line: 'A practice blade from Ray’s years under the Mattson roof. The grip is worn smooth. It is not a weapon fit for the road, but it carries the memory of his first lessons.' },
   ];
   constructor() { super('MattsonInteriorScene'); }
-  preload(): void { this.load.image('ray-int-front', '/assets/iso/ray-front.svg'); this.load.image('ray-int-back', '/assets/iso/ray-back.svg'); this.load.image('ray-int-side', '/assets/iso/ray-side.svg'); }
+  preload(): void { this.load.spritesheet('ray-reference-interior', '/assets/iso/ray-reference-sheet.png', { frameWidth: 64, frameHeight: 64 }); }
   create(): void {
     this.cameras.main.setBackgroundColor('#1b211d'); this.drawRoom(); this.drawFurniture(); this.drawStoryObjects();
     const p = gridToScreen(this.playerGrid, ORIGIN);
-    this.player = this.add.image(p.x, p.y, 'ray-int-front').setOrigin(0.5, 0.92).setScale(this.playerRenderScale).setDepth(1000 + p.y);
+    this.player = this.add.image(p.x, p.y, 'ray-reference-interior', 0).setOrigin(0.5, 0.92).setScale(this.playerRenderScale).setDepth(1000 + p.y);
     this.cursors = this.input.keyboard!.createCursorKeys();
     this.keys = this.input.keyboard!.addKeys('W,A,S,D,E,ESC') as Record<string, Phaser.Input.Keyboard.Key>;
     this.createHud(); this.cameras.main.setZoom(1.08); this.cameras.main.centerOn(640, 390);
@@ -68,8 +68,11 @@ export class MattsonInteriorScene extends Phaser.Scene {
   private nearby():StoryObject|undefined{return this.objects.map(o=>({o,d:gridDistance(this.playerGrid,o.at)})).filter(v=>v.d<1.25).sort((a,b)=>a.d-b.d)[0]?.o;}
   private showDialogue(speaker:string,line:string):void{this.dialogue?.destroy();const panel=this.add.container(0,0).setScrollFactor(0).setDepth(3000);const bg=this.add.graphics();bg.fillStyle(0x101815,0.97).fillRoundedRect(180,500,920,166,12);bg.lineStyle(2,0xb99a65,0.95).strokeRoundedRect(180,500,920,166,12);panel.add([bg,this.add.text(208,520,speaker.toUpperCase(),{fontFamily:'monospace',fontSize:'15px',color:'#e9c98b'}),this.add.text(208,552,line,{fontFamily:'Georgia, serif',fontSize:'19px',color:'#eee5d2',wordWrap:{width:860},lineSpacing:5}),this.add.text(1060,628,'E / ESC  CLOSE',{fontFamily:'monospace',fontSize:'11px',color:'#b5bda9'}).setOrigin(1,0)]);this.dialogue=panel;}
   update(_time:number,delta:number):void{if(this.dialogue){if(Phaser.Input.Keyboard.JustDown(this.keys.E)||Phaser.Input.Keyboard.JustDown(this.keys.ESC))this.dialogue.destroy();if(!this.dialogue.scene)this.dialogue=undefined;return;}const dt=Math.min(delta,34)/1000;const col=(this.keys.S.isDown||this.cursors.down.isDown?1:0)-(this.keys.W.isDown||this.cursors.up.isDown?1:0);const row=(this.keys.D.isDown||this.cursors.right.isDown?1:0)-(this.keys.A.isDown||this.cursors.left.isDown?1:0);const v=normalizeGridVector(col,row);if(v.col||v.row){this.playerGrid=moveWithGridCollision(grid,this.playerGrid,{col:v.col*this.moveSpeed*dt,row:v.row*this.moveSpeed*dt},0.17);const p=gridToScreen(this.playerGrid,ORIGIN);this.player.setPosition(p.x,p.y).setDepth(1000+p.y);
-      const direction = Math.abs(v.col) > Math.abs(v.row) ? (v.col > 0 ? 'front' : 'back') : 'side';
-      if (direction !== this.playerDirection) { this.playerDirection = direction; this.player.setTexture(direction === 'side' ? 'ray-int-side' : direction === 'back' ? 'ray-int-back' : 'ray-int-front'); }
-      this.player.setFlipX(v.row < 0 && direction === 'side');
-}const renderPoint=gridToScreen(this.playerGrid,ORIGIN);const moving=Boolean(this.keys.W.isDown||this.keys.A.isDown||this.keys.S.isDown||this.keys.D.isDown||this.cursors.up.isDown||this.cursors.down.isDown||this.cursors.left.isDown||this.cursors.right.isDown);const gait=moving?Math.sin(_time*0.018):Math.sin(_time*0.0028)*0.18;const bob=moving?Math.abs(gait)*1.35:gait*0.45;this.player.setPosition(renderPoint.x,renderPoint.y+bob).setScale(this.playerRenderScale,this.playerRenderScale*(1+(moving?gait*0.035:gait*0.012))).setDepth(1000+renderPoint.y);const item=this.nearby();const atExit=gridDistance(this.playerGrid,EXIT)<1.0;this.prompt.setText(item?'E  •  Inspect '+item.label:atExit?'E  •  Leave the house':'');if(item&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.objective.setText('OBJECTIVE  •  The house holds pieces of Ray’s past');this.showDialogue('Ray',item.line);}else if(atExit&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.scene.start('IsometricFrosthollowScene');}}
+      this.playerDirection = Math.abs(v.col) >= Math.abs(v.row)
+        ? (v.col > 0 ? 0 : 1)
+        : (v.row < 0 ? 2 : 3);
+      const walkPose = Math.floor(_time / 145) % 2;
+      this.player.setFrame(4 + this.playerDirection + walkPose * 4);
+}const renderPoint=gridToScreen(this.playerGrid,ORIGIN);const moving=Boolean(this.keys.W.isDown||this.keys.A.isDown||this.keys.S.isDown||this.keys.D.isDown||this.cursors.up.isDown||this.cursors.down.isDown||this.cursors.left.isDown||this.cursors.right.isDown);const gait=moving?Math.sin(_time*0.018):Math.sin(_time*0.0028)*0.18;const bob=moving?Math.abs(gait)*1.35:gait*0.45;this.player.setPosition(renderPoint.x,renderPoint.y+bob).setScale(this.playerRenderScale,this.playerRenderScale*(1+(moving?gait*0.035:gait*0.012))).setDepth(1000+renderPoint.y);
+    if (!moving) this.player.setFrame(this.playerDirection);const item=this.nearby();const atExit=gridDistance(this.playerGrid,EXIT)<1.0;this.prompt.setText(item?'E  •  Inspect '+item.label:atExit?'E  •  Leave the house':'');if(item&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.objective.setText('OBJECTIVE  •  The house holds pieces of Ray’s past');this.showDialogue('Ray',item.line);}else if(atExit&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.scene.start('IsometricFrosthollowScene');}}
 }

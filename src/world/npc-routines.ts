@@ -13,7 +13,7 @@ export function villagePhase(seconds: number): RoutinePhase {
 const destinations: Record<string, Record<RoutinePhase, { x: number; y: number; activity: string }>> = {
   Mara: {
     morning: { x: 755, y: 755, activity: 'Opening the quartermaster stall by the north gate' },
-    day: { x: 720, y: 735, activity: 'Sorting caravan supplies in the courtyard' },
+    day: { x: 720, y: 735, activity: 'Sorting caravan supplies' },
     evening: { x: 755, y: 755, activity: 'Closing the quartermaster stall' },
     night: { x: 700, y: 770, activity: 'Resting after a long shift' }
   },
@@ -26,18 +26,18 @@ const destinations: Record<string, Record<RoutinePhase, { x: number; y: number; 
   Tomas: {
     morning: { x: 700, y: 625, activity: 'Lighting the forge' },
     day: { x: 720, y: 650, activity: 'Working at the forge' },
-    evening: { x: 650, y: 850, activity: 'Joining the courtyard gathering' },
+    evening: { x: 590, y: 850, activity: 'Joining the courtyard campfire gathering' },
     night: { x: 680, y: 650, activity: 'Resting after the forge closes' }
   },
   Sella: {
     morning: { x: 750, y: 875, activity: 'Preparing for the hunt' },
     day: { x: 760, y: 885, activity: 'Checking the northern trail' },
-    evening: { x: 650, y: 790, activity: 'Sharing a hunter’s tale by the fire' },
+    evening: { x: 600, y: 790, activity: 'Sharing a hunter’s tale by the campfire' },
     night: { x: 750, y: 880, activity: 'Resting near the homestead gate' }
   },
   Sentinel: {
     morning: { x: 860, y: 700, activity: 'Taking the morning watch' },
-    day: { x: 885, y: 735, activity: 'Patrolling the northern road' },
+    day: { x: 885, y: 735, activity: 'Patrolling the eastern road' },
     evening: { x: 860, y: 700, activity: 'Changing the watch' },
     night: { x: 830, y: 720, activity: 'Keeping the night watch' }
   }

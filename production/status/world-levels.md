@@ -43,3 +43,12 @@
 - Frosthollow's campfire is now an interactable rest point: it restores health and persists progress.
 - Added movement tests for obstructed, fully blocked and already-safe arrival points.
 - Remaining QA: verify each gate's actual spawn placement and campfire interaction in a running game; ensure the full region loop is reachable without collision dead ends.
+
+
+## Settlement life pass
+
+- Extended the four-minute village schedule with an evening campfire gathering for Edrin, Tomas and Sella; their waypoints are arranged around the Frosthollow fire.
+- Added short, character-specific proximity greetings for Mara, Edrin, Tomas, Sella and the Sentinel. Greetings appear only while Ray is within speaking distance and disappear when he moves away.
+- Integrated greeting visibility into the existing region-aware NPC simulation and retained collision-aware waypoint movement.
+- Added regression coverage for evening gathering locations, greeting identity and speaking-distance boundaries.
+- Remaining QA: verify NPC pathing around props and the campfire gathering visually in a running game; tune waypoints if sprites overlap.

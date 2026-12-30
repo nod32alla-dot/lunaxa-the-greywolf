@@ -20,19 +20,19 @@ const destinations: Record<string, Record<RoutinePhase, { x: number; y: number; 
   Edrin: {
     morning: { x: 230, y: 650, activity: 'Reading the village records' },
     day: { x: 270, y: 680, activity: 'Walking the village square' },
-    evening: { x: 230, y: 650, activity: 'Keeping the old histories' },
+    evening: { x: 500, y: 790, activity: 'Sharing village stories by the campfire' },
     night: { x: 205, y: 670, activity: 'Resting by the hearth' }
   },
   Tomas: {
     morning: { x: 590, y: 620, activity: 'Lighting the forge' },
     day: { x: 620, y: 645, activity: 'Working at the forge' },
-    evening: { x: 590, y: 620, activity: 'Putting away his tools' },
+    evening: { x: 550, y: 850, activity: 'Joining the evening gathering' },
     night: { x: 560, y: 645, activity: 'Resting after the forge closes' }
   },
   Sella: {
     morning: { x: 740, y: 850, activity: 'Preparing for the hunt' },
     day: { x: 780, y: 875, activity: 'Checking the forest trail' },
-    evening: { x: 740, y: 850, activity: 'Returning from the hunt' },
+    evening: { x: 600, y: 790, activity: 'Sharing a hunter’s tale by the fire' },
     night: { x: 710, y: 870, activity: 'Resting near the village edge' }
   },
   Sentinel: {
@@ -48,4 +48,18 @@ export function npcRoutine(name: string, seconds: number): Routine | undefined {
   const schedule = destinations[name];
   const stop = schedule?.[phase];
   return stop ? { phase, target: { x: stop.x, y: stop.y }, activity: stop.activity } : undefined;
+}
+
+const greetings: Record<string, string> = {
+  Mara: 'Good to see you, Ray.',
+  Edrin: 'The old stories remember everything.',
+  Tomas: 'The forge can wait a moment.',
+  Sella: 'The forest has been quiet today.',
+  Sentinel: 'Keep to the road, hunter.'
+};
+
+/** Returns a short contextual greeting while Ray is close enough to speak. */
+export function npcGreeting(name: string, distance: number, radius = 112): string | undefined {
+  if (!Number.isFinite(distance) || distance < 0 || distance > radius) return undefined;
+  return greetings[name];
 }

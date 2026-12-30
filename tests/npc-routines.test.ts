@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { npcRoutine, villagePhase } from '../src/world/npc-routines';
+import { npcGreeting, npcRoutine, villagePhase } from '../src/world/npc-routines';
 
 test('village clock advances through a repeatable daily cycle', () => {
   assert.equal(villagePhase(0), 'morning');
@@ -20,4 +20,20 @@ test('named villagers have distinct phase-based routines', () => {
   assert.equal(npcRoutine('Sentinel', 90)?.activity, 'Patrolling the eastern road');
   assert.notDeepEqual(npcRoutine('Mara', 90)?.target, npcRoutine('Sentinel', 90)?.target);
   assert.equal(npcRoutine('Unknown', 90), undefined);
+});
+
+test('Edrin, Tomas and Sella gather around the campfire in the evening', () => {
+  for (const name of ['Edrin', 'Tomas', 'Sella']) {
+    const routine = npcRoutine(name, 200);
+    assert.equal(routine?.phase, 'evening');
+    assert.match(routine?.activity ?? '', /campfire|gathering|fire/i);
+    assert.ok(Math.hypot((routine?.target.x ?? 0) - 550, (routine?.target.y ?? 810) - 810) < 90);
+  }
+});
+
+test('NPC greetings appear only within speaking distance', () => {
+  assert.equal(npcGreeting('Mara', 80), 'Good to see you, Ray.');
+  assert.equal(npcGreeting('Mara', 113), undefined);
+  assert.equal(npcGreeting('Unknown', 20), undefined);
+  assert.equal(npcGreeting('Mara', Number.NaN), undefined);
 });

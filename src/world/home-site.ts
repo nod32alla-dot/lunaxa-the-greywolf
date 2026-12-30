@@ -7,7 +7,7 @@ export const MATTSON_INTERIOR = {
   exit: { x: 520, y: 1542 },
   note: { x: 520, y: 1382 },
   portrait: { x: 520, y: 1255 },
-  blade: { x: 310, y: 1430 },
+  blade: { x: 390, y: 1430 },
   walls: [
     { x: 300, y: 1190, width: 440, height: 24 },
     { x: 300, y: 1190, width: 24, height: 400 },

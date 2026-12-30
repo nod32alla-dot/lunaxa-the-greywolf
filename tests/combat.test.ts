@@ -42,3 +42,20 @@ test('stamina regenerates only while idle', () => {
   combat.update(0.05);
   assert.equal(combat.stamina, 30.9);
 });
+
+test('attack controller honours data-driven startup, active and recovery windows', () => {
+  const combat = new CombatController();
+  assert.equal(combat.tryAttack(8, { startupSeconds: 0.09, activeSeconds: 0.11, recoverySeconds: 0.18 }), true);
+  assert.equal(combat.update(0.08).phase, 'startup');
+  assert.equal(combat.update(0.01).phase, 'active');
+  assert.equal(combat.update(0.10).activeFrame, true);
+  assert.equal(combat.update(0.01).phase, 'recovery');
+  assert.equal(combat.update(0.17).phase, 'recovery');
+  assert.equal(combat.update(0.01).phase, 'idle');
+});
+
+test('invalid attack timings fall back to safe defaults', () => {
+  const combat = new CombatController();
+  assert.equal(combat.tryAttack(8, { startupSeconds: -1, activeSeconds: 0, recoverySeconds: Number.NaN }), true);
+  assert.equal(combat.update(0.10).phase, 'active');
+});

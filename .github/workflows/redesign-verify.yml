@@ -30,3 +30,10 @@ jobs:
         run: npm test
       - name: Build renderer
         run: npm run build
+      - name: Upload renderer build
+        uses: actions/upload-artifact@v4
+        with:
+          name: lunaxa-renderer-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

@@ -34,3 +34,12 @@
 - Added low-amplitude, staggered canopy sway to the existing procedural tree clusters.
 - Added regression tests for effects atlas dimensions, frame count and palette.
 - Remaining visual QA: inspect ripple scale/placement, foliage movement and frame pacing in a running game; biome edge transitions and collision parity still need in-game review.
+
+
+## Traversal and environmental interaction pass
+
+- Added `findSafePosition` to resolve blocked travel arrival points using a bounded nearest-candidate search.
+- Travel gates now reject blocked arrivals rather than placing Ray inside a solid.
+- Frosthollow's campfire is now an interactable rest point: it restores health and persists progress.
+- Added movement tests for obstructed, fully blocked and already-safe arrival points.
+- Remaining QA: verify each gate's actual spawn placement and campfire interaction in a running game; ensure the full region loop is reachable without collision dead ends.

@@ -5,7 +5,8 @@ import { FRONTIER_POINTS_OF_INTEREST, discoverPointOfInterest, discoveredPointsO
 test('frontier points of interest have unique ids, readable descriptions and positive rewards', () => {
   const ids = FRONTIER_POINTS_OF_INTEREST.map(point => point.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.ok(FRONTIER_POINTS_OF_INTEREST.length >= 4);\n  assert.ok(FRONTIER_POINTS_OF_INTEREST.some(point => point.id === 'surveyors-last-camp' && point.description.includes('The old road does not end')));
+  assert.ok(FRONTIER_POINTS_OF_INTEREST.length >= 4);
+  assert.ok(FRONTIER_POINTS_OF_INTEREST.some(point => point.id === 'surveyors-last-camp' && point.description.includes('The old road does not end')));
   assert.ok(FRONTIER_POINTS_OF_INTEREST.every(point => point.name.length > 0 && point.description.length > 30 && point.xp > 0));
 });
 

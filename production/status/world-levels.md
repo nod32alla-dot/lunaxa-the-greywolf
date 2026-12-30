@@ -52,3 +52,14 @@
 - Integrated greeting visibility into the existing region-aware NPC simulation and retained collision-aware waypoint movement.
 - Added regression coverage for evening gathering locations, greeting identity and speaking-distance boundaries.
 - Remaining QA: verify NPC pathing around props and the campfire gathering visually in a running game; tune waypoints if sprites overlap.
+
+
+## NPC relationship pass
+
+- Added persistent per-NPC trust scores for Mara, Edrin, Tomas, Sella and the Sentinel; older saves receive zeroed defaults during load.
+- Added bounded trust scoring and four relationship tiers: stranger, acquaintance, trusted and close ally.
+- Connected existing meaningful dialogue outcomes to trust changes: accepting Mara's investigation, recording Edrin's clue, helping Tomas, taking/completing Sella's contract and asking the Sentinel about patrols.
+- Tomas's assistance also improves Mattsons faction reputation; the Sentinel's patrol discussion improves Royal Guard reputation. NPC trust and faction reputation remain separate records.
+- Dialogue displays the current relationship tier and score.
+- Added unit coverage for tier thresholds, score bounds, independent faction reputation changes and save migration.
+- Remaining QA: verify the relationship line fits the dialogue panel at desktop and compact viewport sizes; tune choice rewards after playtesting.

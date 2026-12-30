@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - "redesign/multi-workstream-rebuild"
+      - "stream/**"
   pull_request:
     branches:
       - "redesign/multi-workstream-rebuild"
+      - "stream/**"
   workflow_dispatch:
 
 permissions:

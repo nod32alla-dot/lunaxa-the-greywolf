@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="256" viewBox="0 0 352 256" shape-rendering="crispEdges">
+  <!-- Ground shadow and the exposed east wall sit behind the roof. -->
+  <path d="M16 220 176 174 336 220 176 252Z" fill="#18251f"/>
+  <path d="M266 142 300 128 300 218 266 234Z" fill="#6e705e"/>
+  <path d="M276 150 292 144 292 212 276 220Z" fill="#858673"/>
+  <rect x="68" y="142" width="216" height="92" fill="#a99a78"/>
+  <rect x="68" y="142" width="216" height="12" fill="#c0b18a"/>
+  <rect x="68" y="218" width="216" height="16" fill="#57594e"/>
+  <rect x="68" y="226" width="216" height="8" fill="#3b443b"/>
+  <!-- Chimney is deliberately low-contrast and partly hidden by the roof. -->
+  <path d="M250 14h36v72h-36z" fill="#555b51"/>
+  <path d="M246 8h44v12h-44z" fill="#747565"/>
+  <path d="M258 28h20v12h-20zM258 52h20v12h-20z" fill="#6e7060"/>
+  <!-- Broad roof silhouette and two coherent roof planes. -->
+  <path d="M176 8 344 102 316 156 176 194 36 156 8 102Z" fill="#1c2b27"/>
+  <path d="M176 16 20 102 176 174Z" fill="#536054"/>
+  <path d="M176 16 332 102 176 174Z" fill="#394b42"/>
+  <!-- Shingle clusters: broad stepped bands, never per-pixel noise. -->
+  <g fill="#667263">
+    <path d="M132 48h20v8h-20zM84 76h28v8H84zM44 104h28v8H44z"/>
+    <path d="M156 68h12v8h-12zM108 96h24v8h-24zM68 124h28v8H68z"/>
+  </g>
+  <g fill="#46564b">
+    <path d="M204 48h20v8h-20zM240 76h28v8h-28zM280 104h28v8h-28z"/>
+    <path d="M184 68h12v8h-12zM220 96h24v8h-24zM260 124h28v8h-28z"/>
+  </g>
+  <g fill="#2b3b33">
+    <path d="M120 60h24v8h-24zM64 88h24v8H64zM112 116h28v8h-28z"/>
+    <path d="M208 60h24v8h-24zM264 88h24v8h-24zM212 116h28v8h-28z"/>
+  </g>
+  <path d="M172 18h8v156h-8z" fill="#293a31"/>
+  <path d="M28 106 176 178 324 106 316 158 176 194 36 158Z" fill="#27372f"/>
+  <path d="M44 150 176 184 308 150 300 166 176 202 52 166Z" fill="#71806a"/>
+  <!-- Front-facing timber frame and limewashed infill. -->
+  <path d="M76 166h200v64H76z" fill="#b7a783"/>
+  <path d="M76 166h12v64H76zM264 166h12v64h-12z" fill="#594631"/>
+  <path d="M96 166h8v64h-8zM248 166h8v64h-8z" fill="#72583d"/>
+  <path d="M88 174h176v8H88zM88 222h176v8H88z" fill="#70563b"/>
+  <path d="M112 182h8v40h-8zM232 182h8v40h-8z" fill="#806342"/>
+  <!-- Windows: readable amber panes, dark frames, simple crossbars. -->
+  <g>
+    <path d="M116 180h36v42h-36z" fill="#332f28"/>
+    <path d="M124 188h20v26h-20z" fill="#b77d43"/>
+    <path d="M128 192h12v18h-12z" fill="#e1b66d"/>
+    <path d="M132 188h4v26h-4zM124 200h20v4h-20z" fill="#493c2c"/>
+    <path d="M200 180h36v42h-36z" fill="#332f28"/>
+    <path d="M208 188h20v26h-20z" fill="#b77d43"/>
+    <path d="M212 192h12v18h-12z" fill="#e1b66d"/>
+    <path d="M216 188h4v26h-4zM208 200h20v4h-20z" fill="#493c2c"/>
+  </g>
+  <!-- Door and lintel. -->
+  <path d="M156 174h40v64h-40z" fill="#2b2923"/>
+  <path d="M160 182h32v56h-32z" fill="#59402e"/>
+  <path d="M164 190h24v20h-24z" fill="#745238"/>
+  <path d="M164 216h24v16h-24z" fill="#493528"/>
+  <path d="M184 208h4v4h-4z" fill="#e0b56e"/>
+  <!-- Porch, two broad stone steps and the threshold. -->
+  <path d="M132 236h88v8h-88z" fill="#76583c"/>
+  <path d="M140 244h72v8h-72z" fill="#7d806e"/>
+  <path d="M148 252h56v4h-56z" fill="#4d584e"/>
+  <path d="M136 240h80v4h-80z" fill="#a18a62"/>
+  <!-- Small family crest plaque: no tiny text baked into the art. -->
+  <path d="M168 160h16v12h-16z" fill="#3c473d"/>
+  <path d="M172 164h8v4h-8z" fill="#c5ad79"/>
+  <path d="M176 164h4v4h-4z" fill="#e1b66d"/>
+</svg>

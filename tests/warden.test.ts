@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { wardenAttack, wardenAttackHits, wardenPhase, wardenTuning } from '../src/enemies/warden';
+import { wardenAttack, wardenAttackHits, wardenPhase, wardenTuning, wardenPhaseChanged, wardenStaggerDuration, wardenKnockbackScale } from '../src/enemies/warden';
 
 test('Greywood Warden phases escalate at 60 and 25 percent health', () => {
   assert.equal(wardenPhase(0.9), 1);
@@ -28,4 +28,18 @@ test('attack hit checks distinguish radial, charge and frontal sweep zones', () 
   assert.equal(wardenAttackHits('lunge', 150, 1, tune), false);
   assert.equal(wardenAttackHits('sweep', 100, 1, tune), true);
   assert.equal(wardenAttackHits('sweep', 100, 2, tune), false);
+});
+
+
+test('phase transitions only trigger when the Warden escalates', () => {
+  assert.equal(wardenPhaseChanged(1, 2), true);
+  assert.equal(wardenPhaseChanged(2, 3), true);
+  assert.equal(wardenPhaseChanged(2, 2), false);
+  assert.equal(wardenPhaseChanged(3, 1), false);
+});
+
+test('late phases resist hit interruption and knockback', () => {
+  assert.ok(wardenStaggerDuration(1) > wardenStaggerDuration(3));
+  assert.ok(wardenKnockbackScale(1) > wardenKnockbackScale(3));
+  assert.equal(wardenKnockbackScale(3), 0.25);
 });

@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateAssets,overlaps,type AssetDefinition} from '../src/assets/asset-schema';
+const asset=(id:string,x:number,y:number,w=1,d=1,solid=true):AssetDefinition=>({id,kind:'chair',position:{x,y},footprint:{width:w,depth:d},height:2,pivot:'ground-center',rotation:0,solid,interactionAnchors:[]});
+test('detects footprint overlap between solid assets',()=>assert.equal(overlaps(asset('a',2,2,2,1),asset('b',3,2)),true));
+test('allows adjacent footprints without false overlap',()=>assert.equal(overlaps(asset('a',2,2),asset('b',3,2)),false));
+test('flags solid overlaps as errors',()=>assert.equal(validateAssets([asset('a',2,2),asset('b',2,2)])[0]?.code,'OVERLAP'));
+test('does not treat non-solid decoration as blocking collision',()=>assert.equal(validateAssets([asset('a',2,2,1,1,true),asset('b',2,2,1,1,false)]).length,0));
+test('flags assets outside the room',()=>assert.equal(validateAssets([asset('a',0,0)])[0]?.code,'OUT_OF_BOUNDS'));
+test('flags invalid footprint dimensions',()=>assert.equal(validateAssets([asset('a',2,2,0,1)])[0]?.code,'INVALID_DIMENSIONS'));
+test('accepts a valid separated room layout',()=>assert.equal(validateAssets([asset('a',2,2,2,2),asset('b',5,2),asset('c',7,5)]).length,0));

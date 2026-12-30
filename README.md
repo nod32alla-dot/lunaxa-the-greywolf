@@ -58,7 +58,7 @@ Output is written to `release/`:
 - `Lunaxa-Greywolf-0.1.0-x64.exe` — assisted Windows installer (NSIS).
 - `Lunaxa-Greywolf-0.1.0-Portable.exe` — portable Windows build.
 
-A Windows `.exe` is not produced by a Linux renderer build. The repository now includes a native Windows packaging workflow. Open **Actions → Windows packaging → Run workflow** on the redesign branch; after it succeeds, download the `lunaxa-windows-<commit>` artifact containing the installer and portable executable. The workflow has been configured but its first run has not yet been verified.
+A Windows `.exe` is not produced by a Linux renderer build. The repository includes a native Windows packaging workflow. It runs on pushes to `redesign/multi-workstream-rebuild` and can also be started manually from **Actions → Windows packaging → Run workflow**. After a successful run, download the `lunaxa-windows-<commit>` artifact containing the installer and portable executable. The workflow validates TypeScript, runs the test suite, builds the renderer, and packages both Windows targets.
 
 ## Engineering notes
 

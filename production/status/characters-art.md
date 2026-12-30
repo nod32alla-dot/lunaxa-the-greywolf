@@ -1,28 +1,37 @@
 # Workstream 4 — Characters and visual assets
 
-**State:** Pipeline contract prepared; actual art production outstanding  
+**State:** Ray's first six-state, four-direction sprite set integrated in Phaser; CI verification pending.  
 **Owned paths:** `src/characters/**`, `public/assets/**`, art documents and asset tests.
 
 ## Delivered
 
-- Existing Phaser scene still renders actors and environment using generated Graphics/placeholders.
-- Directional animation state selector defines priority: dead, hurt, dodge, attack, walk, idle.
-- New sprite-sheet contract validates frame grid, dimensions and duplicate/missing/out-of-range clips.
-- Required player state/facing combinations are enumerated (six states × four directions).
+- Added an original crisp-pixel SVG sprite sheet at `public/assets/ray-directional.svg`.
+- Sprite sheet contains 72 aligned 32×40 frames: six animation states × four facings × three frames.
+- States: idle, walk, attack, dodge, hurt and dead.
+- Integrated directional clips into Phaser and connected player movement, attack, dodge, damage and death to the corresponding animation states.
+- Action animations have priority over movement and return to idle/walk after completion.
+- Replaced Ray's geometric placeholder with the sprite while preserving the player container, camera follow, collision movement and depth sorting.
+- Added regression coverage for frame dimensions, frame count, six-state/four-direction contract and palette.
+- Added a four-sprite enemy atlas for forest slime, skeleton, wolf, and crypt guardian silhouettes; connected it to enemy spawning.
+- Routed enemy hit-flash feedback to the visible sprite rather than the now-hidden geometric placeholder.
 
-## Evidence
+## Verification
 
-- `src/characters/animation.ts` exists from the preceding implementation cycle.
-- `src/characters/asset-contract.ts`: `c1ec385`
-- `tests/character-asset-contract.test.ts`: `cfe59ae`
-- Asset-contract CI test passed.
+- PR #15 is the review and CI gate for this work.
+- Previous CI run caught a TypeScript index-order error in animation setup; it was corrected by explicitly iterating direction index and direction name.
+- Latest commit must pass type-check, tests and renderer build before merge.
+- No browser screenshot or human visual playtest has yet been completed.
 
-## Limitations
+## Art direction
 
-- No actual directional Ray spritesheet, NPC sheets, enemy sheets, terrain tile set or integrated animation frame assets have been committed.
-- Animation selection is not yet wired to real sprite frames.
-- No approved reference sheet or paid-generation spend cap exists.
+Keep Ray's established identity: ash-brown hair, weathered steel-blue mantle, charcoal/iron layers, ochre belt and understated northern ranger silhouette. Preserve the 16-bit palette and crisp pixel edges. Do not replace established canon or introduce a different art style.
 
-## Next handoff
+## Remaining work
 
-Lock the art scale/palette/pivots in `art/LOOK.md`; make a low-cost review brief and validate a single Ray idle/walk test sheet before expanding to six player states and enemy/NPC sets. Do not launch billed generation without the agreed spend cap. A manifest alone is not an art deliverable.
+- Refine the first-pass sprite silhouettes and facing-specific poses after visual review.
+- Replace the existing static NPC portraits with consistent directional/animated character sprites.
+- Replace placeholder forest, village, cavern and ruin terrain/props in small reviewable batches.
+- Add hit effects, directional sword arcs and environmental animation assets.
+- Run the built renderer in a browser and inspect sprite scale, pivots, sorting and animation transitions.
+
+This is a functional first pass, not a final art-complete release.

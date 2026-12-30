@@ -47,3 +47,7 @@ You are the environment-design and gameplay-integration workstream for Lunaxa: T
 - itch.io, [Medieval Town 32×32 top-down RPG kit](https://itch.io/t/7220143/medieval-town-a-32x32-top-down-rpg-kit-you-can-build-a-whole-town-with) — modular wall sets, props, animations and explicit collision/occlusion support.
 - itch.io, [RPG House Tileset](https://diogo-vernier.itch.io/rpg-house-tileset) — a 16×16 modular structure with roof, walls, door, windows and furniture.
 - Game Art Style, [Top-down tile-based pixel art](https://gameartstyle.loopyhop.com/styles/topdown-tile-pixel/) — visible elevations, actor scale, steps, overlap and tile layering as the spatial grammar.
+- itch.io, [Medieval Village — 32×32 Top-Down Pixel Art](https://wildyard.itch.io/medieval-village-top-down-pixel-art-tileset-32x32) — modular buildings, large props and autotile transitions in one palette.
+- Vinish.Dev, [Free Medieval Village Buildings](https://vinish.dev/free-2d-game-assets/medieval-village) — individual house sprites with declared pivots and one consistent 3⁄4 scale; CC BY 4.0.
+- itch.io, [Medieval Village Exterior — 32×32 Pixel Art](https://stonebit-studio.itch.io/medieval-village-exterior-3232) — modular 32×32 pieces, crisp edges and explicit tile/collision metadata.
+- itch.io, [Medieval Village Tileset — 16×16](https://riekahq.itch.io/medieval-village-tileset) — 29-colour palette, separate sprites, animation strips and atlas JSON.

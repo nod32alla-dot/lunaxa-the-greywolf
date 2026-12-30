@@ -52,3 +52,12 @@
 - Integrated greeting visibility into the existing region-aware NPC simulation and retained collision-aware waypoint movement.
 - Added regression coverage for evening gathering locations, greeting identity and speaking-distance boundaries.
 - Remaining QA: verify NPC pathing around props and the campfire gathering visually in a running game; tune waypoints if sprites overlap.
+
+
+## NPC dialogue pass
+
+- Added a reusable, typed dialogue layer with character-specific lines for morning, day, evening and night.
+- Dialogue references the current Last Passenger quest state, so villagers acknowledge whether the case is open, under investigation, awaiting a decision or resolved.
+- Integrated contextual dialogue into the existing NPC interaction flow while retaining the established quest, trade, crafting and contract choices.
+- Added tests for time-of-day variation, quest-state variation and unknown NPC handling.
+- Remaining QA: review the dialogue panel at desktop and mobile sizes and verify narrative tone against the final quest branches.

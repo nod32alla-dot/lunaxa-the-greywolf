@@ -190,8 +190,11 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
       this.player.setDepth(100 + movingPoint.y);
     }
     const npc = this.nearestNpc();
-    this.prompt.setText(npc ? `E  •  Speak with ${npc.name}` : '');
-    if (npc && Phaser.Input.Keyboard.JustDown(this.keys.E)) this.interact(npc);
+    const houseDoor: GridPoint = { col: 6.5, row: 6.5 };
+    const nearHouse = gridDistance(this.playerGrid, houseDoor) <= 1.15;
+    this.prompt.setText(nearHouse ? 'E  •  Enter the Mattson house' : npc ? `E  •  Speak with ${npc.name}` : '');
+    if (nearHouse && Phaser.Input.Keyboard.JustDown(this.keys.E)) this.scene.start('MattsonInteriorScene');
+    else if (npc && Phaser.Input.Keyboard.JustDown(this.keys.E)) this.interact(npc);
     if (this.maraSpoken && this.edrinSpoken) this.objective.setText('OBJECTIVE  •  Follow Mara’s dispatch lead beyond Frosthollow');
   }
 }

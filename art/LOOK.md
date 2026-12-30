@@ -17,3 +17,10 @@
 5. NPC portraits and dialogue illustrations.
 
 Do not call the current code-drawn actor sprites final character art. They are functional stand-ins until the dedicated sprite-sheet pass.
+
+
+## Mattson House opening — scale and motion checks
+- The starting view is composed around one focal building: the Mattson family house, its front path and enclosed courtyard.
+- Ray's 32×40 directional frames render at a consistent 1.55 scale (about 62 world pixels high). The 64×64 NPC atlas frames render at 0.94 (about 60 world pixels high). The difference compensates for the source-frame padding rather than changing character stature.
+- NPC idle motion is a small vertical bob, not a squash/stretch scale animation. Tree crowns share one sway period and amplitude, with staggered phase offsets. Campfire motion is driven by its sprite-sheet animation alone; a second scale tween is not layered on top.
+- The façade collision footprint is authored from the same shared home-site coordinates as the opening spawn and doorstep interaction. The visible walls and the blocking area must remain aligned.

@@ -1,8 +1,18 @@
-# Lunaxa: The Greywolf — Windows Desktop RPG
+# Lunaxa: The Greywolf — 2D Isometric Action RPG
 
-A Windows-first, top-down 2D action RPG vertical slice set in the northern frontier of Lunaxa. The protagonist is Ray the Greywolf. This project uses Phaser 3 + TypeScript for gameplay and Electron for a Windows desktop shell.
+A browser-first and Windows-desktop 2D isometric action RPG set in the northern frontier of Lunaxa. The active redesign uses Phaser 3 + TypeScript, Tiled-compatible isometric map data, and modular sprite assets. The earlier top-down prototype remains available at `legacy.html` during migration.
 
-## Current vertical slice
+## Active redesign: Frosthollow isometric slice
+
+- The default entry point (`/`) now boots the new 2:1 isometric scene.
+- Logical ground grid: 64×32 tiles; game logic stores fractional tile coordinates and projects them to screen space.
+- Tiled JSON owns the Ground and Path layers; props and actors are modular sprites anchored at their ground contact point.
+- Actors and props are depth-sorted by their projected foot Y coordinate.
+- Grid-cell collision is separate from sprite artwork.
+- Edrin and Mara dialogue introduces the homecoming and **The Last Passenger** quest.
+- The prior implementation is preserved at `/legacy.html` while combat, inventory, save data, and other systems are migrated into the new architecture.
+
+## Previous prototype features
 
 - Opening inside the Mattson family house in Frosthollow: an original isometric pixel-art cutaway interior, interactive family keepsakes and Edrin’s note, then a readable courtyard and front path. The northern road leads onward to the forest, eastern ruins and cavern.
 - Keyboard movement and directional close-range attacks; dodge with temporary invulnerability.

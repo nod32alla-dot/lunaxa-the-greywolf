@@ -1,10 +1,11 @@
 import type { Rect, Point } from '../player/movement';
+import { isInsideIsometricRoom } from './isometric';
 
 /** Playable interior footprint for Ray's childhood home. */
 export const MATTSON_INTERIOR = {
   bounds: { left: 300, top: 1190, right: 740, bottom: 1590 },
   spawn: { x: 470, y: 1415 },
-  exit: { x: 520, y: 1542 },
+  exit: { x: 520, y: 1510 },
   note: { x: 520, y: 1382 },
   portrait: { x: 520, y: 1255 },
   blade: { x: 390, y: 1430 },
@@ -18,11 +19,7 @@ export const MATTSON_INTERIOR = {
 };
 
 export function isInsideMattsonHome(point: Point): boolean {
-  return Number.isFinite(point.x) && Number.isFinite(point.y) &&
-    point.x > MATTSON_INTERIOR.bounds.left + 24 &&
-    point.x < MATTSON_INTERIOR.bounds.right - 24 &&
-    point.y > MATTSON_INTERIOR.bounds.top + 24 &&
-    point.y < MATTSON_INTERIOR.bounds.bottom - 24;
+  return Number.isFinite(point.x) && Number.isFinite(point.y) && isInsideIsometricRoom(point);
 }
 
 

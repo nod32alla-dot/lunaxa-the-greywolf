@@ -28,3 +28,14 @@ export function wardenAttackHits(attack: WardenAttack, distance: number, angleFr
   if (attack === 'lunge') return distance <= tuning.lungeLength && Math.abs(angleFromAim) <= 0.34;
   return distance <= tuning.sweepRadius && Math.abs(angleFromAim) <= 1.18;
 }
+export function wardenPhaseChanged(previous: WardenPhase, next: WardenPhase): boolean {
+  return next > previous;
+}
+
+export function wardenStaggerDuration(phase: WardenPhase): number {
+  return phase === 3 ? 0.12 : phase === 2 ? 0.16 : 0.2;
+}
+
+export function wardenKnockbackScale(phase: WardenPhase): number {
+  return phase === 3 ? 0.25 : phase === 2 ? 0.4 : 0.55;
+}

@@ -170,9 +170,9 @@ class GameScene extends Phaser.Scene {
       this.add.rectangle(658,1578,164,24,0x4a3a2e),
       this.add.rectangle(520,1240,380,10,0x72563d),
       this.add.rectangle(520,1250,356,6,0x8d6c4b),
-      this.add.rectangle(520,1510,210,74,0x71533b).setStrokeStyle(4,0x3d3027),
-      this.add.rectangle(520,1510,178,48,0x9b7c58),
-      this.add.rectangle(520,1510,152,26,0xb9a17a),
+      this.add.rectangle(520,1390,210,74,0x71533b).setStrokeStyle(4,0x3d3027),
+      this.add.rectangle(520,1390,178,48,0x9b7c58),
+      this.add.rectangle(520,1390,152,26,0xb9a17a),
       this.add.rectangle(408,1320,112,20,0x5b4533).setStrokeStyle(3,0x33291f),
       this.add.rectangle(408,1300,96,18,0x876a4b),
       this.add.rectangle(408,1288,82,8,0x3b342b),
@@ -197,8 +197,8 @@ class GameScene extends Phaser.Scene {
     for(let y=1248;y<1540;y+=32)seams.lineBetween(342,y,698,y);
     for(let x=360;x<700;x+=64)seams.lineBetween(x,1248,x,1540);
     room.add(seams);
-    room.add(this.add.rectangle(520,1430,178,88,0x59604c).setStrokeStyle(4,0x354239));
-    room.add(this.add.rectangle(520,1430,144,58,0x8a7958).setStrokeStyle(3,0x4d4938));
+    room.add(this.add.rectangle(520,1478,178,64,0x59604c).setStrokeStyle(4,0x354239));
+    room.add(this.add.rectangle(520,1478,144,42,0x8a7958).setStrokeStyle(3,0x4d4938));
     const lamp=this.add.container(520,1262);lamp.add([this.add.rectangle(0,0,18,22,0x46372c),this.add.rectangle(0,-4,10,10,0xd5a15c),this.add.circle(0,-12,5,0xe4ba75,.8)]);room.add(lamp);
     const note=this.add.container(MATTSON_INTERIOR.note.x,MATTSON_INTERIOR.note.y);
     note.add([this.add.ellipse(0,10,38,12,0x4a3d2c,.4),this.add.rectangle(0,0,28,20,0xe1d3ae).setStrokeStyle(2,0x65553d),this.add.line(0,-3,-8,0,8,0,0x8a7555),this.add.text(0,-25,'NOTE',{fontFamily:'Georgia',fontSize:'10px',color:'#f0d9a1',stroke:'#29352d',strokeThickness:3}).setOrigin(.5)]);
@@ -212,7 +212,7 @@ class GameScene extends Phaser.Scene {
     const exit=this.add.container(MATTSON_INTERIOR.exit.x,MATTSON_INTERIOR.exit.y);
     exit.add([this.add.rectangle(0,0,70,12,0x6e4e32).setStrokeStyle(3,0x342a22),this.add.text(0,-23,'EXIT',{fontFamily:'Georgia',fontSize:'11px',color:'#f0d9a1',stroke:'#29352d',strokeThickness:3}).setOrigin(.5)]);
     exit.setDepth(MATTSON_INTERIOR.exit.y+12);exit.setData({name:'Front door',role:'home-exit'});room.add(exit);this.interactables.push(exit);
-    this.solids.push(...MATTSON_INTERIOR.walls,{x:350,y:1260,width:100,height:82},{x:580,y:1248,width:116,height:64});
+    this.solids.push(...MATTSON_INTERIOR.walls,{x:350,y:1260,width:100,height:82},{x:580,y:1248,width:116,height:64},{x:415,y:1352,width:210,height:74});
     room.setDepth(10);room.setVisible(false);this.world.add(room);
   }
   enterMattsonHome(){

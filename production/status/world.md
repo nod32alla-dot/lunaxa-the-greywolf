@@ -18,9 +18,16 @@
 
 ## Limitations
 
-- The chunk planner is currently a pure helper and is not wired into active entity/render loading.
+- The chunk planner is currently a pure helper and is not wired into render/chunk loading. A separate active-region simulation gate now pauses distant NPC routines and enemy AI, reducing off-region simulation while preserving their entities for later visits.
 - The four named areas are still regions within one 2600×1900 Phaser scene; overlays do not constitute separate authored map scenes.
 - No Tiled JSON tilemaps, streaming lifecycle, world map UI or area-specific save partitioning have been integrated.
+
+## New evidence
+
+- `src/world/region-simulation.ts`: `c987732`
+- `tests/region-simulation.test.ts`: `83c2871`
+- Shared scene integration: `3d84122` (regional culling)
+- CI run `52654287065`: success for regional culling integration.
 
 ## Next handoff
 

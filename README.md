@@ -4,7 +4,7 @@ A Windows-first, top-down 2D action RPG vertical slice set in the northern front
 
 ## Current vertical slice
 
-- Opening at the Mattson family house in Frosthollow: a readable courtyard, front path, solid house footprint and safe rest/save interaction. The northern road leads onward to the forest, eastern ruins and cavern.
+- Opening inside the Mattson family house in Frosthollow: an original isometric pixel-art cutaway interior, interactive family keepsakes and Edrin’s note, then a readable courtyard and front path. The northern road leads onward to the forest, eastern ruins and cavern.
 - Keyboard movement and directional close-range attacks; dodge with temporary invulnerability.
 - Enemy patrol/investigation/pursuit, wind-up, attack, recovery, stagger, retreat, obstacle-aware sight, knockback feedback, hit flashes, particles and loot pickups.
 - XP/level progression and skill points; four initial skill tracks.

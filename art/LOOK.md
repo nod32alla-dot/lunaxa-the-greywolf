@@ -20,7 +20,8 @@ Do not call the current code-drawn actor sprites final character art. They are f
 
 
 ## Mattson House — opening landmark asset contract
-- **Camera grammar:** oblique top-down / 3⁄4 RPG view; visible roof plane, south-facing timber-and-stone façade, readable porch and upright actors. Do not mix isometric props into this projection.
+- **Exterior camera grammar:** oblique top-down / 3⁄4 RPG view; visible roof plane, south-facing timber-and-stone façade, readable porch and upright actors.
+- **Interior camera grammar:** a deliberate isometric cutaway is used only inside the Mattson House. The room uses a 2:1 diamond floor, two raised rear walls, timber beams, stone hearth, cross-braced windows, central family table, patterned rug, cabinets and small domestic props. Keep the perspective and pixel-cluster treatment consistent across the full interior; the exterior remains 3/4 top-down.
 - **House sprite:** 352×256 native pixels, transparent canvas, origin at bottom-centre. Align major edges to an 8 px construction grid; use deliberate 4 px clusters only for small features. Draw one building per asset, not a full scene.
 - **Character relationship:** Ray and the NPC atlas read at roughly 60–62 world pixels high. The house should be about 5.7 character-heights wide and 4.1 character-heights tall, without changing actor scale.
 - **Materials and ramps:** shared near-black evergreen `#1c2b27`; roof slate-pine `#35473f → #556257`; weathered timber `#46372c → #8b6845`; cold stone `#4e5a53 → #8b9181`; limewash `#9c906f → #c5b58c`; warm window amber `#b77d43 → #e1b66d`. Keep the same overcast northern key and reserve amber for windows, lamps and quest cues.
@@ -34,9 +35,9 @@ See [prompts/mattson-house.md](prompts/mattson-house.md) for the reusable projec
 ## Mattson House interior — playable opening
 - The first new-game spawn is inside the Mattson family home, not outside in the courtyard.
 - Interior footprint is 440×400 world pixels. Keep the floor, walls, furniture, props and actor on the same pixel grid and material ramps as the exterior.
-- The room has a timber floor, stone hearth, family portrait, old training blade, table and a note from Edrin. Props have clear silhouettes and interactable anchors.
-- Collision is limited to room boundaries and substantial furniture. Keep a continuous south-facing doorway and a clear path from the spawn to the note and exit.
-- Ray is reparented into the room's depth-sorted layer so he can move in front of and behind furniture. The exterior scene remains separate and hidden while inside.
+- The room is rendered from an original isometric pixel-art SVG scene, with timber floorboards, raised stone-and-timber walls, cross-braced windows, fireplace, central table, patterned rug, cabinets, portrait and domestic plants. Interactable anchors remain separate from the backdrop: Edrin’s note, family portrait, old training blade and front door.
+- Collision is limited to the room perimeter; furniture is currently walk-around scenery rather than invisible blockers. Keep a continuous south-facing doorway and a clear path from the spawn to the note and exit.
+- Ray is reparented into the room's depth-sorted layer. The isometric backdrop is a single illustrated plane with separate interaction anchors; full per-prop occlusion and true isometric movement projection remain future polish. The exterior scene remains separate and hidden while inside.
 - Entering/exiting preserves the player's save position, restores the exterior camera bounds and does not alter the quest state. New saves begin inside; existing saved outdoor positions remain valid.
 
 ## Mattson House opening — scale and motion checks

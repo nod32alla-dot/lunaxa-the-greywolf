@@ -6,7 +6,7 @@ export function createEnemyBrain(): EnemyBrain { return { state: 'patrol', timer
 /** Small deterministic state machine. Distance is measured in world pixels. */
 export function tickEnemyBrain(brain: EnemyBrain, distance: number, dt: number, healthRatio = 1): EnemyDecision {
   const step = Math.max(0, Math.min(0.05, Number.isFinite(dt) ? dt : 0));
-  const next = { ...brain, timer: Math.max(0, brain.timer - step), attackReady: false };
+  const next = { ...brain, timer: Math.max(0, brain.timer - step) < 0.000001 ? 0 : Math.max(0, brain.timer - step), attackReady: false };
   if (next.state === 'dead') return { brain: next, moveSpeed: 0, attackNow: false, telegraph: false };
   if (healthRatio <= 0) next.state = 'dead';
   else if (next.state === 'stagger') { if (next.timer === 0) { next.state = 'pursue'; next.timer = 0.15; } }

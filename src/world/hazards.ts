@@ -24,9 +24,9 @@ export function advanceHazard(state: HazardState, deltaSeconds: number, timing: 
   // Consume each phase boundary so long frames cannot skip the warning or damage pulse.
   while (remaining > 0) {
     const untilBoundary = durations[phase] - elapsed;
-    if (remaining < untilBoundary) { elapsed += remaining; remaining = 0; }
+    if (remaining + 1e-9 < untilBoundary) { elapsed += remaining; remaining = 0; }
     else {
-      remaining -= untilBoundary;
+      remaining = Math.max(0, remaining - untilBoundary);
       elapsed = 0;
       phase = phase === 'safe' ? 'warning' : phase === 'warning' ? 'active' : 'safe';
       if (phase === 'active') damage = true;

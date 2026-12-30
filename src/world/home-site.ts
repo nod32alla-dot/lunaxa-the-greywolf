@@ -15,7 +15,7 @@ export const MATTSON_INTERIOR = {
     { x: 300, y: 1566, width: 166, height: 24 },
     { x: 574, y: 1566, width: 166, height: 24 }
   ] satisfies Rect[]
-} as const;
+};
 
 export function isInsideMattsonHome(point: Point): boolean {
   return Number.isFinite(point.x) && Number.isFinite(point.y) &&

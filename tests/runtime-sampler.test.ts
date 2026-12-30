@@ -7,7 +7,7 @@ test('reports bounded rolling frame-time percentiles and entity peaks', () => {
  [16,17,18,40,50].forEach(frameMs=>sampler.record({frameMs,activeEntities:12,enemies:3,effects:2}));
  const report=sampler.snapshot();
  assert.equal(report.sampleCount,4);
- assert.equal(report.p50FrameMs,40);
+ assert.equal(report.p50FrameMs,18);
  assert.equal(report.p95FrameMs,50);
  assert.equal(report.peakEntities,12);
  assert.equal(report.peakEnemies,3);

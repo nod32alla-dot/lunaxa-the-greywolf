@@ -5,13 +5,13 @@ import { createEnemyBrain, staggerEnemy, tickEnemyBrain } from '../src/enemies/b
 test('enemy notices, investigates and pursues at distance', () => {
   const result = tickEnemyBrain(createEnemyBrain(), 250, 0.05);
   assert.equal(result.brain.state, 'pursue');
-  assert.equal(result.moveSpeed, 58);
+  assert.equal(result.moveSpeed, 66);
 });
 
 test('enemy telegraphs before attacking and enters recovery', () => {
-  let brain = tickEnemyBrain(createEnemyBrain(), 100, 0.05).brain;
+  let brain = tickEnemyBrain(createEnemyBrain(), 70, 0.05).brain;
   assert.equal(brain.state, 'windup');
-  for (let i = 0; i < 9; i++) brain = tickEnemyBrain(brain, 100, 0.05).brain;
+  for (let i = 0; i < 9; i++) brain = tickEnemyBrain(brain, 70, 0.05).brain;
   assert.equal(brain.state, 'attack');
   assert.equal(brain.attackReady, true);
   for (let i = 0; i < 3; i++) brain = tickEnemyBrain(brain, 100, 0.05).brain;

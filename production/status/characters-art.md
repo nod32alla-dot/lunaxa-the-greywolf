@@ -1,27 +1,35 @@
 # Workstream 4 — Characters and visual assets
 
-**State:** First player movement sprite and four enemy silhouettes integrated; full character animation and environment replacement remain open.  
+**State:** Ray's first six-state, four-direction sprite set integrated in Phaser; CI verification pending.  
 **Owned paths:** `src/characters/**`, `public/assets/**`, art documents and asset tests.
 
 ## Delivered
 
-- Ray: original crisp-pixel SVG sheet with 12 aligned 32×40 frames (three movement frames for each of four directions).
-- Ray: Phaser preload and directional walk animation wiring; geometric placeholder replaced while preserving player container, camera, collision and depth behaviour.
-- Enemies: four distinct 32×32 pixel sprites for forest slime, skeletal warrior, frontier wolf and crypt guardian; integrated into the existing enemy spawn pipeline.
-- Regression tests cover Ray frame dimensions/count/palette and enemy sheet dimensions/count/palette.
+- Added an original crisp-pixel SVG sprite sheet at `public/assets/ray-directional.svg`.
+- Sprite sheet contains 72 aligned 32×40 frames: six animation states × four facings × three frames.
+- States: idle, walk, attack, dodge, hurt and dead.
+- Integrated directional clips into Phaser and connected player movement, attack, dodge, damage and death to the corresponding animation states.
+- Action animations have priority over movement and return to idle/walk after completion.
+- Replaced Ray's geometric placeholder with the sprite while preserving the player container, camera follow, collision movement and depth sorting.
+- Added regression coverage for frame dimensions, frame count, six-state/four-direction contract and palette.
 
 ## Verification
 
-- Branch: `stream/characters-art-integration`.
-- PR #15 contains the Ray and enemy asset integration.
-- CI result is not yet available for the current branch head; do not mark these additions build-verified until the workflow completes.
-- These are first-pass in-game assets, not final production animation sets.
+- PR #15 is the review and CI gate for this work.
+- Previous CI run caught a TypeScript index-order error in animation setup; it was corrected by explicitly iterating direction index and direction name.
+- Latest commit must pass type-check, tests and renderer build before merge.
+- No browser screenshot or human visual playtest has yet been completed.
+
+## Art direction
+
+Keep Ray's established identity: ash-brown hair, weathered steel-blue mantle, charcoal/iron layers, ochre belt and understated northern ranger silhouette. Preserve the 16-bit palette and crisp pixel edges. Do not replace established canon or introduce a different art style.
 
 ## Remaining work
 
-- Ray idle, attack, dodge, hurt and death frames.
-- NPC sheet improvements and animation.
-- Enemy idle, movement, attack, hurt and death frames.
-- Village, woodland, cavern and ruins tilesets and props.
-- Replace geometric placeholder environment assets in reviewable batches.
-- Browser visual review at native and scaled viewport sizes.
+- Refine the first-pass sprite silhouettes and facing-specific poses after visual review.
+- Produce NPC and enemy sprite sheets.
+- Replace placeholder forest, village, cavern and ruin terrain/props in small reviewable batches.
+- Add hit effects, directional sword arcs and environmental animation assets.
+- Run the built renderer in a browser and inspect sprite scale, pivots, sorting and animation transitions.
+
+This is a functional first pass, not a final art-complete release.

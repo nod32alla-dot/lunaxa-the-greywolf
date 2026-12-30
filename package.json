@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "dist:win": "npm run typecheck && npm test && npm run build && electron-builder --win nsis portable --publish never",
     "dist:dir": "npm run typecheck && npm test && npm run build && electron-builder --dir",

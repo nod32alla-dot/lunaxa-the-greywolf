@@ -30,10 +30,10 @@ const destinations: Record<string, Record<RoutinePhase, { x: number; y: number; 
     night: { x: 680, y: 650, activity: 'Resting after the forge closes' }
   },
   Sella: {
-    morning: { x: 790, y: 875, activity: 'Preparing for the hunt' },
-    day: { x: 820, y: 895, activity: 'Checking the northern trail' },
+    morning: { x: 750, y: 875, activity: 'Preparing for the hunt' },
+    day: { x: 760, y: 885, activity: 'Checking the northern trail' },
     evening: { x: 650, y: 790, activity: 'Sharing a hunter’s tale by the fire' },
-    night: { x: 760, y: 880, activity: 'Resting near the homestead gate' }
+    night: { x: 750, y: 880, activity: 'Resting near the homestead gate' }
   },
   Sentinel: {
     morning: { x: 860, y: 700, activity: 'Taking the morning watch' },

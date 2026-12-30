@@ -44,7 +44,7 @@ The current prototype's local disputes and prototype quests must not be treated 
 ### View and scale
 
 - Top-down 2D world with camera following Ray.
-- Pixel-art direction is defined in `art/LOOK.md`; the present code-drawn shapes are functional placeholders, not final character art. The opening uses a measured Ray/NPC world-height pairing, and the Mattson House is the single architectural focal point of the starting view.
+- Pixel-art direction is defined in `art/LOOK.md`; the Mattson House now uses a dedicated 352×256 crisp-edge sprite, while Ray, NPCs and most props remain functional stand-ins pending the full sprite-sheet pass. The opening uses a measured Ray/NPC world-height pairing, and the Mattson House is the single architectural focal point of the starting view.
 - Actors are depth-sorted by vertical position where appropriate.
 - The world is currently represented in one large scene. Separate region scene data and bounded activation are planned.
 

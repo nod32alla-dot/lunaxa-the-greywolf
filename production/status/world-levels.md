@@ -24,3 +24,12 @@
 - Add tile transitions and edges so biome borders do not appear as hard rectangles.
 - Add animated water, foliage and torch tiles.
 - Validate traversability and visual/collision parity across all four regions.
+
+
+## Biome transition pass
+
+- Added `public/assets/biome-edges.svg`, a twelve-frame directional edge atlas for forest, cavern and ruin transitions.
+- Replaced hard rectangular region outlines with repeated pixel-edge tiles along each biome boundary.
+- Added a dark contour to the main packed-earth road to improve separation from adjacent grass.
+- Added regression tests for atlas dimensions, frame count and biome palette.
+- Remaining visual QA: verify edge orientation, corner joins, road contour thickness and collision/traversal alignment in a running game.

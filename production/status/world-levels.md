@@ -24,3 +24,13 @@
 - Add tile transitions and edges so biome borders do not appear as hard rectangles.
 - Add animated water, foliage and torch tiles.
 - Validate traversability and visual/collision parity across all four regions.
+
+
+## Environmental animation pass
+
+- Added `public/assets/frontier-effects.svg`, an eight-frame 32×32 effects sheet with four water-ripple frames and four campfire-flame frames.
+- Registered looping Phaser animations for water and fire.
+- Added animated ripple sprites over the Frosthollow pool.
+- Added low-amplitude, staggered canopy sway to the existing procedural tree clusters.
+- Added regression tests for effects atlas dimensions, frame count and palette.
+- Remaining visual QA: inspect ripple scale/placement, foliage movement and frame pacing in a running game; biome edge transitions and collision parity still need in-game review.

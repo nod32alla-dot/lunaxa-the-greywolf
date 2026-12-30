@@ -30,8 +30,10 @@ jobs:
           project="$(find /tmp/lunaxa-source -type f -name package.json -printf '%h\n' | head -n 1)"
           test -n "$project"
           test -f "$project/src/main.ts"
-          rsync -a --exclude='.git/' "$project/" ./
+          rsync -a --exclude='.git/' --exclude='.github/workflows/' "$project/" ./
           test -f src/main.ts
+          # Preserve repository workflows: the Actions token cannot modify workflow files.
+          git restore --source=HEAD -- .github/workflows/
           echo "Extracted $(find src -type f | wc -l) tracked source files."
 
       - name: Commit normalised source tree

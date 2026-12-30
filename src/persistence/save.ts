@@ -5,6 +5,7 @@ export type Item = {
   damage?: number; defence?: number; crit?: number;
   bonus: string; value: number; desc: string;
 };
+export type PersistedContractProgress = { accepted: boolean; claimed: boolean; counts: Record<string, number> };
 export type Save = {
   level: number; xp: number; skillPoints: number; gold: number;
   health: number; maxHealth: number; attack: number; defence: number;
@@ -13,6 +14,7 @@ export type Save = {
   quest: 'available' | 'investigating' | 'choice' | 'resolved';
   questChoice: string; reputation: Record<string, number>;
   flags: Record<string, boolean>; bestLevel: number; contractKills: number; playerX: number; playerY: number;
+  contractProgress: Record<string, PersistedContractProgress>;
 };
 export const SAVE_KEY = 'lunaxa-save-v1';
 export const createFreshSave = (): Save => ({
@@ -23,7 +25,8 @@ export const createFreshSave = (): Save => ({
   skills: { edge: 0, quickstep: 0, tracker: 0, fieldcraft: 0 },
   quest: 'available', questChoice: '',
   reputation: { Mattsons: 0, Auvranes: 0, 'Royal Guard': 0, 'Arcane Custody': 0, Netherwingers: 0 },
-  flags: {}, bestLevel: 1, contractKills: 0, playerX: 520, playerY: 720
+  flags: {}, bestLevel: 1, contractKills: 0, playerX: 520, playerY: 720,
+  contractProgress: {}
 });
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -41,6 +44,18 @@ const booleanRecord = (value: unknown): Record<string, boolean> => {
     if (typeof flag === 'boolean') result[key] = flag;
   return result;
 };
+const contractRecord = (value: unknown): Record<string, PersistedContractProgress> => {
+  const result: Record<string, PersistedContractProgress> = {};
+  if (!isRecord(value)) return result;
+  for (const [id, raw] of Object.entries(value)) {
+    if (!id.trim() || !isRecord(raw)) continue;
+    const counts: Record<string, number> = {};
+    if (isRecord(raw.counts)) for (const [key, amount] of Object.entries(raw.counts))
+      if (typeof amount === 'number' && Number.isFinite(amount) && amount >= 0) counts[key] = Math.floor(amount);
+    result[id] = { accepted: raw.accepted === true, claimed: raw.claimed === true, counts };
+  }
+  return result;
+};
 const validItem = (value: unknown): value is Item => {
   if (!isRecord(value)) return false;
   return typeof value.id === 'string' && typeof value.name === 'string' &&
@@ -50,7 +65,7 @@ const validItem = (value: unknown): value is Item => {
     typeof value.value === 'number' && Number.isFinite(value.value);
 };
 
-/** Load and validate old or current save data without discarding valid progress. */
+/** Load and validate old or current saves, migrating the original single-contract flags. */
 export function loadSave(serialized: string): Save {
   const defaults = createFreshSave();
   let raw: unknown;
@@ -65,6 +80,15 @@ export function loadSave(serialized: string): Save {
     armour: typeof equippedRaw.armour === 'string' ? equippedRaw.armour : '',
     charm: typeof equippedRaw.charm === 'string' ? equippedRaw.charm : ''
   };
+  const flags = booleanRecord(raw.flags);
+  const contractProgress = contractRecord(raw.contractProgress);
+  if (!contractProgress['woodland-clearance'] && flags.contract === true) {
+    contractProgress['woodland-clearance'] = {
+      accepted: true,
+      claimed: flags.contractClaimed === true,
+      counts: { wolves: Math.floor(finite(raw.contractKills, 0)) }
+    };
+  }
   const result: Save = {
     ...defaults,
     level: finite(raw.level, defaults.level, 1),
@@ -81,11 +105,12 @@ export function loadSave(serialized: string): Save {
     quest,
     questChoice: typeof raw.questChoice === 'string' ? raw.questChoice : '',
     reputation: numericRecord(raw.reputation, defaults.reputation),
-    flags: booleanRecord(raw.flags),
+    flags,
     bestLevel: finite(raw.bestLevel, defaults.bestLevel, 1),
     contractKills: finite(raw.contractKills, defaults.contractKills),
     playerX: finite(raw.playerX, defaults.playerX, 13),
-    playerY: finite(raw.playerY, defaults.playerY, 13)
+    playerY: finite(raw.playerY, defaults.playerY, 13),
+    contractProgress
   };
   result.health = Math.min(result.health, result.maxHealth);
   result.equipped.weapon = inventory.some(item => item.id === result.equipped.weapon && item.slot === 'weapon') ? result.equipped.weapon : '';

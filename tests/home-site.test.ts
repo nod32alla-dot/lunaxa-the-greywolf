@@ -49,7 +49,7 @@ test('Mattson interior spawn is inside the room and outside wall collision', () 
 });
 
 test('Mattson interior exit is reachable through the south doorway', () => {
-  assert.equal(isInsideMattsonHome(MATTSON_INTERIOR.exit), true);
+  assert.equal(isInsideMattsonHome(projectIsometricPoint(MATTSON_INTERIOR.exit)), true);
   assert.equal(MATTSON_INTERIOR.walls.some(w => MATTSON_INTERIOR.exit.x >= w.x && MATTSON_INTERIOR.exit.x <= w.x + w.width && MATTSON_INTERIOR.exit.y >= w.y && MATTSON_INTERIOR.exit.y <= w.y + w.height), false);
 });
 

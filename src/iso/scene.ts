@@ -11,8 +11,8 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
   private origin = { ...ISO_ORIGIN };
   private player!: Phaser.GameObjects.Image;
   private playerMoving = false;
-  private readonly playerRenderScale = 0.56;
-  private playerDirection: 'front' | 'back' | 'side' = 'front';
+  private readonly playerRenderScale = 1.55;
+  private playerDirection = 0;
   private playerGrid: GridPoint = { ...START_POSITION };
   private npcs: Npc[] = [
     { id: 'edrin', name: 'Edrin', position: EDRIN_POSITION, texture: 'edrin-iso' },
@@ -38,9 +38,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     this.load.image('mattson-house-iso', '/assets/iso/mattson-house.svg');
     this.load.image('oak-iso', '/assets/iso/oak.svg');
     this.load.image('well-iso', '/assets/iso/well.svg');
-    this.load.image('ray-front', '/assets/iso/ray-front.svg');
-    this.load.image('ray-back', '/assets/iso/ray-back.svg');
-    this.load.image('ray-side', '/assets/iso/ray-side.svg');
+    this.load.spritesheet('ray-reference-exterior', '/assets/iso/ray-reference-sheet.png', { frameWidth: 64, frameHeight: 64 });
     this.load.image('edrin-iso', '/assets/iso/edrin.svg');
     this.load.image('mara-iso', '/assets/iso/mara.svg');
     this.load.image('fence-iso', '/assets/iso/fence.svg');
@@ -62,7 +60,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     this.createProps();
     this.createNpcs();
     const start = gridToScreen(this.playerGrid, this.origin);
-    this.player = this.add.image(start.x, start.y, 'ray-front').setOrigin(0.5, 0.92).setScale(this.playerRenderScale).setDepth(100 + start.y);
+    this.player = this.add.image(start.x, start.y, 'ray-reference-exterior', 0).setOrigin(0.5, 0.92).setScale(this.playerRenderScale).setDepth(100 + start.y);
     this.cameras.main.setBounds(0, 0, 1280, 720);
     this.cameras.main.setZoom(1.12);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
@@ -192,12 +190,11 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
       this.playerGrid = moveWithGridCollision({ width: FROSTHOLLOW_SIZE.width, height: FROSTHOLLOW_SIZE.height, blocked: this.blocked }, this.playerGrid, delta, 0.18);
       const movingPoint = gridToScreen(this.playerGrid, this.origin);
       this.player.setPosition(movingPoint.x, movingPoint.y);
-      const direction = Math.abs(vector.col) > Math.abs(vector.row) ? (vector.col > 0 ? 'front' : 'back') : 'side';
-      if (direction !== this.playerDirection) {
-        this.playerDirection = direction;
-        this.player.setTexture(direction === 'side' ? 'ray-side' : direction === 'back' ? 'ray-back' : 'ray-front');
-      }
-      this.player.setFlipX(vector.row < 0 && direction === 'side');
+      this.playerDirection = Math.abs(vector.col) >= Math.abs(vector.row)
+        ? (vector.col > 0 ? 0 : 1)
+        : (vector.row < 0 ? 2 : 3);
+      const walkPose = Math.floor(_time / 145) % 2;
+      this.player.setFrame(4 + this.playerDirection + walkPose * 4);
       this.player.setDepth(100 + movingPoint.y);
     }
     // Keep the feet locked to the isometric grid while adding a restrained breathing/step cycle.
@@ -205,6 +202,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     const gait = this.playerMoving ? Math.sin(_time * 0.018) : Math.sin(_time * 0.0028) * 0.18;
     const bob = this.playerMoving ? Math.abs(gait) * 1.35 : gait * 0.45;
     this.player.setPosition(renderPoint.x, renderPoint.y + bob);
+    if (!this.playerMoving) this.player.setFrame(this.playerDirection);
     this.player.setScale(this.playerRenderScale, this.playerRenderScale * (1 + (this.playerMoving ? gait * 0.035 : gait * 0.012)));
     this.player.setDepth(100 + renderPoint.y);
     const npc = this.nearestNpc();

@@ -2,17 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CombatController } from '../src/combat/controller';
 
-test('attack follows startup, active and recovery phases', () => {
+test('attack exposes every tick of the active window for hitbox sampling', () => {
   const combat = new CombatController();
   assert.equal(combat.tryAttack(), true);
   assert.equal(combat.snapshot.phase, 'startup');
-  assert.equal(combat.update(0.05).phase, 'startup');
-  assert.equal(combat.update(0.05).phase, 'active');
-  assert.equal(combat.update(0.01).activeFrame, false);
-  assert.equal(combat.update(0.05).phase, 'active');
-  assert.equal(combat.update(0.05).phase, 'active');
+  assert.equal(combat.update(0.05).activeFrame, false);
+  const first = combat.update(0.05);
+  assert.equal(first.phase, 'active');
+  assert.equal(first.activeFrame, true);
+  assert.equal(combat.update(0.01).activeFrame, true);
+  assert.equal(combat.update(0.05).activeFrame, true);
   assert.equal(combat.update(0.05).phase, 'recovery');
-  assert.equal(combat.update(0.05).phase, 'recovery');
+  assert.equal(combat.update(0.05).activeFrame, false);
   assert.equal(combat.update(0.05).phase, 'recovery');
   assert.equal(combat.update(0.05).phase, 'recovery');
   assert.equal(combat.update(0.05).phase, 'recovery');

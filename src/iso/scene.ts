@@ -11,6 +11,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
   private origin = { ...ISO_ORIGIN };
   private player!: Phaser.GameObjects.Image;
   private playerMoving = false;
+  private readonly playerRenderScale = 0.56;
   private playerDirection: 'front' | 'back' | 'side' = 'front';
   private playerGrid: GridPoint = { ...START_POSITION };
   private npcs: Npc[] = [
@@ -61,7 +62,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     this.createProps();
     this.createNpcs();
     const start = gridToScreen(this.playerGrid, this.origin);
-    this.player = this.add.image(start.x, start.y, 'ray-front').setOrigin(0.5, 0.92).setScale(0.56).setDepth(100 + start.y);
+    this.player = this.add.image(start.x, start.y, 'ray-front').setOrigin(0.5, 0.92).setScale(this.playerRenderScale).setDepth(100 + start.y);
     this.cameras.main.setBounds(0, 0, 1280, 720);
     this.cameras.main.setZoom(1.12);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
@@ -199,6 +200,13 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
       this.player.setFlipX(vector.row < 0 && direction === 'side');
       this.player.setDepth(100 + movingPoint.y);
     }
+    // Keep the feet locked to the isometric grid while adding a restrained breathing/step cycle.
+    const renderPoint = gridToScreen(this.playerGrid, this.origin);
+    const gait = this.playerMoving ? Math.sin(_time * 0.018) : Math.sin(_time * 0.0028) * 0.18;
+    const bob = this.playerMoving ? Math.abs(gait) * 1.35 : gait * 0.45;
+    this.player.setPosition(renderPoint.x, renderPoint.y + bob);
+    this.player.setScale(this.playerRenderScale, this.playerRenderScale * (1 + (this.playerMoving ? gait * 0.035 : gait * 0.012)));
+    this.player.setDepth(100 + renderPoint.y);
     const npc = this.nearestNpc();
     const houseDoor: GridPoint = { col: 6.5, row: 6.5 };
     const nearHouse = gridDistance(this.playerGrid, houseDoor) <= 1.15;

@@ -19,6 +19,7 @@ import { craftRecipe, RECIPES, type RecipeId } from './rpg/crafting';
 import { useHealingDraught } from './rpg/consumables';
 import { equipmentStats } from './rpg/equipment';
 import { salvageItem } from './rpg/salvage';
+import { getInventoryPage } from './rpg/inventory-page';
 import { enemyArchetype } from './enemies/archetypes';
 import { canRevealPassengerChoice, passengerOutcome } from './quests/passenger-quest';
 const W=1280,H=720,WW=2600,WH=1900,KEY=SAVE_KEY;
@@ -28,7 +29,7 @@ const rarity:Record<Rarity,{color:number;weight:number}>={Common:{color:0xb9b8ae
 class GameScene extends Phaser.Scene {
   save=createFreshSave(); combat=new CombatController(); player!:Phaser.GameObjects.Container; world!:Phaser.GameObjects.Container; ui!:Phaser.GameObjects.Container; panel:Phaser.GameObjects.Container|null=null; hp!:Phaser.GameObjects.Graphics; xpbar!:Phaser.GameObjects.Graphics; staminaBar!:Phaser.GameObjects.Graphics; toast!:Phaser.GameObjects.Text; questText!:Phaser.GameObjects.Text;
   cursors!:Phaser.Types.Input.Keyboard.CursorKeys; keys!:Record<string,Phaser.Input.Keyboard.Key>; solids:Rect[]=[]; enemies:Phaser.GameObjects.Container[]=[]; npcs:Phaser.GameObjects.Container[]=[]; pickups:Phaser.GameObjects.Container[]=[]; interactables:Phaser.GameObjects.Container[]=[];
-  timePlayed=0;lastAutosave=0;lastAttack=-9;lastDodge=-9;invulnerable=0;facing='down';locked=false;empoweredStrike=false;hudStats!:Phaser.GameObjects.Text;hudLevel!:Phaser.GameObjects.Text;regionText!:Phaser.GameObjects.Text;mobileVector=new Phaser.Math.Vector2();touchGroup!:Phaser.GameObjects.Container;telegraphGraphics!:Phaser.GameObjects.Graphics;contractKills=0;ventState:HazardState=createHazardState();ventGraphics!:Phaser.GameObjects.Graphics;ventX=1640;ventY=1450;runeProgress=0;
+  inventoryPage=0;timePlayed=0;lastAutosave=0;lastAttack=-9;lastDodge=-9;invulnerable=0;facing='down';locked=false;empoweredStrike=false;hudStats!:Phaser.GameObjects.Text;hudLevel!:Phaser.GameObjects.Text;regionText!:Phaser.GameObjects.Text;mobileVector=new Phaser.Math.Vector2();touchGroup!:Phaser.GameObjects.Container;telegraphGraphics!:Phaser.GameObjects.Graphics;contractKills=0;ventState:HazardState=createHazardState();ventGraphics!:Phaser.GameObjects.Graphics;ventX=1640;ventY=1450;runeProgress=0;
   constructor(){super('GameScene')}
   create(){try{const s=localStorage.getItem(KEY);if(s)this.save=loadSave(s)}catch{this.save=createFreshSave()}
     this.makeTextures();this.world=this.add.container(0,0);this.telegraphGraphics=this.add.graphics();this.world.add(this.telegraphGraphics);this.makeWorld();this.makeHero();this.player.setPosition(this.save.playerX,this.save.playerY);this.cameras.main.setBounds(0,0,WW,WH);this.cameras.main.startFollow(this.player,true,.09,.09);this.cameras.main.setZoom(1.15);this.cameras.main.setDeadzone(90,70);
@@ -108,7 +109,47 @@ class GameScene extends Phaser.Scene {
     if(kind==='inventory')this.panelInventory(c);else if(kind==='character')this.panelCharacter(c);else if(kind==='journal')this.panelJournal(c);else if(kind==='map')this.panelMap(c);else if(kind==='craft')this.panelCraft(c);else if(kind==='shop')this.panelShop(c);else this.panelPause(c);
   }
   closePanel(){this.panel?.destroy(true);this.panel=null}
-  panelInventory(c:Phaser.GameObjects.Container){c.add(this.add.text(245,190,'EQUIPPED',{fontFamily:'Georgia',fontSize:'12px',color:'#b8ad92'}));(['weapon','armour','charm'] as Slot[]).forEach((slot,i)=>{const it=this.getItem(slot);c.add(this.add.text(245,225+i*40,`${slot.toUpperCase()}  ·  ${it?.name||'Empty'}`,{fontFamily:'Georgia',fontSize:'14px',color:'#e5d1a4'}))});c.add(this.add.text(690,190,'BACKPACK · EQUIP OR SALVAGE',{fontFamily:'Georgia',fontSize:'12px',color:'#b8ad92'}));c.add(this.add.text(690,215,`Crowns ${this.save.gold} · Herbs ${this.save.materials['Wild Herb']||0} · Iron ${this.save.materials['Iron Ore']||0} · Shards ${this.save.materials['Ancient Shard']||0} · Draughts ${this.save.materials['Healing Draught']||0}`,{fontFamily:'Georgia',fontSize:'10px',color:'#c9c0a8'}));this.save.inventory.slice(-9).reverse().forEach((it,i)=>{const y=250+i*31,active=this.save.equipped[it.slot]===it.id;const t=this.add.text(690,y,`${it.name} · ${it.rarity} · ${it.damage?it.damage+' DMG':it.defence?it.defence+' DEF':it.slot}`,{fontFamily:'Georgia',fontSize:'11px',color:'#'+rarity[it.rarity].color.toString(16).padStart(6,'0'),backgroundColor:'#24312b',padding:{x:6,y:7}}).setInteractive();t.on('pointerdown',()=>{if(active)return;this.save.equipped[it.slot]=it.id;this.showToast('EQUIPPED',it.name);this.persist();this.openPanel('inventory')});c.add(t);const salvage=this.add.text(1000,y+1,active?'EQUIPPED':'SALVAGE',{fontFamily:'Georgia',fontSize:'9px',color:active?'#8c9489':'#e8c28a',backgroundColor:'#303c32',padding:{x:5,y:7}});if(!active)salvage.setInteractive().on('pointerdown',()=>{const result=salvageItem({inventory:this.save.inventory,equipped:this.save.equipped,gold:this.save.gold},it.id);if(!result.salvaged){this.showToast('CANNOT SALVAGE','Only owned, unequipped gear can be salvaged.');return}this.save.inventory=result.state.inventory;this.save.gold=result.state.gold;this.persist();this.showToast('GEAR SALVAGED',`Recovered ${result.crowns} crowns.`);this.openPanel('inventory')});c.add(salvage)})}
+  panelInventory(c:Phaser.GameObjects.Container){
+    c.add(this.add.text(245,190,'EQUIPPED',{fontFamily:'Georgia',fontSize:'12px',color:'#b8ad92'}));
+    (['weapon','armour','charm'] as Slot[]).forEach((slot,i)=>{
+      const it=this.getItem(slot);
+      c.add(this.add.text(245,225+i*40,`${slot.toUpperCase()}  ·  ${it?.name||'Empty'}`,{fontFamily:'Georgia',fontSize:'14px',color:'#e5d1a4'}));
+    });
+    c.add(this.add.text(690,190,'BACKPACK · EQUIP OR SALVAGE',{fontFamily:'Georgia',fontSize:'12px',color:'#b8ad92'}));
+    c.add(this.add.text(690,215,`Crowns ${this.save.gold} · Herbs ${this.save.materials['Wild Herb']||0} · Iron ${this.save.materials['Iron Ore']||0} · Shards ${this.save.materials['Ancient Shard']||0} · Draughts ${this.save.materials['Healing Draught']||0}`,{fontFamily:'Georgia',fontSize:'10px',color:'#c9c0a8'}));
+    const page=getInventoryPage([...this.save.inventory].reverse(),this.inventoryPage,7);
+    this.inventoryPage=page.page;
+    page.items.forEach((it,i)=>{
+      const y=250+i*34,active=this.save.equipped[it.slot]===it.id;
+      const t=this.add.text(690,y,`${it.name} · ${it.rarity} · ${it.damage?it.damage+' DMG':it.defence?it.defence+' DEF':it.slot}`,{fontFamily:'Georgia',fontSize:'11px',color:'#'+rarity[it.rarity].color.toString(16).padStart(6,'0'),backgroundColor:'#24312b',padding:{x:6,y:7}}).setInteractive();
+      t.on('pointerdown',()=>{
+        if(active)return;
+        this.save.equipped[it.slot]=it.id;
+        this.showToast('EQUIPPED',it.name);
+        this.persist();
+        this.openPanel('inventory');
+      });
+      c.add(t);
+      const salvage=this.add.text(1000,y+1,active?'EQUIPPED':'SALVAGE',{fontFamily:'Georgia',fontSize:'9px',color:active?'#8c9489':'#e8c28a',backgroundColor:'#303c32',padding:{x:5,y:7}});
+      if(!active)salvage.setInteractive().on('pointerdown',()=>{
+        const result=salvageItem({inventory:this.save.inventory,equipped:this.save.equipped,gold:this.save.gold},it.id);
+        if(!result.salvaged){this.showToast('CANNOT SALVAGE','Only owned, unequipped gear can be salvaged.');return}
+        this.save.inventory=result.state.inventory;
+        this.save.gold=result.state.gold;
+        this.persist();
+        this.showToast('GEAR SALVAGED',`Recovered ${result.crowns} crowns.`);
+        this.openPanel('inventory');
+      });
+      c.add(salvage);
+    });
+    c.add(this.add.text(690,505,`PAGE ${page.page+1} / ${page.pageCount}  ·  ${this.save.inventory.length} ITEMS`,{fontFamily:'Georgia',fontSize:'10px',color:'#c9c0a8'}));
+    const previous=this.add.text(875,500,'‹ PREVIOUS',{fontFamily:'Georgia',fontSize:'11px',color:page.hasPrevious?'#f1d08a':'#657067',backgroundColor:'#303c32',padding:{x:8,y:7}});
+    if(page.hasPrevious)previous.setInteractive().on('pointerdown',()=>{this.inventoryPage=Math.max(0,this.inventoryPage-1);this.openPanel('inventory')});
+    c.add(previous);
+    const next=this.add.text(975,500,'NEXT ›',{fontFamily:'Georgia',fontSize:'11px',color:page.hasNext?'#f1d08a':'#657067',backgroundColor:'#303c32',padding:{x:8,y:7}});
+    if(page.hasNext)next.setInteractive().on('pointerdown',()=>{this.inventoryPage=Math.min(page.pageCount-1,this.inventoryPage+1);this.openPanel('inventory')});
+    c.add(next);
+  }
   panelCharacter(c:Phaser.GameObjects.Container){c.add(this.add.text(240,190,`LEVEL ${this.save.level}  ·  ${this.save.xp}/${this.xpNext()} XP  ·  ${this.save.skillPoints} unspent points`,{fontFamily:'Georgia',fontSize:'15px',color:'#e8d3a2'}));c.add(this.add.text(240,220,`Health ${this.save.health}/${this.save.maxHealth} · Attack ${this.playerAttack()} · Defence ${this.save.defence+(this.getItem('armour')?.defence||0)}`,{fontFamily:'Georgia',fontSize:'13px',color:'#cfcebf'}));const gear=this.add.text(240,248,`GEAR  ·  Weapon +${this.getItem('weapon')?.damage||0} ATK  ·  Armour +${this.getItem('armour')?.defence||0} DEF  ·  Charm ${this.getItem('charm')?.rarity||'None'}`,{fontFamily:'Georgia',fontSize:'12px',color:'#b9c9b0'});c.add(gear);const rows=[['edge','Weapon Mastery','+2 base attack per rank (1–5)'],['quickstep','Quickstep','Dodge cooldown discipline (1–3)'],['tracker','Hunter’s Instinct','Improves rare-loot odds (1–3)'],['fieldcraft','Fieldcraft','+5 maximum health per rank (1–3)']];rows.forEach(([id,name,desc],i)=>{const y=280+i*58;c.add(this.add.text(240,y,`${name} · ${this.save.skills[id]}/${({edge:5,quickstep:3,tracker:3,fieldcraft:3} as Record<string,number>)[id]}`,{fontFamily:'Georgia',fontSize:'14px',color:'#e3d2a9'}));c.add(this.add.text(240,y+20,desc,{fontFamily:'Georgia',fontSize:'11px',color:'#a7ad9e'}));const b=this.add.text(860,y+7,'LEARN +',{fontFamily:'Georgia',fontSize:'12px',color:'#f1d08a',backgroundColor:'#3b4936',padding:{x:8,y:8}}).setInteractive();b.on('pointerdown',()=>{this.learn(id);this.openPanel('character')});c.add(b)})}
   panelJournal(c:Phaser.GameObjects.Container){const q=this.save.quest==='available'?'Talk to Mara in Frosthollow.':this.save.quest==='investigating'?'Find the broken dispatch near the eastern ruins.':this.save.quest==='choice'?'Choose what to do with the dispatch.':'Resolved: '+this.save.questChoice+'.';const t=`THE LAST PASSENGER\n${q}\n\nHUNTER CONTRACT\nHunt two Frostfang Wolves and return to Sella.\nStatus: ${this.save.flags.contractClaimed?'Paid':this.save.flags.contractDone?'Complete · return to Sella':this.save.flags.contract?`${this.contractKills}/2 Frostfang Wolves`:'Not accepted'}\n\nMATERIALS\n${Object.entries(this.save.materials).map(([k,v])=>k+': '+v).join('   ·   ')}\n\nREPUTATION\n${Object.entries(this.save.reputation).map(([k,v])=>k+': '+(v>=0?'+':'')+v).join('   ·   ')}`;c.add(this.add.text(240,200,t,{fontFamily:'Georgia',fontSize:'14px',color:'#d4c6a5',lineSpacing:11,wordWrap:{width:760}}))}
   panelMap(c:Phaser.GameObjects.Container){c.add(this.add.rectangle(W/2,H/2+10,700,365,0x344c3d).setStrokeStyle(2,0x8a7c57));c.add([this.add.rectangle(420,430,200,50,0x766c55),this.add.rectangle(650,370,250,130,0x35563c),this.add.rectangle(825,315,250,80,0x29494b),this.add.rectangle(820,490,150,75,0x5d6255),this.add.text(380,410,'FROSTHOLLOW',{fontFamily:'Georgia',fontSize:'12px',color:'#f0d9a1'}),this.add.text(585,340,'WHISPERING WOOD',{fontFamily:'Georgia',fontSize:'12px',color:'#d3e0bd'}),this.add.text(740,270,'NORTH WATCHTOWER',{fontFamily:'Georgia',fontSize:'12px',color:'#e7c77d'}),this.add.text(830,450,'OLD RUINS',{fontFamily:'Georgia',fontSize:'12px',color:'#c2b7a0'}),this.add.text(805,530,'SUNKEN CAVERN',{fontFamily:'Georgia',fontSize:'12px',color:'#9fc9ca'}),this.add.text(330,555,'Roads connect Frosthollow to the forest, then onward to the ruins and cavern. The hunter cache is marked by a faint glint in the woods.',{fontFamily:'Georgia',fontSize:'12px',color:'#d7d2bd',wordWrap:{width:610}})])}

@@ -20,6 +20,11 @@ const profiles: Record<AreaId, readonly EncounterProfile[]> = {
   ]
 };
 
+/** Frosthollow is a safe settlement; hostile encounters begin beyond its boundary. */
+export function encountersEnabled(areaId: AreaId): boolean {
+  return areaId !== 'frosthollow';
+}
+
 /** Selects an encounter tier from a normalized roll, weighted towards the area's intended danger. */
 export function encounterProfile(areaId: AreaId, roll: number): EncounterProfile {
   const choices = profiles[areaId];

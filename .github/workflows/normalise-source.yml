@@ -1,0 +1,50 @@
+name: Extract and normalise Lunaxa source
+
+on:
+  push:
+    branches:
+      - "redesign/multi-workstream-rebuild"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out redesign branch
+        uses: actions/checkout@v4
+        with:
+          ref: redesign/multi-workstream-rebuild
+          fetch-depth: 0
+
+      - name: Extract the original project source
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$(find . -maxdepth 1 -type f -iname 'Lunaxa-The-Greywolf-Source*.zip' -print -quit)"
+          test -n "$archive"
+          mkdir -p /tmp/lunaxa-source
+          unzip -q "$archive" -d /tmp/lunaxa-source
+          project="$(find /tmp/lunaxa-source -type f -name package.json -printf '%h\n' | head -n 1)"
+          test -n "$project"
+          test -f "$project/src/main.ts"
+          rsync -a --exclude='.git/' "$project/" ./
+          test -f src/main.ts
+          echo "Extracted $(find src -type f | wc -l) tracked source files."
+
+      - name: Commit normalised source tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Source tree already normalised."
+            exit 0
+          fi
+          git commit -m "Extract and normalise original Lunaxa source [skip ci]"
+          git push origin HEAD:redesign/multi-workstream-rebuild

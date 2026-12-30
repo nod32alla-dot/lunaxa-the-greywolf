@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="64" viewBox="0 0 768 64" shape-rendering="crispEdges">
+<!-- 0: crypt flagstone -->
+<g transform="translate(0,0)"><rect width="64" height="64" fill="#343b38"/><path d="M0 2h64M2 0v32m30 0v32M0 32h64M44 32v32" stroke="#59635a" stroke-width="2"/><path d="M5 7h22m8 18h19M7 42h17m24 12h10" stroke="#252d2a" stroke-width="2"/><path d="M13 13l4 3m27 27l5 2" stroke="#78806e" stroke-width="2"/></g>
+<!-- 1: cracked flagstone -->
+<g transform="translate(64,0)"><rect width="64" height="64" fill="#303936"/><path d="M0 2h64M2 0v32m30 0v32M0 32h64m30 0v32" stroke="#59635a" stroke-width="2"/><path d="M18 3l-5 13 8 5-7 11m30 2l-5 8 7 7-4 12" fill="none" stroke="#171f1d" stroke-width="3"/><path d="M18 3l-5 13m33 18l-5 8" stroke="#778071" stroke-width="1"/></g>
+<!-- 2: moss seams -->
+<g transform="translate(128,0)"><rect width="64" height="64" fill="#39413a"/><path d="M0 2h64M2 0v32m30 0v32M0 32h64m30 0v32" stroke="#59665a" stroke-width="2"/><path d="M4 29h10m-7 3h8M31 4v8m3-7v9M50 31h11m-9 3h8M31 48v12m3-10v9" stroke="#6b8757" stroke-width="3"/><path d="M8 8h16m25 40h17" stroke="#252d2a" stroke-width="2"/></g>
+<!-- 3: rune floor -->
+<g transform="translate(192,0)"><rect width="64" height="64" fill="#343b38"/><path d="M0 2h64M2 0v32m30 0v32M0 32h64" stroke="#59635a" stroke-width="2"/><path d="M32 12l12 12-12 12-12-12z" fill="none" stroke="#9c986b" stroke-width="2"/><path d="M32 18v12m-6-6h12" stroke="#c1ad72" stroke-width="2"/><circle cx="32" cy="24" r="3" fill="#d4b875"/></g>
+<!-- 4: brass inlay -->
+<g transform="translate(256,0)"><rect width="64" height="64" fill="#303936"/><path d="M0 2h64M2 0v32m30 0v32M0 32h64" stroke="#59635a" stroke-width="2"/><path d="M12 12h40v40H12zM20 20h24v24H20z" fill="none" stroke="#927447" stroke-width="2"/><path d="M29 12v8m6 24v8M12 29h8m24 6h8" stroke="#c0a36a" stroke-width="2"/></g>
+<!-- 5: soot-dark floor -->
+<g transform="translate(320,0)"><rect width="64" height="64" fill="#252d2c"/><path d="M0 2h64M2 0v32m30 0v32M0 32h64" stroke="#414b46" stroke-width="2"/><path d="M7 10h20m-13 4h9m19 31h14m-7 4h8" stroke="#1b2221" stroke-width="3"/><path d="M39 12l5 3m-22 32l4 2" stroke="#586052" stroke-width="2"/></g>
+<!-- 6: wall block -->
+<g transform="translate(384,0)"><rect width="64" height="64" fill="#4a5148"/><path d="M0 3h64M0 31h64M0 60h64M8 3v28m32-28v28M24 31v29m32-29v29" stroke="#777b69" stroke-width="3"/><path d="M4 7h19m23 0h14M6 36h12m29 0h13M28 48h24" stroke="#343b36" stroke-width="3"/><path d="M3 4h58" stroke="#a0a087" stroke-width="2"/></g>
+<!-- 7: carved wall -->
+<g transform="translate(448,0)"><rect width="64" height="64" fill="#414941"/><path d="M0 4h64M0 60h64" stroke="#858775" stroke-width="4"/><path d="M10 12h44v38H10z" fill="#343b37" stroke="#687263" stroke-width="3"/><path d="M32 18l10 10-10 10-10-10z" fill="none" stroke="#a8996b" stroke-width="3"/><path d="M32 22v12m-6-6h12" stroke="#c4b37c" stroke-width="2"/></g>
+<!-- 8: archway -->
+<g transform="translate(512,0)"><rect width="64" height="64" fill="#3a423c"/><path d="M4 64V25Q4 4 32 4t28 21v39" fill="#272e2b" stroke="#858775" stroke-width="6"/><path d="M12 64V27Q12 12 32 12t20 15v37" fill="none" stroke="#59645a" stroke-width="3"/><path d="M2 58h60" stroke="#9a9a80" stroke-width="4"/></g>
+<!-- 9: carved pillar -->
+<g transform="translate(576,0)"><ellipse cx="32" cy="56" rx="27" ry="7" fill="#1c2521"/><path d="M12 15h40v38H12z" fill="#697064" stroke="#343c36" stroke-width="3"/><path d="M8 12h48v8H8zM8 50h48v8H8z" fill="#858775" stroke="#343c36" stroke-width="2"/><path d="M32 23l8 8-8 8-8-8z" fill="none" stroke="#b6a36e" stroke-width="3"/></g>
+<!-- 10: wall torch -->
+<g transform="translate(640,0)"><path d="M20 39h24l-4 15H24z" fill="#5a4935" stroke="#292f2b" stroke-width="3"/><path d="M32 39Q15 27 29 11Q28 23 35 4Q39 22 45 17Q52 33 32 39Z" fill="#e0a049"/><path d="M32 35Q24 27 32 17Q34 27 39 23Q42 32 32 35Z" fill="#ffe08a"/><path d="M16 54h32" stroke="#8b8064" stroke-width="3"/></g>
+<!-- 11: guardian plinth -->
+<g transform="translate(704,0)"><ellipse cx="32" cy="53" rx="30" ry="9" fill="#171f1d"/><path d="M8 29h48v22H8z" fill="#5c6256" stroke="#9b987b" stroke-width="3"/><path d="M3 24h58v8H3zM13 17h38v8H13z" fill="#858775" stroke="#353d37" stroke-width="2"/><path d="M32 5l10 10-10 10-10-10z" fill="#8d8159" stroke="#d2b66f" stroke-width="2"/><circle cx="32" cy="15" r="4" fill="#d9c47d"/></g>
+</svg>

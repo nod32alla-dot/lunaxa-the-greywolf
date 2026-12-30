@@ -23,3 +23,15 @@ test('frontier resource catalogue uses unique persistent ids and positive yields
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(FRONTIER_RESOURCES.every(node => node.amount > 0 && node.material.length > 0));
 });
+
+test('resource gathering XP distinguishes materials and scales modestly with yield', async () => {
+  const { resourceGatherXp } = await import('../src/world/gathering');
+  assert.equal(resourceGatherXp('Wild Herb', 1), 6);
+  assert.equal(resourceGatherXp('Wild Herb', 2), 9);
+  assert.equal(resourceGatherXp('Iron Ore', 1), 10);
+  assert.equal(resourceGatherXp('Ancient Shard', 1), 14);
+  assert.equal(resourceGatherXp('Unknown', 1), 4);
+  assert.equal(resourceGatherXp('Iron Ore', 0), 0);
+  assert.equal(resourceGatherXp('Iron Ore', -1), 0);
+  assert.equal(resourceGatherXp('Iron Ore', 99), 24);
+});

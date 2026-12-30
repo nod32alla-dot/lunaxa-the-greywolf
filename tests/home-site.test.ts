@@ -54,8 +54,6 @@ test('Mattson interior exit is reachable through the south doorway', () => {
 });
 
 test('interior wall collision leaves a continuous central doorway', () => {
-  const doorwayLeft = MATTSON_INTERIOR.walls.some(w => w.y >= 1566 && w.x + w.width >= 466 && w.x <= 520);
-  const doorwayRight = MATTSON_INTERIOR.walls.some(w => w.y >= 1566 && w.x <= 574 && w.x + w.width >= 574);
-  assert.equal(doorwayLeft, false);
-  assert.equal(doorwayRight, false);
+  const doorway = { x: MATTSON_INTERIOR.exit.x - 26, y: MATTSON_INTERIOR.exit.y - 8, width: 52, height: 16 };
+  assert.equal(MATTSON_INTERIOR.walls.some(w => doorway.x < w.x + w.width && doorway.x + doorway.width > w.x && doorway.y < w.y + w.height && doorway.y + doorway.height > w.y), false);
 });

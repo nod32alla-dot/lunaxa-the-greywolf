@@ -37,7 +37,7 @@ See [prompts/mattson-house.md](prompts/mattson-house.md) for the reusable projec
 - Interior footprint is 440×400 world pixels. Keep the floor, walls, furniture, props and actor on the same pixel grid and material ramps as the exterior.
 - The room uses a 2:1 isometric pixel-art cutaway: diamond floor, raised rear walls, cross-braced windows, fireplace, central table, patterned rug, cabinets, portrait and domestic plants. The room's interactables are projected onto the same plane as its floor.
 - Ray's interior movement is projected onto the 2:1 isometric axes (screen X = (u−v)×0.7071; screen Y = (u+v)×0.35355). The exterior retains conventional 3/4 top-down movement. The room perimeter remains collision-bounded and the south doorway is kept open.
-- Ray is reparented into the room's depth-sorted layer. The interior backdrop remains a unified cutaway illustration, so prop-by-prop foreground occlusion and a modular tile-based furniture system are still outstanding; do not describe this as a fully modular isometric tileset.
+- Ray is reparented into the room's depth-sorted layer. The room shell, rug, hearth, cabinets, table, chairs and plants are separate assets; props and Ray are sorted by projected screen Y so the table and chairs can occlude Ray according to his position. The floor and rear walls remain one shell asset, and the prop set is modular but not yet a complete reusable tile atlas.
 - Entering/exiting preserves the player's save position, restores the exterior camera bounds and does not alter the quest state. New saves begin inside; existing saved outdoor positions remain valid.
 
 ## Mattson House opening — scale and motion checks

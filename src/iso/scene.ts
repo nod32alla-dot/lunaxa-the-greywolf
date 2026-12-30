@@ -7,6 +7,7 @@ interface Npc { id: NpcId; name: string; position: GridPoint; texture: string }
 
 export class IsometricFrosthollowScene extends Phaser.Scene {
   private map!: Phaser.Tilemaps.Tilemap;
+  private origin = { ...ISO_ORIGIN };
   private player!: Phaser.GameObjects.Image;
   private playerGrid: GridPoint = { ...START_POSITION };
   private npcs: Npc[] = [
@@ -23,7 +24,6 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
   private edrinSpoken = false;
   private maraSpoken = false;
   private moveSpeed = 2.7;
-  private interactPressed = false;
   private blocked = new Set<string>();
 
   constructor() { super('IsometricFrosthollowScene'); }
@@ -50,10 +50,12 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     if (!ground || !path) throw new Error('Frosthollow Tiled layers are missing.');
     ground.setDepth(0);
     path.setDepth(1);
+    const firstTile = ground.tileToWorldXY(0, 0);
+    this.origin = { x: firstTile.x + 32, y: firstTile.y + 16 };
     this.buildBlockedCells();
     this.createProps();
     this.createNpcs();
-    const start = gridToScreen(this.playerGrid, ISO_ORIGIN);
+    const start = gridToScreen(this.playerGrid, this.origin);
     this.player = this.add.image(start.x, start.y, 'ray-iso').setOrigin(0.5, 0.88).setDepth(100 + start.y);
     this.cameras.main.setBounds(0, 0, 1280, 720);
     this.cameras.main.setZoom(1.12);
@@ -74,7 +76,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
 
   private createProps(): void {
     for (const prop of FROSTHOLLOW_PROPS) {
-      const point = gridToScreen(prop.at, ISO_ORIGIN);
+      const point = gridToScreen(prop.at, this.origin);
       const texture = prop.kind === 'house' ? 'mattson-house-iso'
         : prop.kind === 'tree' ? 'oak-iso'
         : prop.kind === 'well' ? 'well-iso' : 'fence-iso';
@@ -86,7 +88,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
 
   private createNpcs(): void {
     for (const npc of this.npcs) {
-      const point = gridToScreen(npc.position, ISO_ORIGIN);
+      const point = gridToScreen(npc.position, this.origin);
       const sprite = this.add.image(point.x, point.y, npc.texture).setOrigin(0.5, 0.88).setDepth(100 + point.y);
       this.npcSprites.push(sprite);
       this.add.text(point.x, point.y - 52, npc.name, {

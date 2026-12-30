@@ -2,7 +2,7 @@ export type AssetKind='table'|'chair'|'hearth'|'cabinet'|'plant'|'ray';
 export interface GridPoint { x:number; y:number }
 export interface AssetDefinition {
  id:string; kind:AssetKind; position:GridPoint; footprint:{width:number;depth:number}; height:number;
- pivot:'ground-center'; rotation:0|90|180|270; solid:boolean; interactionAnchors:GridPoint[];
+ pivot:'footprint-origin'; rotation:0|90|180|270; solid:boolean; interactionAnchors:GridPoint[];
 }
 export interface AssetSpec { width:number; depth:number; height:number; solid:boolean }
 export const ROOM={width:12,depth:8,margin:1} as const;

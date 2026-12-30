@@ -12,7 +12,7 @@ export type Save = {
   materials: Record<string, number>; skills: Record<string, number>;
   quest: 'available' | 'investigating' | 'choice' | 'resolved';
   questChoice: string; reputation: Record<string, number>;
-  flags: Record<string, boolean>; bestLevel: number; contractKills: number;
+  flags: Record<string, boolean>; bestLevel: number; contractKills: number; playerX: number; playerY: number;
 };
 export const SAVE_KEY = 'lunaxa-save-v1';
 export const createFreshSave = (): Save => ({
@@ -23,7 +23,7 @@ export const createFreshSave = (): Save => ({
   skills: { edge: 0, quickstep: 0, tracker: 0, fieldcraft: 0 },
   quest: 'available', questChoice: '',
   reputation: { Mattsons: 0, Auvranes: 0, 'Royal Guard': 0, 'Arcane Custody': 0, Netherwingers: 0 },
-  flags: {}, bestLevel: 1, contractKills: 0
+  flags: {}, bestLevel: 1, contractKills: 0, playerX: 520, playerY: 720
 });
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -83,7 +83,7 @@ export function loadSave(serialized: string): Save {
     reputation: numericRecord(raw.reputation, defaults.reputation),
     flags: booleanRecord(raw.flags),
     bestLevel: finite(raw.bestLevel, defaults.bestLevel, 1),
-    contractKills: finite(raw.contractKills, defaults.contractKills)
+    contractKills: finite(raw.contractKills, defaults.contractKills),\n    playerX: finite(raw.playerX, defaults.playerX, 13),\n    playerY: finite(raw.playerY, defaults.playerY, 13)
   };
   result.health = Math.min(result.health, result.maxHealth);
   result.equipped.weapon = inventory.some(item => item.id === result.equipped.weapon && item.slot === 'weapon') ? result.equipped.weapon : '';

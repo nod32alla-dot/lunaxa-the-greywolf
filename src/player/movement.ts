@@ -37,3 +37,32 @@ export function moveWithCollisions(
     collidedX, collidedY
   };
 }
+
+
+/** Find the nearest collision-free player centre around a requested spawn point. */
+export function findSafePosition(
+  preferred: Point, radius: number, bounds: Bounds, solids: readonly Rect[],
+  step = 16, maxRings = 8
+): Point | null {
+  const safe = (point: Point) =>
+    point.x >= bounds.left + radius && point.x <= bounds.right - radius &&
+    point.y >= bounds.top + radius && point.y <= bounds.bottom - radius &&
+    !solids.some(rect => overlaps(point.x, point.y, radius, rect));
+  if (safe(preferred)) return preferred;
+  const increment = Math.max(1, step);
+  for (let ring = 1; ring <= Math.max(0, maxRings); ring++) {
+    const distance = ring * increment;
+    const candidates: Point[] = [];
+    for (let offset = -ring; offset <= ring; offset++) {
+      candidates.push(
+        { x: preferred.x + offset * increment, y: preferred.y - distance },
+        { x: preferred.x + offset * increment, y: preferred.y + distance },
+        { x: preferred.x - distance, y: preferred.y + offset * increment },
+        { x: preferred.x + distance, y: preferred.y + offset * increment }
+      );
+    }
+    const result = candidates.find(safe);
+    if (result) return result;
+  }
+  return null;
+}

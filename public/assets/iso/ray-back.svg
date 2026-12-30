@@ -1,3 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96" viewBox="0 0 80 96" shape-rendering="crispEdges">
-<!-- ground shadow -->
-<ellipse cx="40" cy="88" rx="19" ry="4" fill="#111713" opacity=".55"/><path d="M27 18 51 18 58 32 56 59 24 59 21 34z" fill="#343b3e" stroke="#1c2424" stroke-width="2"/><path d="M29 19 35 8 49 8 55 20 50 28 29 28z" fill="#352923"/><path d="M20 39 12 51 10 76l9 7 15-8 5-21-6-17z" fill="#43563e" stroke="#202c24" stroke-width="2"/><path d="M18 54l-4 20 8 4 7-10-4-15z" fill="#65784c"/><path d="M14 75l6-3 5 5-6 6-5-2z" fill="#354731"/><path d="M22 38 58 38 65 72 55 82 22 82 15 70z" fill="#4d613f" stroke="#263329" stroke-width="2"/><path d="M25 44 55 44 57 71 40 80 23 69z" fill="#62794a"/><path d="M33 39l7 5 7-5-2 12-5 8-5-8z" fill="#c2b99e"/><path d="M31 59l9 6 9-6-2 12-7 5-7-5z" fill="#343c32"/><path d="M28 59h11v20H29l-4-8zM42 59h11l-1 18-5 3h-8z" fill="#303331" stroke="#171d1b" stroke-width="2"/><path d="M27 70h12v7H28zM43 70h11v7H44z" fill="#6c513c"/><path d="M28 74h11v3H28zM43 74h11v3H43z" fill="#ad8c65"/><path d="M27 75h10v10l-3 5H20l1-5 6-2zM44 75h10v10l7 5H44l-1-5z" fill="#493325" stroke="#211c18" stroke-width="2"/><path d="M22 87h15v3H20zM45 87h16v3H44z" fill="#241e19"/><path d="M51 44l7 15-5 3-7-15z" fill="#a7b1ad"/><path d="M47 43l9-3 3 4-9 4z" fill="#67472f"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="192" viewBox="0 0 160 192" shape-rendering="crispEdges">
+<ellipse cx="80" cy="178" rx="34" ry="7" fill="#101713" opacity=".55"/>
+<path d="M48 39 53 18 69 7 91 5 111 17 119 39 113 65 103 78 56 73 44 57Z" fill="#252c2d" stroke="#11191a" stroke-width="4"/>
+<path d="M54 29 67 12 91 11 109 26 112 50 100 64 60 62 49 47Z" fill="#3c2b23"/>
+<path d="M59 31 74 24 91 27 105 42 98 63 81 70 61 59Z" fill="#2c211d"/>
+<path d="M52 76 67 72 80 84 94 72 109 80 127 121 115 149 45 149 33 120Z" fill="#40543b" stroke="#202b24" stroke-width="4"/>
+<path d="M46 91 59 82 79 92 80 142 51 145 39 119Z" fill="#61764a"/>
+<path d="M114 91 101 82 81 92 80 142 109 145 121 119Z" fill="#536a43"/>
+<path d="M80 88 96 94 106 132 80 151 54 132 64 94Z" fill="#4b5e40" stroke="#29362b" stroke-width="3"/>
+<path d="M80 92 91 101 88 129 80 141 72 129 69 101Z" fill="#344236"/>
+<!-- stitched cloak seams and folds -->
+<path d="M48 100 57 135 50 151M112 100 103 135 110 151M64 91 70 114 66 138M96 91 90 114 94 138" fill="none" stroke="#839064" stroke-width="3"/>
+<path d="M38 120 49 114 55 145 43 154 34 143Z M122 120 111 114 105 145 117 154 126 143Z" fill="#394d37"/>
+<!-- wolf sigil centered on cloak -->
+<path d="M80 102 94 112 89 131 80 140 71 131 66 112Z" fill="#26352f" stroke="#c2b18a" stroke-width="3"/>
+<path d="M72 113 76 106 80 112 84 106 89 113 86 124 80 131 74 124Z" fill="#b7a681"/>
+<path d="M77 116h3v4h-3zM84 116h3v4h-3z" fill="#303b35"/>
+<path d="M80 123 84 126 80 130 76 126Z" fill="#6f4937"/>
+<!-- straps and bedroll -->
+<path d="M51 86 110 143" stroke="#8d6845" stroke-width="9"/>
+<path d="M52 87 109 143" stroke="#d0aa73" stroke-width="2" stroke-dasharray="3 5"/>
+<path d="M109 87 52 143" stroke="#33271f" stroke-width="7"/>
+<path d="M110 87 53 143" stroke="#a17c54" stroke-width="2"/>
+<path d="M56 79 103 79 112 91 103 103 56 103 47 91Z" fill="#574633" stroke="#2b2923" stroke-width="3"/>
+<path d="M61 83 99 83 104 91 99 98 61 98 56 91Z" fill="#8a7657"/>
+<path d="M62 88h36v3H62z" fill="#b19a70"/>
+<!-- arms and bracers -->
+<path d="M43 105 32 125 39 145 53 140 55 120Z M117 105 129 125 121 145 107 140 105 120Z" fill="#40543b" stroke="#202a23" stroke-width="3"/>
+<path d="M37 128 49 124 54 143 42 150 34 143Z M111 128 123 124 128 143 120 150 108 143Z" fill="#493b2e" stroke="#1c211e" stroke-width="3"/>
+<path d="M48 141 112 141 115 153 46 153Z" fill="#59402d" stroke="#241e19" stroke-width="3"/>
+<path d="M54 151 78 151 77 173 67 179 49 176Z M84 151 108 151 111 176 93 179 83 173Z" fill="#303534" stroke="#161d1b" stroke-width="3"/>
+<path d="M50 174 72 174 72 182 65 188 39 188 40 181Z M89 174 110 174 120 181 121 188 94 188 88 182Z" fill="#493426" stroke="#1c1b17" stroke-width="3"/>
+<path d="M43 182h24v3H42zM96 182h21v3H96z" fill="#a08058"/>
+<path d="M126 119 137 114 151 160 145 164Z" fill="#aeb9b5" stroke="#404b49" stroke-width="2"/>
+</svg>

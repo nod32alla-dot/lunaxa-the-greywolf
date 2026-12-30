@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { findSafePosition, moveWithCollisions } from '../src/player/movement';
 import { isInsideMattsonHome, isMattsonHomeYard, MATTSON_HOME, MATTSON_INTERIOR, mattsonHouseCollision } from '../src/world/home-site';
 import { createFreshSave } from '../src/persistence/save';
+import { projectIsometricPoint } from '../src/world/isometric';
 
 const bounds = { left: 0, top: 0, right: 2600, bottom: 1900 };
 
@@ -66,7 +67,7 @@ test('a fresh save starts inside the Mattson family home', () => {
 
 test('isometric house interaction anchors stay inside the playable room', () => {
   for (const anchor of [MATTSON_INTERIOR.note, MATTSON_INTERIOR.portrait, MATTSON_INTERIOR.blade, MATTSON_INTERIOR.exit]) {
-    assert.equal(isInsideMattsonHome(anchor), true);
+    assert.equal(isInsideMattsonHome(projectIsometricPoint(anchor)), true);
   }
 });
 

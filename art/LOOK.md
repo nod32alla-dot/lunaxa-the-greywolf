@@ -31,6 +31,14 @@ Do not call the current code-drawn actor sprites final character art. They are f
 ## Production prompts
 See [prompts/mattson-house.md](prompts/mattson-house.md) for the reusable project style prompt, house sprite prompt and playable courtyard-map prompt.
 
+## Mattson House interior — playable opening
+- The first new-game spawn is inside the Mattson family home, not outside in the courtyard.
+- Interior footprint is 440×400 world pixels. Keep the floor, walls, furniture, props and actor on the same pixel grid and material ramps as the exterior.
+- The room has a timber floor, stone hearth, family portrait, old training blade, table and a note from Edrin. Props have clear silhouettes and interactable anchors.
+- Collision is limited to room boundaries and substantial furniture. Keep a continuous south-facing doorway and a clear path from the spawn to the note and exit.
+- Ray is reparented into the room's depth-sorted layer so he can move in front of and behind furniture. The exterior scene remains separate and hidden while inside.
+- Entering/exiting preserves the player's save position, restores the exterior camera bounds and does not alter the quest state. New saves begin inside; existing saved outdoor positions remain valid.
+
 ## Mattson House opening — scale and motion checks
 - The starting view is composed around one focal building: the Mattson family house, its front path and enclosed courtyard.
 - Ray's 32×40 directional frames render at a consistent 1.55 scale (about 62 world pixels high). The 64×64 NPC atlas frames render at 0.94 (about 60 world pixels high). The difference compensates for the source-frame padding rather than changing character stature.

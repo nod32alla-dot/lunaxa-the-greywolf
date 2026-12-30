@@ -3,6 +3,8 @@ name: Windows packaging
 on:
   workflow_dispatch:
   push:
+    branches:
+      - "redesign/multi-workstream-rebuild"
     tags:
       - "v*"
 

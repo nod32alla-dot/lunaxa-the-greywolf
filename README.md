@@ -6,7 +6,7 @@ A Windows-first, top-down 2D action RPG vertical slice set in the northern front
 
 - Frosthollow settlement, forest frontier, trade road, eastern ruins and a watchtower.
 - Keyboard movement and directional close-range attacks; dodge with temporary invulnerability.
-- Enemy pursuit, attacks, stagger, knockback feedback, hit flashes, particles and loot pickups.
+- Enemy patrol/investigation/pursuit, wind-up, attack, recovery, stagger, retreat, obstacle-aware sight, knockback feedback, hit flashes, particles and loot pickups.
 - XP/level progression and skill points; four initial skill tracks.
 - Data-driven rarity tiers, generated equipment, affixes/unique effects and equipment slots.
 - Materials, a basic workbench tempering recipe, a quartermaster shop and currency.
@@ -23,7 +23,7 @@ The world is an original proposed game implementation. It preserves the known Lu
 |---|---|
 | Move | WASD / Arrow keys |
 | Attack | Space / K |
-| Dodge | Shift / J |
+| Dodge | Shift |
 | Interact | E |
 | Inventory | I |
 | Character / skills | C |
@@ -71,10 +71,28 @@ A Windows `.exe` is not produced by this Linux build environment. The scripts an
 
 - Art is procedural, code-drawn pixel-style scenery rather than a finished hand-authored sprite and tile set.
 - No full animation sheets, voice acting, original composed soundtrack or cinematic cutscenes yet.
-- Enemy AI currently uses a compact chase/attack/idle loop; faction simulation and daily schedules are planned for a later milestone.
+- Four enemy archetypes and a deterministic state machine are present; obstacle-aware perception and region-based simulation are integrated. Pack tactics, elites, bosses and broader faction simulation remain planned.
 - Three quest outcomes are implemented as persistent state changes and reward/reputation differences; long-term callbacks await additional regions and quests.
-- Touch controls are included as an adaptive input overlay but the primary target is Windows desktop.
+- Touch controls are included as an adaptive input overlay but the primary target is Windows desktop. Real-phone acceptance is not yet recorded.
+- Four region definitions are present, but the world is still rendered in one large Phaser scene with regional overlays; separate authored region scenes and tilemaps remain planned.
+- The latest CI workflow verifies dependency installation, TypeScript, unit tests and Vite build. This is not a substitute for manual gameplay acceptance or Windows installer/portable launch tests.
+- Actual directional character sprite sheets, integrated tile sets, final audio and a full campaign are not yet delivered.
 
+
+## Production-scale operation
+
+The redesign is being run as a coordinated six-workstream programme. The master scope, delivery milestones, ownership, acceptance gates and current handoffs are documented here:
+
+- [`docs/PRODUCTION_SCALE_PROGRAMME.md`](docs/PRODUCTION_SCALE_PROGRAMME.md) — campaign targets and staged delivery increments.
+- [`design/GDD.md`](design/GDD.md) — build-facing game design specification and current implementation truth.
+- [`docs/WORKSTREAM_EXECUTION.md`](docs/WORKSTREAM_EXECUTION.md) — workstream ownership and integration rules.
+- [`docs/REFERENCE_DESIGN_PATTERNS.md`](docs/REFERENCE_DESIGN_PATTERNS.md) — open-source architecture patterns reviewed for adaptation.
+- [`art/LOOK.md`](art/LOOK.md) and [`art/BAR.md`](art/BAR.md) — visual direction and acceptance bar.
+- [`production/ASKS.md`](production/ASKS.md), [`production/DECISIONS.md`](production/DECISIONS.md), and [`production/status/`](production/status/) — request register, decisions and per-stream evidence.
+
+GitHub programme tracking: [master issue #1](https://github.com/nod32alla-dot/lunaxa-the-greywolf/issues/1), with dedicated tickets for [combat](https://github.com/nod32alla-dot/lunaxa-the-greywolf/issues/2), [enemy AI](https://github.com/nod32alla-dot/lunaxa-the-greywolf/issues/3), [world](https://github.com/nod32alla-dot/lunaxa-the-greywolf/issues/4), [art](https://github.com/nod32alla-dot/lunaxa-the-greywolf/issues/5), [quests](https://github.com/nod32alla-dot/lunaxa-the-greywolf/issues/6) and [QA/release](https://github.com/nod32alla-dot/lunaxa-the-greywolf/issues/7).
+
+All six workstreams advance within the same cycle where changes are independent. A single integrator controls shared scene/save changes. This is coordinated work ownership, not six autonomous background agents. The current production targets are ambitions, not claims that the full campaign is already present.
 
 ## Development update — systems pass
 
@@ -86,3 +104,8 @@ The latest source pass adds or tightens:
 - Healing draught use with the H key, a dynamic level/currency HUD, and offline-safe local fonts.
 
 The code-drawn actors and scenery remain prototype art. The dedicated sprite-sheet and tilemap pass is still required for a finished pixel-art presentation.
+
+
+## Production-scale implementation update
+
+The current redesign branch adds deterministic per-swing hit resolution, solid-geometry line-of-sight checks for enemy perception, active-region NPC/enemy simulation gating, reusable contract progression, a viewport chunk planner, sprite-sheet validation contracts, gameplay diagnostics behind `?test=1`, and runtime performance budget inspection. These systems are being integrated incrementally; see the workstream status files for exact limits and test evidence.

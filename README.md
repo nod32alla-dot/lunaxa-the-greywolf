@@ -135,3 +135,10 @@ The current redesign branch adds deterministic per-swing hit resolution, solid-g
 ## Mattson House opening sequence
 New games begin inside Ray's childhood home in Frosthollow. The first beat is quiet and domestic: a note from Edrin rests on the table, the family portrait and Ray's old training blade can be inspected, and the south-facing front door leads to the courtyard. Outside, Edrin introduces the next story beat before Ray meets Mara and the existing *The Last Passenger* quest begins. Existing saves keep their stored outdoor position; the interior is entered through the exterior front door. The room uses separate collision, furniture, actor-depth and doorway layers rather than a flattened background.
 
+
+## Mattson House interior phase
+
+- The Mattson House is now a separate explorable isometric scene, entered from the courtyard near the house and exited through the open front threshold.
+- The room uses the same 2:1 logical projection and Ray sprite scale as Frosthollow, with timber-and-stone rear walls, a window, fireplace, rug, table, chairs, cabinet, bed and plant.
+- Three story objects can be inspected: the Mattson family portrait, an old letter, and Ray’s practice blade. Their dialogue adds personal context without changing the established quest canon.
+- Movement uses the shared grid collision helper. The front threshold is intentionally left open for the return transition.

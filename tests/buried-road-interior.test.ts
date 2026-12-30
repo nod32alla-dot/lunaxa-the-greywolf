@@ -13,11 +13,9 @@ test('Buried Road interior atlas contains twelve crisp 64px frames', () => {
 
 test('dungeon scene uses dedicated floor, wall, pillar, torch and guardian-room details', () => {
   assert.match(scene, /load\.spritesheet\('buried-road-interior'/);
-  assert.match(scene, /buried-road-interior',0/);
-  assert.match(scene, /buried-road-interior',4/);
-  assert.match(scene, /buried-road-interior',6/);
-  assert.match(scene, /buried-road-interior',9/);
-  assert.match(scene, /buried-road-interior',10/);
-  assert.match(scene, /buried-road-interior',11/);
+  assert.match(scene, /const atlas='buried-road-interior'/);
+  for (const frame of [0, 2, 3, 4, 5, 6, 8, 9, 10, 11]) {
+    assert.ok(scene.includes(`atlas,${frame}`), `missing buried-road atlas frame ${frame}`);
+  }
   assert.match(scene, /THE FIRST ROAD VAULT/);
 });

@@ -1,3 +1,4 @@
+import { MATTSON_HOMESTEAD } from '../world/homestead';
 export type Rarity = 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary' | 'Mythic';
 export type Slot = 'weapon' | 'armour' | 'charm';
 export type Item = {
@@ -26,7 +27,7 @@ export const createFreshSave = (): Save => ({
   quest: 'available', questChoice: '',
   npcTrust: { Mara: 0, Edrin: 0, Tomas: 0, Sella: 0, Sentinel: 0 },
   reputation: { Mattsons: 0, Auvranes: 0, 'Royal Guard': 0, 'Arcane Custody': 0, Netherwingers: 0 },
-  flags: {}, bestLevel: 1, contractKills: 0, playerX: 520, playerY: 720,
+  flags: { homesteadStartMigrated: true }, bestLevel: 1, contractKills: 0, playerX: MATTSON_HOMESTEAD.start.x, playerY: MATTSON_HOMESTEAD.start.y,
   contractProgress: {}
 });
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -82,6 +83,9 @@ export function loadSave(serialized: string): Save {
     charm: typeof equippedRaw.charm === 'string' ? equippedRaw.charm : ''
   };
   const flags = booleanRecord(raw.flags);
+  const migrateLegacyOpeningSpawn = flags.homesteadStartMigrated !== true && quest === 'available' &&
+    (raw.playerX === undefined || raw.playerY === undefined || (raw.playerX === 520 && raw.playerY === 720));
+  flags.homesteadStartMigrated = true;
   const contractProgress = contractRecord(raw.contractProgress);
   if (!contractProgress['woodland-clearance'] && flags.contract === true) {
     contractProgress['woodland-clearance'] = {
@@ -110,8 +114,8 @@ export function loadSave(serialized: string): Save {
     flags,
     bestLevel: finite(raw.bestLevel, defaults.bestLevel, 1),
     contractKills: finite(raw.contractKills, defaults.contractKills),
-    playerX: finite(raw.playerX, defaults.playerX, 13),
-    playerY: finite(raw.playerY, defaults.playerY, 13),
+    playerX: migrateLegacyOpeningSpawn ? MATTSON_HOMESTEAD.start.x : finite(raw.playerX, defaults.playerX, 13),
+    playerY: migrateLegacyOpeningSpawn ? MATTSON_HOMESTEAD.start.y : finite(raw.playerY, defaults.playerY, 13),
     contractProgress
   };
   result.health = Math.min(result.health, result.maxHealth);

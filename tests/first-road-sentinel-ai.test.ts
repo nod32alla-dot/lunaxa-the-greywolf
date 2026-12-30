@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 const scene = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8');
 
 test('First Road Sentinel uses a dedicated AI instead of the Greywood Warden updater', () => {
-  assert.match(scene, /type==='First Road Sentinel'\)\{this\.updateFirstRoadSentinel\(e,dt,target\)/);
-  assert.match(scene, /type==='Greywood Warden'\)\{this\.updateWarden\(e,dt,target\)/);
+  assert.match(scene, /getData\('type'\)==='First Road Sentinel'\)\{this\.updateFirstRoadSentinel\(e,dt,target\)/);
+  assert.match(scene, /getData\('type'\)==='Greywood Warden'\)\{this\.updateWarden\(e,dt,target\)/);
   assert.match(scene, /updateFirstRoadSentinel\(e:Phaser\.GameObjects\.Container/);
 });
 

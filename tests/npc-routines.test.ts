@@ -16,7 +16,7 @@ test('clock handles negative and non-finite values safely', () => {
 });
 
 test('named villagers have distinct phase-based routines', () => {
-  assert.equal(npcRoutine('Mara', 90)?.activity, 'Sorting caravan supplies');
+  assert.equal(npcRoutine('Mara', 90)?.activity, 'Sorting caravan supplies in the village yard');
   assert.equal(npcRoutine('Sentinel', 90)?.activity, 'Patrolling the eastern road');
   assert.notDeepEqual(npcRoutine('Mara', 90)?.target, npcRoutine('Sentinel', 90)?.target);
   assert.equal(npcRoutine('Unknown', 90), undefined);
@@ -27,7 +27,7 @@ test('Edrin, Tomas and Sella gather around the campfire in the evening', () => {
     const routine = npcRoutine(name, 200);
     assert.equal(routine?.phase, 'evening');
     assert.match(routine?.activity ?? '', /campfire|gathering|fire/i);
-    assert.ok(Math.hypot((routine?.target.x ?? 0) - 550, (routine?.target.y ?? 810) - 810) < 90);
+    assert.ok(Math.hypot((routine?.target.x ?? 0) - 620, (routine?.target.y ?? 0) - 1010) < 90);
   }
 });
 

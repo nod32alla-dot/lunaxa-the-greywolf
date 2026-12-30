@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { MATTSON_HOMESTEAD } from '../src/world/homestead';
 
 const atlas = readFileSync(new URL('../public/assets/frontier-props.svg', import.meta.url), 'utf8');
 
@@ -18,8 +19,9 @@ test('prop atlas includes tree, house, boulder, pillar, fence, fire, cave and to
 
 const scene = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8');
 
-test('landmark collision footprints stay close to their visible ground contact areas', () => {
-  assert.match(scene, /x:x-55,y:y-28,width:110,height:36/);
+test('homestead, boulder and tower collision footprints match their authored ground bases', () => {
+  assert.deepEqual(MATTSON_HOMESTEAD.collision, { x: 260, y: 450, width: 320, height: 240 });
+  assert.match(scene, /this\.solids\.push\(\{\.\.\.MATTSON_HOMESTEAD\.collision\}\)/);
   assert.match(scene, /x:x-20\*scale,y:y-16\*scale,width:40\*scale,height:18\*scale/);
   assert.match(scene, /x:x-48,y:y-52,width:96,height:58/);
 });

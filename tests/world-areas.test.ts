@@ -4,10 +4,11 @@ import { AREAS, areaAt, canTravel, validateAreaGraph } from '../src/world/areas'
 
 test('frontier area graph has valid bounds and exits', () => {
   assert.deepEqual(validateAreaGraph(), []);
-  assert.equal(AREAS.length, 4);
+  assert.equal(AREAS.length, 5);
 });
 
 test('world coordinates resolve to their intended regions', () => {
+  assert.equal(areaAt(420, 760)?.id, 'frosthollow');
   assert.equal(areaAt(520, 720)?.id, 'frosthollow');
   assert.equal(areaAt(1100, 700)?.id, 'whispering-wood');
   assert.equal(areaAt(1600, 1400)?.id, 'sunken-cavern');

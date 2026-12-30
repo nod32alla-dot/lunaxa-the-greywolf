@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const atlas = readFileSync(new URL('../public/assets/biome-edges.svg', import.meta.url), 'utf8');
+const homesteadAtlas = readFileSync(new URL('../public/assets/homestead-props.svg', import.meta.url), 'utf8');
 
 test('biome edge atlas contains twelve directional 32px transition tiles', () => {
   assert.match(atlas, /width="384" height="32" viewBox="0 0 384 32"/);
@@ -27,7 +28,20 @@ test('scene loads the biome edge atlas and applies all three regional borders', 
 
 test('scene loads the modular prop atlas and uses it for key landmarks', () => {
   assert.match(scene, /spritesheet\('frontier-props','\/assets\/frontier-props\.svg',\{frameWidth:64,frameHeight:64\}\)/);
-  for (const frame of [0, 2, 3, 4, 5, 7, 8]) {
+  assert.ok(scene.includes('large?1:0'), 'tree canopy variants use the two tree frames');
+  for (const frame of [3, 4, 5, 7, 8]) {
     assert.ok(scene.includes(`'frontier-props',${frame}`), `missing prop frame ${frame}`);
   }
+  assert.match(scene, /this\.makeMattsonHomestead\(\)/);
+  assert.doesNotMatch(scene, /this\.makeHouse\(/);
+  assert.match(scene, /this\.makeHomesteadProp\(prop\)/);
+});
+
+
+test('Mattson homestead has a dedicated six-frame yard prop atlas', () => {
+  assert.match(homesteadAtlas, /width="384" height="64" viewBox="0 0 384 64"/);
+  assert.match(homesteadAtlas, /shape-rendering="crispEdges"/);
+  assert.equal((homesteadAtlas.match(/<g transform="translate\(/g) || []).length, 6);
+  assert.match(scene, /load\.image\('mattson-homestead','\/assets\/mattson-homestead\.svg'\)/);
+  assert.match(scene, /spritesheet\('homestead-props','\/assets\/homestead-props\.svg',\{frameWidth:64,frameHeight:64\}\)/);
 });

@@ -22,3 +22,5 @@ Decision log for the production-scale Lunaxa operation. Record material choices 
 - Asset delivery: PNG/lossless WebP sprites and tile sets with machine-readable manifests; no actual generated sprite assets are committed yet.
 - Region loading: move toward individual region scene data and bounded activation; the current world is still one large Phaser scene.
 - Telemetry: runtime performance budget helper exists, but wiring to sampled browser telemetry is still outstanding.
+
+| D-11 | Build and approve one authored starting location—the Mattson homestead—before scaling the house style to other regions. | The first scene must prove actor scale, pixel density, palette, readable architecture, traversal, interaction and collision before the art direction is multiplied. | Active; expand only after playtest acceptance |

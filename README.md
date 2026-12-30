@@ -4,7 +4,7 @@ A Windows-first, top-down 2D action RPG vertical slice set in the northern front
 
 ## Current vertical slice
 
-- Frosthollow settlement, forest frontier, trade road, eastern ruins and a watchtower.
+- A new Mattson homestead opening in Frosthollow, with authored house art, yard props, matching collision, starter supplies and a homecoming passage; forest frontier, trade road, eastern ruins and watchtower remain accessible.
 - Keyboard movement and directional close-range attacks; dodge with temporary invulnerability.
 - Enemy patrol/investigation/pursuit, wind-up, attack, recovery, stagger, retreat, obstacle-aware sight, knockback feedback, hit flashes, particles and loot pickups.
 - XP/level progression and skill points; four initial skill tracks.
@@ -69,8 +69,8 @@ A Windows `.exe` is not produced by a Linux renderer build. The repository inclu
 
 ## Known prototype limitations
 
-- Art is procedural, code-drawn pixel-style scenery rather than a finished hand-authored sprite and tile set.
-- No full animation sheets, voice acting, original composed soundtrack or cinematic cutscenes yet.
+- The Mattson homestead and its yard-prop atlas are the first authored pixel-style environment assets. The rest of the world still contains procedural and mixed prototype scenery; this pass does not claim the full art set is finished.
+- No full environment animation suite, voice acting, original composed soundtrack or cinematic cutscenes yet; the existing character animation sheet remains a prototype and requires visual acceptance.
 - Four enemy archetypes and a deterministic state machine are present; obstacle-aware perception and region-based simulation are integrated. Pack tactics, elites, bosses and broader faction simulation remain planned.
 - Three quest outcomes are implemented as persistent state changes and reward/reputation differences; long-term callbacks await additional regions and quests.
 - Touch controls are included as an adaptive input overlay but the primary target is Windows desktop. Real-phone acceptance is not yet recorded.

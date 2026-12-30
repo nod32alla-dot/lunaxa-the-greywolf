@@ -132,7 +132,7 @@ Enemies should be distinguishable by behaviour, not just larger health totals or
 
 | Region | Current purpose | Danger |
 |---|---|---:|
-| Frosthollow | Safe settlement, NPCs, services and quest hub | 1 |
+| Frosthollow | Mattson homestead opening, village yard, NPC services and quest hub | 1 |
 | Whispering Wood | Forest routes, gathering and hunter threats | 2 |
 | Sunken Cavern | Dangerous underground route, vent hazard and puzzle access | 3 |
 | Old Ruins | Investigation and evidence location | 3 |
@@ -155,7 +155,7 @@ The 10–14 region target for the first full campaign is a production planning e
 
 ### Current Frosthollow cast
 
-The current slice contains Mara, Edrin, Tomas, Sella and a Sentinel. Their current prototype functions are quartermaster, elder, blacksmith, hunter and Royal Guard presence respectively.
+The current slice contains Mara, Edrin, Tomas, Sella and a Sentinel. Their current prototype functions are quartermaster, elder, blacksmith, hunter and Royal Guard presence respectively. The opening is anchored at the Mattson homestead: Ray's childhood home after his return to Frosthollow at twenty-two. The homestead yard contains an inspectable threshold, a one-time stores chest, a noticeboard, a well, firewood, a bench, a small herb garden and a campfire. These interactions introduce the location without replacing the existing NPC quest systems.
 
 ### Narrative design rules
 
@@ -177,7 +177,7 @@ The current slice contains Mara, Edrin, Tomas, Sella and a Sentinel. Their curre
 
 ### Current narrative thread: The Last Passenger
 
-The current main quest begins with Mara, uses evidence/clue discovery around the eastern ruins, involves a watchtower dispatch and asks Ray to decide the dispatch's fate. The implementation has guarded acceptance, clue and resolution transitions. The story is still prototype content pending a full canon review.
+The opening sequence begins at the Mattson homestead, where the player can inspect the threshold and read a brief return passage. The noticeboard directs the player to Mara, who remains the giver of **The Last Passenger**. The quest uses evidence/clue discovery around the eastern ruins, involves a watchtower dispatch and asks Ray to decide the dispatch's fate. Its guarded acceptance, clue and resolution transitions remain unchanged. The homestead passage preserves the established chronology: Ray was adopted and raised by the Mattsons, left at fifteen, served four years in the military, later earned his hunter licence and returns at twenty-two. No new major canon event is introduced.
 
 ### Current hunter contract: Woodland Clearance
 
@@ -241,8 +241,10 @@ Planned:
 
 See `art/LOOK.md` and `art/BAR.md`.
 
-- Provisional look: cold overcast Northern Frontier, dark evergreen framing, readable ground/road, muted metal/stone/timber and selective warm amber accents.
-- One measured pixel scale and shared palette.
+- The first location standard is the Mattson homestead: cold overcast light, dark evergreen framing, weathered timber, slate-green roof, muted stone and selective warm amber.
+- The authored 320×240 house, 64×64 yard props, 32×32 ground tiles and Ray's enlarged directional frames establish the initial on-screen scale reference.
+- Visible house and prop footprints must match their collision geometry; no walk-through buildings or unexplained invisible blockers.
+- Environmental sprite loops use a measured 6 fps cadence. Static actors and props do not use independent idle scaling pulses.
 - No baked ground shadows on sprites.
 - Player/enemy silhouettes and combat telegraphs must read at normal camera zoom.
 - Art generation and third-party media sourcing require budget/license review. Paid asset generation is not pre-authorized by this document.

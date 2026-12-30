@@ -8,9 +8,11 @@
   "scripts": {
     "start": "electron .",
     "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "dist:win": "npm run build && electron-builder --win nsis portable",
-    "dist:dir": "npm run build && electron-builder --dir"
+    "test": "node --test",
+    "dist:win": "npm run typecheck && npm test && npm run build && electron-builder --win nsis portable",
+    "dist:dir": "npm run typecheck && npm test && npm run build && electron-builder --dir"
   },
   "devDependencies": {
     "electron": "^35.0.0",

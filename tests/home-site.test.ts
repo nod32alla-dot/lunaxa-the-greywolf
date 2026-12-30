@@ -40,3 +40,22 @@ test('the front doorstep is outside the wall collision and reachable', () => {
   assert.deepEqual(safe, MATTSON_HOME.doorstep);
   assert.ok(MATTSON_HOME.doorstep.y > collision.y + collision.height);
 });
+
+import { isInsideMattsonHome, MATTSON_INTERIOR } from '../src/world/home-site';
+
+test('Mattson interior spawn is inside the room and outside wall collision', () => {
+  assert.equal(isInsideMattsonHome(MATTSON_INTERIOR.spawn), true);
+  assert.deepEqual(findSafePosition(MATTSON_INTERIOR.spawn, 13, bounds, MATTSON_INTERIOR.walls), MATTSON_INTERIOR.spawn);
+});
+
+test('Mattson interior exit is reachable through the south doorway', () => {
+  assert.equal(isInsideMattsonHome(MATTSON_INTERIOR.exit), true);
+  assert.equal(MATTSON_INTERIOR.walls.some(w => MATTSON_INTERIOR.exit.x >= w.x && MATTSON_INTERIOR.exit.x <= w.x + w.width && MATTSON_INTERIOR.exit.y >= w.y && MATTSON_INTERIOR.exit.y <= w.y + w.height), false);
+});
+
+test('interior wall collision leaves a continuous central doorway', () => {
+  const doorwayLeft = MATTSON_INTERIOR.walls.some(w => w.y >= 1566 && w.x + w.width >= 466 && w.x <= 520);
+  const doorwayRight = MATTSON_INTERIOR.walls.some(w => w.y >= 1566 && w.x <= 574 && w.x + w.width >= 574);
+  assert.equal(doorwayLeft, false);
+  assert.equal(doorwayRight, false);
+});

@@ -94,6 +94,18 @@ GitHub programme tracking: [master issue #1](https://github.com/nod32alla-dot/lu
 
 All six workstreams advance within the same cycle where changes are independent. A single integrator controls shared scene/save changes. This is coordinated work ownership, not six autonomous background agents. The current production targets are ambitions, not claims that the full campaign is already present.
 
+## Gameplay stability fixes
+
+The latest gameplay repair pass addresses several runtime issues that were not covered by the earlier unit-only checks:
+- Region entry points are separated from the six seeded enemy spawn locations so the player does not arrive inside an enemy encounter.
+- Enemies with no current or remembered target remain idle and do not draw attack telegraphs at their own positions; enemies struck by Ray acquire the attacker as their target.
+- World actors and effects are depth-sorted from their feet after movement, and teleport, dodge, saved-load and respawn operations refresh Ray's depth immediately.
+- Inventory, skills, crafting and shop actions can rebuild their open panel; keyboard shortcuts still toggle panels normally.
+- Touch controls use the actual displayed viewport dimensions when deciding whether to appear.
+- Added regression coverage for safe region entries and updated the travel-entry expectation.
+
+Automated checks do not replace a manual Windows playtest. Please report any remaining input, movement, combat, quest or display issue from the updated build so it can be reproduced precisely.
+
 ## Development update — systems pass
 
 The latest source pass adds or tightens:

@@ -121,3 +121,7 @@ The code-drawn actors and scenery remain prototype art. The dedicated sprite-she
 ## Production-scale implementation update
 
 The current redesign branch adds deterministic per-swing hit resolution, solid-geometry line-of-sight checks for enemy perception, active-region NPC/enemy simulation gating, reusable contract progression, a viewport chunk planner, sprite-sheet validation contracts, gameplay diagnostics behind `?test=1`, and runtime performance budget inspection. These systems are being integrated incrementally; see the workstream status files for exact limits and test evidence.
+
+## Mattson House opening sequence
+New games begin inside Ray's childhood home in Frosthollow. The first beat is quiet and domestic: a note from Edrin rests on the table, the family portrait and Ray's old training blade can be inspected, and the south-facing front door leads to the courtyard. Outside, Edrin introduces the next story beat before Ray meets Mara and the existing *The Last Passenger* quest begins. Existing saves keep their stored outdoor position; the interior is entered through the exterior front door. The room uses separate collision, furniture, actor-depth and doorway layers rather than a flattened background.
+

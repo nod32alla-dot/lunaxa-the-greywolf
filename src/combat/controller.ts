@@ -6,7 +6,6 @@ export class CombatController {
   readonly maxStamina: number;
   private elapsed = 0;
   private cooldown = 0;
-  private activeEmitted = false;
   constructor(maxStamina = 100, initialStamina = maxStamina) {
     this.maxStamina = Math.max(1, maxStamina);
     this.stamina = Math.max(0, Math.min(this.maxStamina, initialStamina));
@@ -16,7 +15,6 @@ export class CombatController {
     this.stamina -= cost;
     this.phase = 'startup';
     this.elapsed = 0;
-    this.activeEmitted = false;
     return true;
   }
   update(dt: number): CombatSnapshot {
@@ -33,11 +31,10 @@ export class CombatController {
         this.phase = 'idle'; this.elapsed = 0; this.cooldown = 0.08;
       }
     }
-    const activeFrame = this.phase === 'active' && !this.activeEmitted;
-    if (activeFrame) this.activeEmitted = true;
-    return { phase: this.phase, stamina: this.stamina, cooldownRemaining: this.cooldown, activeFrame };
+    // Sample every active simulation tick; per-attack hit ledgers de-duplicate damage.
+    return { phase: this.phase, stamina: this.stamina, cooldownRemaining: this.cooldown, activeFrame: this.phase === 'active' };
   }
-  cancel(): void { this.phase = 'idle'; this.elapsed = 0; this.activeEmitted = false; }
+  cancel(): void { this.phase = 'idle'; this.elapsed = 0; }
   get snapshot(): CombatSnapshot {
     return { phase: this.phase, stamina: this.stamina, cooldownRemaining: this.cooldown, activeFrame: false };
   }

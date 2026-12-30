@@ -1,3 +1,4 @@
+export {};
 type Kind='table'|'chair'|'hearth'|'cabinet'|'plant'|'ray';
 type Asset={id:number;kind:Kind;x:number;y:number;w:number;d:number;h:number;rotation:number};
 const canvas=document.querySelector<HTMLCanvasElement>('#stage')!,ctx=canvas.getContext('2d')!;

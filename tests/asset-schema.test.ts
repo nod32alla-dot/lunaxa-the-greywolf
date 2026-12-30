@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {validateAssets,overlaps,type AssetDefinition} from '../src/assets/asset-schema';
-const asset=(id:string,x:number,y:number,w=1,d=1,solid=true):AssetDefinition=>({id,kind:'chair',position:{x,y},footprint:{width:w,depth:d},height:2,pivot:'ground-center',rotation:0,solid,interactionAnchors:[]});
+const asset=(id:string,x:number,y:number,w=1,d=1,solid=true):AssetDefinition=>({id,kind:'chair',position:{x,y},footprint:{width:w,depth:d},height:2,pivot:'footprint-origin',rotation:0,solid,interactionAnchors:[]});
 test('detects footprint overlap between solid assets',()=>assert.equal(overlaps(asset('a',2,2,2,1),asset('b',3,2)),true));
 test('allows adjacent footprints without false overlap',()=>assert.equal(overlaps(asset('a',2,2),asset('b',3,2)),false));
 test('flags solid overlaps as errors',()=>assert.equal(validateAssets([asset('a',2,2),asset('b',2,2)])[0]?.code,'OVERLAP'));

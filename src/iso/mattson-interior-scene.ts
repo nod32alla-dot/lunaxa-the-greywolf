@@ -30,7 +30,7 @@ export class MattsonInteriorScene extends Phaser.Scene {
   create(): void {
     this.cameras.main.setBackgroundColor('#1b211d'); this.drawRoom(); this.drawFurniture(); this.drawStoryObjects();
     const p = gridToScreen(this.playerGrid, ORIGIN);
-    this.player = this.add.image(p.x, p.y, 'ray-int-front').setOrigin(0.5, 0.92).setScale(1.12).setDepth(1000 + p.y);
+    this.player = this.add.image(p.x, p.y, 'ray-int-front').setOrigin(0.5, 0.92).setScale(0.56).setDepth(1000 + p.y);
     this.cursors = this.input.keyboard!.createCursorKeys();
     this.keys = this.input.keyboard!.addKeys('W,A,S,D,E,ESC') as Record<string, Phaser.Input.Keyboard.Key>;
     this.createHud(); this.cameras.main.setZoom(1.08); this.cameras.main.centerOn(640, 390);
@@ -70,5 +70,5 @@ export class MattsonInteriorScene extends Phaser.Scene {
       const direction = Math.abs(v.col) > Math.abs(v.row) ? (v.col > 0 ? 'front' : 'back') : 'side';
       if (direction !== this.playerDirection) { this.playerDirection = direction; this.player.setTexture(direction === 'side' ? 'ray-int-side' : direction === 'back' ? 'ray-int-back' : 'ray-int-front'); }
       this.player.setFlipX(v.row < 0 && direction === 'side');
-      this.player.y += Math.sin(_time / 105) * 0.35;}const item=this.nearby();const atExit=gridDistance(this.playerGrid,EXIT)<1.0;this.prompt.setText(item?'E  •  Inspect '+item.label:atExit?'E  •  Leave the house':'');if(item&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.objective.setText('OBJECTIVE  •  The house holds pieces of Ray’s past');this.showDialogue('Ray',item.line);}else if(atExit&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.scene.start('IsometricFrosthollowScene');}}
+}const item=this.nearby();const atExit=gridDistance(this.playerGrid,EXIT)<1.0;this.prompt.setText(item?'E  •  Inspect '+item.label:atExit?'E  •  Leave the house':'');if(item&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.objective.setText('OBJECTIVE  •  The house holds pieces of Ray’s past');this.showDialogue('Ray',item.line);}else if(atExit&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.scene.start('IsometricFrosthollowScene');}}
 }

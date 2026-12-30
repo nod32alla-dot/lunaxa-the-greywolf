@@ -5,7 +5,7 @@ const select=document.querySelector<HTMLSelectElement>('#asset')!,stats=document
 const origin={x:550,y:90},unit=32,half=16;let serial=0,selected=0,showCollision=true,drag:Asset|null=null;
 const colors:Record<AssetKind,string>={table:'#98734b',chair:'#b58a57',hearth:'#65716a',cabinet:'#78563d',plant:'#587b51',ray:'#c4b5a0'};
 const labels:Record<AssetKind,string>={table:'Dining table',chair:'Chair',hearth:'Hearth',cabinet:'Cabinet',plant:'Plant',ray:'Ray reference'};
-function make(kind:AssetKind,x:number,y:number):Asset{const s=ASSET_SPECS[kind];return{numericId:++serial,id:kind+'-'+serial,kind,position:{x,y},footprint:{width:s.width,depth:s.depth},height:s.height,pivot:'ground-center',rotation:0,solid:s.solid,interactionAnchors:[]}}
+function make(kind:AssetKind,x:number,y:number):Asset{const s=ASSET_SPECS[kind];return{numericId:++serial,id:kind+'-'+serial,kind,position:{x,y},footprint:{width:s.width,depth:s.depth},height:s.height,pivot:'footprint-origin',rotation:0,solid:s.solid,interactionAnchors:[]}}
 let assets:Asset[]=[make('table',7,5),make('chair',5,6),make('chair',10,6),make('hearth',2,2),make('cabinet',11,2),make('plant',2,7),make('ray',7,7)];
 function p(x:number,y:number,z=0){return{x:origin.x+(x-y)*unit,y:origin.y+(x+y)*half-z*unit}}
 function poly(points:{x:number;y:number}[],fill:string,stroke='#26342e'){ctx.beginPath();points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.stroke()}

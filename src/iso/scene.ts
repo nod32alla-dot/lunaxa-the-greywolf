@@ -10,6 +10,8 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
   private map!: Phaser.Tilemaps.Tilemap;
   private origin = { ...ISO_ORIGIN };
   private player!: Phaser.GameObjects.Image;
+  private playerMoving = false;
+  private playerDirection: 'front' | 'back' | 'side' = 'front';
   private playerGrid: GridPoint = { ...START_POSITION };
   private npcs: Npc[] = [
     { id: 'edrin', name: 'Edrin', position: EDRIN_POSITION, texture: 'edrin-iso' },
@@ -35,7 +37,9 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     this.load.image('mattson-house-iso', '/assets/iso/mattson-house.svg');
     this.load.image('oak-iso', '/assets/iso/oak.svg');
     this.load.image('well-iso', '/assets/iso/well.svg');
-    this.load.image('ray-iso', '/assets/iso/ray.svg');
+    this.load.image('ray-front', '/assets/iso/ray-front.svg');
+    this.load.image('ray-back', '/assets/iso/ray-back.svg');
+    this.load.image('ray-side', '/assets/iso/ray-side.svg');
     this.load.image('edrin-iso', '/assets/iso/edrin.svg');
     this.load.image('mara-iso', '/assets/iso/mara.svg');
     this.load.image('fence-iso', '/assets/iso/fence.svg');
@@ -57,7 +61,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     this.createProps();
     this.createNpcs();
     const start = gridToScreen(this.playerGrid, this.origin);
-    this.player = this.add.image(start.x, start.y, 'ray-iso').setOrigin(0.5, 0.9).setDepth(100 + start.y);
+    this.player = this.add.image(start.x, start.y, 'ray-front').setOrigin(0.5, 0.92).setScale(1.12).setDepth(100 + start.y);
     this.cameras.main.setBounds(0, 0, 1280, 720);
     this.cameras.main.setZoom(1.12);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
@@ -181,12 +185,19 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     const colAxis = (down ? 1 : 0) - (up ? 1 : 0);
     const rowAxis = (right ? 1 : 0) - (left ? 1 : 0);
     const vector = normalizeGridVector(colAxis, rowAxis);
-    if (vector.col !== 0 || vector.row !== 0) {
+    this.playerMoving = vector.col !== 0 || vector.row !== 0;
+    if (this.playerMoving) {
       const delta = { col: vector.col * this.moveSpeed * dt, row: vector.row * this.moveSpeed * dt };
       this.playerGrid = moveWithGridCollision({ width: FROSTHOLLOW_SIZE.width, height: FROSTHOLLOW_SIZE.height, blocked: this.blocked }, this.playerGrid, delta, 0.18);
       const movingPoint = gridToScreen(this.playerGrid, this.origin);
       this.player.setPosition(movingPoint.x, movingPoint.y);
-      this.player.setFlipX(vector.col < 0);
+      const direction = Math.abs(vector.col) > Math.abs(vector.row) ? (vector.col > 0 ? 'front' : 'back') : 'side';
+      if (direction !== this.playerDirection) {
+        this.playerDirection = direction;
+        this.player.setTexture(direction === 'side' ? 'ray-side' : direction === 'back' ? 'ray-back' : 'ray-front');
+      }
+      this.player.setFlipX(vector.row < 0 && direction === 'side');
+      this.player.y += this.playerMoving ? Math.sin(_time / 105) * 0.35 : 0;
       this.player.setDepth(100 + movingPoint.y);
     }
     const npc = this.nearestNpc();

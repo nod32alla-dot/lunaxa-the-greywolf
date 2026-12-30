@@ -12,6 +12,8 @@
 - Action animations have priority over movement and return to idle/walk after completion.
 - Replaced Ray's geometric placeholder with the sprite while preserving the player container, camera follow, collision movement and depth sorting.
 - Added regression coverage for frame dimensions, frame count, six-state/four-direction contract and palette.
+- Added a four-sprite enemy atlas for forest slime, skeleton, wolf, and crypt guardian silhouettes; connected it to enemy spawning.
+- Routed enemy hit-flash feedback to the visible sprite rather than the now-hidden geometric placeholder.
 
 ## Verification
 
@@ -27,7 +29,7 @@ Keep Ray's established identity: ash-brown hair, weathered steel-blue mantle, ch
 ## Remaining work
 
 - Refine the first-pass sprite silhouettes and facing-specific poses after visual review.
-- Produce NPC and enemy sprite sheets.
+- Replace the existing static NPC portraits with consistent directional/animated character sprites.
 - Replace placeholder forest, village, cavern and ruin terrain/props in small reviewable batches.
 - Add hit effects, directional sword arcs and environmental animation assets.
 - Run the built renderer in a browser and inspect sprite scale, pivots, sorting and animation transitions.

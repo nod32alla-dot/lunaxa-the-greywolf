@@ -12,7 +12,7 @@ export type Save = {
   inventory: Item[]; equipped: Record<Slot, string>;
   materials: Record<string, number>; skills: Record<string, number>;
   quest: 'available' | 'investigating' | 'choice' | 'resolved';
-  questChoice: string; reputation: Record<string, number>;
+  questChoice: string; reputation: Record<string, number>; npcTrust: Record<string, number>;
   flags: Record<string, boolean>; bestLevel: number; contractKills: number; playerX: number; playerY: number;
   contractProgress: Record<string, PersistedContractProgress>;
 };
@@ -24,6 +24,7 @@ export const createFreshSave = (): Save => ({
   materials: { 'Wolf Pelt': 0, 'Iron Ore': 0, 'Wild Herb': 0, 'Ancient Shard': 0 },
   skills: { edge: 0, quickstep: 0, tracker: 0, fieldcraft: 0 },
   quest: 'available', questChoice: '',
+  npcTrust: { Mara: 0, Edrin: 0, Tomas: 0, Sella: 0, Sentinel: 0 },
   reputation: { Mattsons: 0, Auvranes: 0, 'Royal Guard': 0, 'Arcane Custody': 0, Netherwingers: 0 },
   flags: {}, bestLevel: 1, contractKills: 0, playerX: 520, playerY: 720,
   contractProgress: {}
@@ -105,6 +106,7 @@ export function loadSave(serialized: string): Save {
     quest,
     questChoice: typeof raw.questChoice === 'string' ? raw.questChoice : '',
     reputation: numericRecord(raw.reputation, defaults.reputation),
+    npcTrust: numericRecord(raw.npcTrust, defaults.npcTrust),
     flags,
     bestLevel: finite(raw.bestLevel, defaults.bestLevel, 1),
     contractKills: finite(raw.contractKills, defaults.contractKills),

@@ -10,6 +10,7 @@ test('fresh save starts at level one with the canonical faction records', () => 
     'Auvranes', 'Arcane Custody', 'Mattsons', 'Netherwingers', 'Royal Guard'
   ].sort());
   assert.deepEqual(save.contractProgress, {});
+  assert.deepEqual(save.npcTrust, { Mara: 0, Edrin: 0, Tomas: 0, Sella: 0, Sentinel: 0 });
 });
 
 test('invalid JSON safely falls back to a fresh save', () => {
@@ -76,4 +77,14 @@ test('player position persists and invalid coordinates fall back safely', () => 
   const invalid = loadSave(JSON.stringify({ playerX: -500, playerY: 'north' }));
   assert.equal(invalid.playerX, 13);
   assert.equal(invalid.playerY, 720);
+});
+
+
+test('NPC trust survives save loading and invalid scores are discarded', () => {
+  const save = loadSave(JSON.stringify({ npcTrust: { Mara: 18, Tomas: 42, Unknown: 'high', Sella: 140 } }));
+  assert.equal(save.npcTrust.Mara, 18);
+  assert.equal(save.npcTrust.Tomas, 42);
+  assert.equal(save.npcTrust.Sella, 140);
+  assert.equal(save.npcTrust.Edrin, 0);
+  assert.equal(save.npcTrust.Unknown, undefined);
 });

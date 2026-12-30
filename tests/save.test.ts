@@ -47,3 +47,14 @@ test('valid inventory and equipment survive save loading', () => {
   assert.equal(save.inventory.length, 1);
   assert.equal(save.equipped.weapon, 'blade-1');
 });
+
+test('player position persists and invalid coordinates fall back safely', () => {
+  const save = createFreshSave();
+  save.playerX = 1450; save.playerY = 1320;
+  const restored = loadSave(JSON.stringify(save));
+  assert.equal(restored.playerX, 1450);
+  assert.equal(restored.playerY, 1320);
+  const invalid = loadSave(JSON.stringify({ playerX: -500, playerY: 'north' }));
+  assert.equal(invalid.playerX, 13);
+  assert.equal(invalid.playerY, 720);
+});

@@ -1,9 +1,6 @@
 name: Extract and normalise Lunaxa source
 
 on:
-  push:
-    branches:
-      - "redesign/multi-workstream-rebuild"
   workflow_dispatch:
 
 permissions:

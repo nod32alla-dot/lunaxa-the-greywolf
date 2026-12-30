@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { findSafePosition, moveWithCollisions } from '../src/player/movement';
-import { isMattsonHomeYard, MATTSON_HOME, mattsonHouseCollision } from '../src/world/home-site';
+import { isInsideMattsonHome, isMattsonHomeYard, MATTSON_HOME, MATTSON_INTERIOR, mattsonHouseCollision } from '../src/world/home-site';
+import { createFreshSave } from '../src/persistence/save';
 
 const bounds = { left: 0, top: 0, right: 2600, bottom: 1900 };
 
@@ -41,8 +42,6 @@ test('the front doorstep is outside the wall collision and reachable', () => {
   assert.ok(MATTSON_HOME.doorstep.y > collision.y + collision.height);
 });
 
-import { isInsideMattsonHome, MATTSON_INTERIOR } from '../src/world/home-site';
-
 test('Mattson interior spawn is inside the room and outside wall collision', () => {
   assert.equal(isInsideMattsonHome(MATTSON_INTERIOR.spawn), true);
   assert.deepEqual(findSafePosition(MATTSON_INTERIOR.spawn, 13, bounds, MATTSON_INTERIOR.walls), MATTSON_INTERIOR.spawn);
@@ -56,4 +55,10 @@ test('Mattson interior exit is reachable through the south doorway', () => {
 test('interior wall collision leaves a continuous central doorway', () => {
   const doorway = { x: MATTSON_INTERIOR.exit.x - 26, y: MATTSON_INTERIOR.exit.y - 8, width: 52, height: 16 };
   assert.equal(MATTSON_INTERIOR.walls.some(w => doorway.x < w.x + w.width && doorway.x + doorway.width > w.x && doorway.y < w.y + w.height && doorway.y + doorway.height > w.y), false);
+});
+
+test('a fresh save starts inside the Mattson family home', () => {
+  const save = createFreshSave();
+  assert.deepEqual({ x: save.playerX, y: save.playerY }, MATTSON_INTERIOR.spawn);
+  assert.equal(isInsideMattsonHome({ x: save.playerX, y: save.playerY }), true);
 });

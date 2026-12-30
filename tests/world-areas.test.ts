@@ -20,3 +20,11 @@ test('travel graph keeps the forest as the main connector', () => {
   assert.equal(canTravel('whispering-wood', 'old-ruins'), true);
   assert.equal(canTravel('frosthollow', 'old-ruins'), false);
 });
+
+test('every region entry is inside its region and routes are reciprocal', () => {
+  for (const area of AREAS) {
+    assert.ok(area.entry.x >= area.bounds.left && area.entry.x <= area.bounds.right);
+    assert.ok(area.entry.y >= area.bounds.top && area.entry.y <= area.bounds.bottom);
+    for (const exit of area.exits) assert.equal(canTravel(exit, area.id), true);
+  }
+});

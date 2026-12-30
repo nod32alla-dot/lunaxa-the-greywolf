@@ -20,6 +20,7 @@ export class MattsonInteriorScene extends Phaser.Scene {
   private objective!: Phaser.GameObjects.Text;
   private dialogue?: Phaser.GameObjects.Container;
   private moveSpeed = 2.65;
+  private readonly playerRenderScale = 0.56;
   private objects: StoryObject[] = [
     { id: 'portrait', label: 'family portrait', at: { col: 4.5, row: 2.5 }, line: 'The Mattson family portrait. Ray is there, younger and solemn, standing between the people who chose to call him their own. The frame has been dusted recently.' },
     { id: 'letter', label: 'old letter', at: { col: 7.5, row: 2.5 }, line: 'A folded letter, its edges softened by years. The handwriting is familiar, but the last lines have been crossed out. Someone did not want this message read.' },
@@ -30,7 +31,7 @@ export class MattsonInteriorScene extends Phaser.Scene {
   create(): void {
     this.cameras.main.setBackgroundColor('#1b211d'); this.drawRoom(); this.drawFurniture(); this.drawStoryObjects();
     const p = gridToScreen(this.playerGrid, ORIGIN);
-    this.player = this.add.image(p.x, p.y, 'ray-int-front').setOrigin(0.5, 0.92).setScale(0.56).setDepth(1000 + p.y);
+    this.player = this.add.image(p.x, p.y, 'ray-int-front').setOrigin(0.5, 0.92).setScale(this.playerRenderScale).setDepth(1000 + p.y);
     this.cursors = this.input.keyboard!.createCursorKeys();
     this.keys = this.input.keyboard!.addKeys('W,A,S,D,E,ESC') as Record<string, Phaser.Input.Keyboard.Key>;
     this.createHud(); this.cameras.main.setZoom(1.08); this.cameras.main.centerOn(640, 390);
@@ -70,5 +71,5 @@ export class MattsonInteriorScene extends Phaser.Scene {
       const direction = Math.abs(v.col) > Math.abs(v.row) ? (v.col > 0 ? 'front' : 'back') : 'side';
       if (direction !== this.playerDirection) { this.playerDirection = direction; this.player.setTexture(direction === 'side' ? 'ray-int-side' : direction === 'back' ? 'ray-int-back' : 'ray-int-front'); }
       this.player.setFlipX(v.row < 0 && direction === 'side');
-}const item=this.nearby();const atExit=gridDistance(this.playerGrid,EXIT)<1.0;this.prompt.setText(item?'E  •  Inspect '+item.label:atExit?'E  •  Leave the house':'');if(item&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.objective.setText('OBJECTIVE  •  The house holds pieces of Ray’s past');this.showDialogue('Ray',item.line);}else if(atExit&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.scene.start('IsometricFrosthollowScene');}}
+}const renderPoint=gridToScreen(this.playerGrid,ORIGIN);const moving=Boolean(this.keys.W.isDown||this.keys.A.isDown||this.keys.S.isDown||this.keys.D.isDown||this.cursors.up.isDown||this.cursors.down.isDown||this.cursors.left.isDown||this.cursors.right.isDown);const gait=moving?Math.sin(_time*0.018):Math.sin(_time*0.0028)*0.18;const bob=moving?Math.abs(gait)*1.35:gait*0.45;this.player.setPosition(renderPoint.x,renderPoint.y+bob).setScale(this.playerRenderScale,this.playerRenderScale*(1+(moving?gait*0.035:gait*0.012))).setDepth(1000+renderPoint.y);const item=this.nearby();const atExit=gridDistance(this.playerGrid,EXIT)<1.0;this.prompt.setText(item?'E  •  Inspect '+item.label:atExit?'E  •  Leave the house':'');if(item&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.objective.setText('OBJECTIVE  •  The house holds pieces of Ray’s past');this.showDialogue('Ray',item.line);}else if(atExit&&Phaser.Input.Keyboard.JustDown(this.keys.E)){this.scene.start('IsometricFrosthollowScene');}}
 }

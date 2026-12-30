@@ -195,8 +195,8 @@ class GameScene extends Phaser.Scene {
   makeMarker(x:number,y:number,t:string){const a=this.add.text(x,y,t,{fontFamily:'Georgia',fontSize:'25px',color:'#e9c878',stroke:'#25342c',strokeThickness:4}).setOrigin(.5);a.setDepth(y);this.world.add(a);this.tweens.add({targets:a,y:y-8,alpha:.55,yoyo:true,repeat:-1,duration:650})}
   makeActor(x:number,y:number,name:string,color:number,dark:number){const c=this.add.container(x,y);c.add([this.add.ellipse(0,15,29,13,0x14211c,.5),this.add.rectangle(0,9,18,21,dark),this.add.circle(0,-8,11,color).setStrokeStyle(2,0x252b25),this.add.rectangle(-3,25,7,13,0x40382e),this.add.rectangle(5,25,7,13,0x40382e),this.add.rectangle(13,6,9,6,0x9c9a86)]);c.setDepth(y+25);c.setData({name});return c}
   makeHero(){this.player=this.add.container(MATTSON_HOME.spawn.x,MATTSON_HOME.spawn.y);this.player.add(this.add.ellipse(0,16,30,12,0x14211c,.58));this.raySprite=this.add.sprite(0,20,'ray-directional',0).setOrigin(.5,1).setScale(1.55);this.player.add(this.raySprite);this.player.add(this.add.text(0,-72,'RAY',{fontFamily:'Georgia',fontSize:'12px',color:'#e6dbbd',stroke:'#18211e',strokeThickness:3}).setOrigin(.5));this.player.setData({name:'Ray'});this.world.add(this.player)}
-  populate(){this.makeNPC(755,755,'Mara','Quartermaster',0xd3a371);this.makeNPC(380,680,'Edrin','Village Elder',0xbeb49d);this.makeNPC(700,625,'Tomas','Blacksmith',0xa47c72);this.makeNPC(790,875,'Sella','Hunter',0x829f87);this.makeNPC(860,700,'Sentinel','Royal Guard',0x9da8b1);
-    this.makeTravelGate(800,800,'whispering-wood','The forest road');
+  populate(){this.makeNPC(755,755,'Mara','Quartermaster',0xd3a371);this.makeNPC(380,680,'Edrin','Village Elder',0xbeb49d);this.makeNPC(700,625,'Tomas','Blacksmith',0xa47c72);this.makeNPC(750,875,'Sella','Hunter',0x829f87);this.makeNPC(860,700,'Sentinel','Royal Guard',0x9da8b1);
+    this.makeTravelGate(520,960,'whispering-wood','The northern road');
     this.makeTravelGate(900,800,'frosthollow','Frosthollow road');
     this.makeTravelGate(1400,1000,'sunken-cavern','Sunken Cavern descent');
     this.makeTravelGate(1750,800,'old-ruins','Old Ruins passage');

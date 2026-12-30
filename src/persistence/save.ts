@@ -25,7 +25,7 @@ export const createFreshSave = (): Save => ({
   skills: { edge: 0, quickstep: 0, tracker: 0, fieldcraft: 0 },
   quest: 'available', questChoice: '',
   reputation: { Mattsons: 0, Auvranes: 0, 'Royal Guard': 0, 'Arcane Custody': 0, Netherwingers: 0 },
-  flags: {}, bestLevel: 1, contractKills: 0, playerX: 520, playerY: 720,
+  flags: {}, bestLevel: 1, contractKills: 0, playerX: 520, playerY: 1460,
   contractProgress: {}
 });
 const isRecord = (value: unknown): value is Record<string, unknown> =>

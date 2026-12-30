@@ -23,7 +23,7 @@ export type HomesteadProp = {
 export const HOMESTEAD_PROPS: readonly HomesteadProp[] = [
   { id: 'well', name: 'Old stone well', role: 'homestead-well', frame: 0, x: 650, y: 770, collision: { x: 625, y: 744, width: 50, height: 30 } },
   { id: 'firewood', name: 'Stacked firewood', role: 'homestead-firewood', frame: 1, x: 235, y: 790, collision: { x: 211, y: 772, width: 48, height: 18 } },
-  { id: 'noticeboard', name: 'Frosthollow noticeboard', role: 'homestead-noticeboard', frame: 2, x: 615, y: 875, collision: { x: 599, y: 840, width: 32, height: 30 } },
+  { id: 'noticeboard', name: 'Frosthollow noticeboard', role: 'homestead-noticeboard', frame: 2, x: 560, y: 875, collision: { x: 544, y: 840, width: 32, height: 30 } },
   { id: 'bench', name: 'Old oak bench', role: 'homestead-bench', frame: 3, x: 280, y: 940, collision: { x: 248, y: 920, width: 64, height: 20 } },
   { id: 'stores', name: 'Mattson stores chest', role: 'homestead-stores', frame: 4, x: 465, y: 830, collision: { x: 445, y: 812, width: 40, height: 18 } },
   { id: 'lantern', name: 'Homestead lantern', role: 'homestead-lantern', frame: 5, x: 700, y: 675, collision: { x: 692, y: 665, width: 16, height: 12 } }

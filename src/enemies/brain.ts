@@ -9,7 +9,7 @@ export function createEnemyBrain(): EnemyBrain { return { state: 'patrol', timer
 export function tickEnemyBrain(brain: EnemyBrain, distance: number, dt: number, healthRatio = 1, tuning?: EnemyTuning): EnemyDecision {
   const step = Math.max(0, Math.min(0.05, Number.isFinite(dt) ? dt : 0));
   const cfg: EnemyTuning = tuning ?? { preferredRange: 72, attackRange: 82, windup: 0.42, recovery: 0.65, style: 'hunter' };
-  const next = { ...brain, timer: Math.max(0, brain.timer - step), attackReady: false };
+  const remaining = Math.max(0, brain.timer - step);\n  const next = { ...brain, timer: remaining < 0.000001 ? 0 : remaining, attackReady: false };
   if (next.state === 'dead') return { brain: next, moveSpeed: 0, attackNow: false, telegraph: false };
   if (healthRatio <= 0) next.state = 'dead';
   else if (next.state === 'stagger') { if (next.timer === 0) { next.state = 'pursue'; next.timer = 0.15; } }

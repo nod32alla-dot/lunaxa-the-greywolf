@@ -33,5 +33,5 @@ test('the waystone resolves the old road’s direction but leaves the passage un
   });
   assert.equal(mystery.stage, 'descent-confirmed');
   assert.match(mystery.journal, /predates the present ruins/);
-  assert.match(mystery.nextLead, /remains unexplored/);
+  assert.match(mystery.nextLead, /align the three ancient runes/);
 });

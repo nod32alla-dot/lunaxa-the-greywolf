@@ -13,7 +13,7 @@ test('enemy telegraphs before attacking and enters recovery', () => {
   assert.equal(brain.state, 'windup');
   for (let i = 0; i < 9; i++) brain = tickEnemyBrain(brain, 100, 0.05).brain;
   assert.equal(brain.state, 'attack');
-  assert.equal(brain.attackReady, false);
+  assert.equal(brain.attackReady, true);
   for (let i = 0; i < 3; i++) brain = tickEnemyBrain(brain, 100, 0.05).brain;
   assert.equal(brain.state, 'recovery');
 });

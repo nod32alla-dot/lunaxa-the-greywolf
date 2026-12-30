@@ -1,20 +1,17 @@
 import Phaser from 'phaser';
 import './style.css';
 
-type Rarity = 'Common'|'Uncommon'|'Rare'|'Epic'|'Legendary'|'Mythic';
-type Slot = 'weapon'|'armour'|'charm';
-type Item = {id:string;name:string;slot:Slot;rarity:Rarity;damage?:number;defence?:number;crit?:number;bonus:string;value:number;desc:string};
-type Save = {level:number;xp:number;skillPoints:number;gold:number;health:number;maxHealth:number;attack:number;defence:number;inventory:Item[];equipped:Record<Slot,string>;materials:Record<string,number>;skills:Record<string,number>;quest:'available'|'investigating'|'choice'|'resolved';questChoice:string;reputation:Record<string,number>;flags:Record<string,boolean>;bestLevel:number;contractKills:number};
-const W=1280,H=720,WW=2600,WH=1900,KEY='lunaxa-save-v1';
+import { createFreshSave, loadSave, SAVE_KEY, type Item, type Rarity, type Save, type Slot } from './persistence/save';
+const W=1280,H=720,WW=2600,WH=1900,KEY=SAVE_KEY;
 const rarity:Record<Rarity,{color:number;weight:number}>={Common:{color:0xb9b8ae,weight:60},Uncommon:{color:0x69c58a,weight:23},Rare:{color:0x66a7ef,weight:11},Epic:{color:0xb18aea,weight:4.5},Legendary:{color:0xf0bd58,weight:1.3},Mythic:{color:0xef7168,weight:.2}};
-const fresh=():Save=>({level:1,xp:0,skillPoints:0,gold:35,health:100,maxHealth:100,attack:12,defence:1,inventory:[],equipped:{weapon:'',armour:'',charm:''},materials:{'Wolf Pelt':0,'Iron Ore':0,'Wild Herb':0,'Ancient Shard':0},skills:{edge:0,quickstep:0,tracker:0,fieldcraft:0},quest:'available',questChoice:'',reputation:{Mattsons:0,Auvranes:0,'Royal Guard':0,'Arcane Custody':0,Netherwingers:0},flags:{},bestLevel:1,contractKills:0});
+
 
 class GameScene extends Phaser.Scene {
-  save=fresh(); player!:Phaser.GameObjects.Container; world!:Phaser.GameObjects.Container; ui!:Phaser.GameObjects.Container; panel:Phaser.GameObjects.Container|null=null; hp!:Phaser.GameObjects.Graphics; xpbar!:Phaser.GameObjects.Graphics; toast!:Phaser.GameObjects.Text; questText!:Phaser.GameObjects.Text;
+  save=createFreshSave(); player!:Phaser.GameObjects.Container; world!:Phaser.GameObjects.Container; ui!:Phaser.GameObjects.Container; panel:Phaser.GameObjects.Container|null=null; hp!:Phaser.GameObjects.Graphics; xpbar!:Phaser.GameObjects.Graphics; toast!:Phaser.GameObjects.Text; questText!:Phaser.GameObjects.Text;
   cursors!:Phaser.Types.Input.Keyboard.CursorKeys; keys!:Record<string,Phaser.Input.Keyboard.Key>; enemies:Phaser.GameObjects.Container[]=[]; npcs:Phaser.GameObjects.Container[]=[]; pickups:Phaser.GameObjects.Container[]=[]; interactables:Phaser.GameObjects.Container[]=[];
   timePlayed=0;lastAttack=-9;lastDodge=-9;invulnerable=0;facing='down';locked=false;empoweredStrike=false;hudStats!:Phaser.GameObjects.Text;hudLevel!:Phaser.GameObjects.Text;mobileVector=new Phaser.Math.Vector2();touchGroup!:Phaser.GameObjects.Container;contractKills=0;
   constructor(){super('GameScene')}
-  create(){try{const s=localStorage.getItem(KEY);if(s)this.save={...fresh(),...JSON.parse(s)}}catch{this.save=fresh()}
+  create(){try{const s=localStorage.getItem(KEY);if(s)this.save=loadSave(s)}catch{this.save=createFreshSave()}
     this.makeTextures();this.world=this.add.container(0,0);this.makeWorld();this.makeHero();this.cameras.main.setBounds(0,0,WW,WH);this.cameras.main.startFollow(this.player,true,.09,.09);this.cameras.main.setZoom(1.15);this.cameras.main.setDeadzone(90,70);
     this.physics.world.setBounds(0,0,WW,WH);this.cursors=this.input.keyboard!.createCursorKeys();this.keys=this.input.keyboard!.addKeys('W,A,S,D,SPACE,K,E,I,C,J,M,ESC,SHIFT,ONE,TWO,THREE') as Record<string,Phaser.Input.Keyboard.Key>;
     this.makeHUD();this.makeTouch();this.populate();this.contractKills=this.save.contractKills||0;this.bindKeys();this.spawnEnemy(1020,850,1);this.spawnEnemy(1280,610,1);this.spawnEnemy(1510,1050,2);this.spawnEnemy(1740,1180,2);this.time.addEvent({delay:11000,loop:true,callback:()=>{if(this.enemies.length<6)this.spawnEnemy(1110+Math.random()*700,850+Math.random()*500,Math.random()<.7?1:2)}});

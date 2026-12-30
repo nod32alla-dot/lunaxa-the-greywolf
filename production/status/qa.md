@@ -29,7 +29,7 @@
 - `src/qa/diagnostics.ts`: `d75579f`
 - `tests/playtest-diagnostics.test.ts`: `17e10f2`
 - Gated diagnostics/test-hook scene integration: `f7fd265`; CI run `52654426691`: success.
-- Renderer artifact upload is configured in `.github/workflows/redesign-verify.yml` (commit `c1dde34`).
+- Renderer artifact upload is configured in `.github/workflows/redesign-verify.yml` (commit `c1dde34`). CI run `52654667636` succeeded including the upload step and produced `lunaxa-renderer-c1dde34cad42235cf61444b124e97f9f85443f70` (about 2.13 MB). [Run and artifact](https://github.com/nod32alla-dot/lunaxa-the-greywolf/actions/runs/52654667636).
 - Native Windows installer/portable packaging is configured in `.github/workflows/windows-package.yml` (commit `3bb4cc1`); manual/tagged run still required.
 
 ## Next handoff

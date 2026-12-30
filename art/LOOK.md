@@ -19,6 +19,18 @@
 Do not call the current code-drawn actor sprites final character art. They are functional stand-ins until the dedicated sprite-sheet pass.
 
 
+## Mattson House — opening landmark asset contract
+- **Camera grammar:** oblique top-down / 3⁄4 RPG view; visible roof plane, south-facing timber-and-stone façade, readable porch and upright actors. Do not mix isometric props into this projection.
+- **House sprite:** 352×256 native pixels, transparent canvas, origin at bottom-centre. Align major edges to an 8 px construction grid; use deliberate 4 px clusters only for small features. Draw one building per asset, not a full scene.
+- **Character relationship:** Ray and the NPC atlas read at roughly 60–62 world pixels high. The house should be about 5.7 character-heights wide and 4.1 character-heights tall, without changing actor scale.
+- **Materials and ramps:** shared near-black evergreen `#1c2b27`; roof slate-pine `#35473f → #556257`; weathered timber `#46372c → #8b6845`; cold stone `#4e5a53 → #8b9181`; limewash `#9c906f → #c5b58c`; warm window amber `#b77d43 → #e1b66d`. Keep the same overcast northern key and reserve amber for windows, lamps and quest cues.
+- **Construction:** hard pixel edges, no antialiasing, no gradients, no painterly texture, no random speckle, no smooth glow, no tiny decorative text. Use 2–3 px cluster groupings, broad value shapes and selective dark outlines only where needed.
+- **Gameplay contract:** collision covers the front wall/foundation, not the roof silhouette; the centered doorstep and southern approach remain walkable. The building is depth-sorted from its bottom edge so Ray can pass behind it from the north and in front from the south.
+- **Opening composition:** the house is the dominant landmark; its stone path leads to the courtyard gate. The garden beds, woodpile, bench and courtyard NPCs frame the approach rather than compete with the building.
+
+## Production prompts
+See [prompts/mattson-house.md](prompts/mattson-house.md) for the reusable project style prompt, house sprite prompt and playable courtyard-map prompt.
+
 ## Mattson House opening — scale and motion checks
 - The starting view is composed around one focal building: the Mattson family house, its front path and enclosed courtyard.
 - Ray's 32×40 directional frames render at a consistent 1.55 scale (about 62 world pixels high). The 64×64 NPC atlas frames render at 0.94 (about 60 world pixels high). The difference compensates for the source-frame padding rather than changing character stature.

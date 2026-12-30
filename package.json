@@ -9,7 +9,7 @@
     "start": "electron .",
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "dist:win": "npm run typecheck && npm test && npm run build && electron-builder --win nsis portable",
+    "dist:win": "npm run typecheck && npm test && npm run build && electron-builder --win nsis portable --publish never",
     "dist:dir": "npm run typecheck && npm test && npm run build && electron-builder --dir",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/**/*.test.ts"

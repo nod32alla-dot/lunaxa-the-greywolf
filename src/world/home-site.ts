@@ -5,7 +5,7 @@ import { isInsideIsometricRoom } from './isometric';
 export const MATTSON_INTERIOR = {
   bounds: { left: 300, top: 1190, right: 740, bottom: 1590 },
   spawn: { x: 470, y: 1415 },
-  exit: { x: 520, y: 1510 },
+  exit: { x: 657, y: 1527 },
   note: { x: 520, y: 1382 },
   portrait: { x: 520, y: 1255 },
   blade: { x: 390, y: 1430 },

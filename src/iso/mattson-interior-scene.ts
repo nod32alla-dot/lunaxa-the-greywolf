@@ -7,7 +7,7 @@ const ORIGIN = { x: 640, y: 170 };
 const START: GridPoint = { col: 5.5, row: 6.4 };
 const EXIT: GridPoint = { col: 5.5, row: 7.05 };
 const BLOCKED = new Set<string>(['0,0','1,0','2,0','3,0','4,0','5,0','6,0','7,0','8,0','9,0','10,0','11,0','0,1','11,1','0,2','11,2','0,3','11,3','0,4','11,4','0,5','11,5','0,6','11,6','0,7','1,7','2,7','3,7','4,7','6,7','7,7','8,7','9,7','10,7','11,7','2,1','3,1','8,1','9,1','2,2','3,2','8,2','9,2','2,4','3,4','8,3','9,3','8,4','9,4','2,5','3,5']);
-const grid: NavigationGrid = { width: SIZE.width, height: SIZE.height, blocked };
+const grid: NavigationGrid = { width: SIZE.width, height: SIZE.height, blocked: BLOCKED };
 type StoryObject = { id: 'portrait' | 'letter' | 'blade'; label: string; at: GridPoint; line: string };
 
 export class MattsonInteriorScene extends Phaser.Scene {

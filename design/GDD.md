@@ -286,3 +286,7 @@ Each milestone should end with something the player can actually do. Workstreams
 The repository already contains movement/collision, a combat phase controller, directional melee, dodge/invulnerability, enemy state/perception, four region definitions, travel, a hazard/puzzle/gathering layer, NPC routines, a main quest, a hunter contract, inventory/equipment/crafting/salvage, save validation, a touch layout and automated tests.
 
 The production-scale programme is actively adding deeper hit resolution, occlusion-aware enemy sight, chunk planning, reusable contract logic, asset contracts and QA budgets. It has **not** yet delivered separate authored region scenes, generated and integrated character sprites, a full skill tree, boss encounters, a complete campaign, actual phone acceptance or verified Windows release artifacts. These are planned work, not completed features.
+
+## Mattson House opening sequence
+New games begin inside Ray's childhood home in Frosthollow. The first beat is quiet and domestic: a note from Edrin rests on the table, the family portrait and Ray's old training blade can be inspected, and the south-facing front door leads to the courtyard. Outside, Edrin introduces the next story beat before Ray meets Mara and the existing *The Last Passenger* quest begins. Existing saves keep their stored outdoor position; the interior is entered through the exterior front door. The room uses separate collision, furniture, actor-depth and doorway layers rather than a flattened background.
+

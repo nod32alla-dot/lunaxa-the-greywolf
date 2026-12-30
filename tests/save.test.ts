@@ -5,6 +5,7 @@ import { createFreshSave, loadSave } from '../src/persistence/save';
 test('fresh save starts at level one with the canonical faction records', () => {
   const save = createFreshSave();
   assert.equal(save.level, 1);
+  assert.deepEqual({ x: save.playerX, y: save.playerY }, { x: 420, y: 760 });
   assert.equal(save.health, save.maxHealth);
   assert.deepEqual(Object.keys(save.reputation).sort(), [
     'Auvranes', 'Arcane Custody', 'Mattsons', 'Netherwingers', 'Royal Guard'
@@ -76,7 +77,7 @@ test('player position persists and invalid coordinates fall back safely', () => 
   assert.equal(restored.playerY, 1320);
   const invalid = loadSave(JSON.stringify({ playerX: -500, playerY: 'north' }));
   assert.equal(invalid.playerX, 13);
-  assert.equal(invalid.playerY, 720);
+  assert.equal(invalid.playerY, 760);
 });
 
 
@@ -87,4 +88,16 @@ test('NPC trust survives save loading and invalid scores are discarded', () => {
   assert.equal(save.npcTrust.Sella, 140);
   assert.equal(save.npcTrust.Edrin, 0);
   assert.equal(save.npcTrust.Unknown, undefined);
+});
+
+
+test('legacy unstarted Frosthollow saves migrate the original spawn to the homestead once', () => {
+  const migrated = loadSave(JSON.stringify({ quest: 'available', playerX: 520, playerY: 720 }));
+  assert.deepEqual({ x: migrated.playerX, y: migrated.playerY }, { x: 420, y: 760 });
+  assert.equal(migrated.flags.homesteadStartMigrated, true);
+});
+
+test('legacy saves already in progress keep their saved location', () => {
+  const migrated = loadSave(JSON.stringify({ quest: 'investigating', playerX: 1450, playerY: 1320 }));
+  assert.deepEqual({ x: migrated.playerX, y: migrated.playerY }, { x: 1450, y: 1320 });
 });

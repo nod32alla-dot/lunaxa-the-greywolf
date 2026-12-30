@@ -35,7 +35,7 @@ The following are fixed user-established canon and must not be silently rewritte
 - Ray left at 15, served four years in the military and obtained a hunter licence.
 - Established groups include the Mattsons, Netherwingers, Auvranes, Arcane Custody and Royal Guard.
 - Established characters include Princess Seraphine, Elizabeth (Lily), Eline, Derren (a noble using the Vale alias) and the Wattsons.
-- Frosthollow is an established location.
+- Frosthollow is an established location. The first playable opening is now centered on the Mattson family house within Frosthollow; this is a local starting-point decision, not a change to the wider canon.
 
 The current prototype's local disputes and prototype quests must not be treated as final revelations about the five-continent setting. Any new history, faction relationship, royal motive or major character appearance is provisional until canon review.
 
@@ -44,7 +44,7 @@ The current prototype's local disputes and prototype quests must not be treated 
 ### View and scale
 
 - Top-down 2D world with camera following Ray.
-- Pixel-art direction is defined in `art/LOOK.md`; the present code-drawn shapes are functional placeholders, not final character art.
+- Pixel-art direction is defined in `art/LOOK.md`; the present code-drawn shapes are functional placeholders, not final character art. The opening uses a measured Ray/NPC world-height pairing, and the Mattson House is the single architectural focal point of the starting view.
 - Actors are depth-sorted by vertical position where appropriate.
 - The world is currently represented in one large scene. Separate region scene data and bounded activation are planned.
 
@@ -132,7 +132,7 @@ Enemies should be distinguishable by behaviour, not just larger health totals or
 
 | Region | Current purpose | Danger |
 |---|---|---:|
-| Frosthollow | Safe settlement, NPCs, services and quest hub | 1 |
+| Frosthollow | Mattson family house, courtyard hub, NPCs, services and northern road | 1 |
 | Whispering Wood | Forest routes, gathering and hunter threats | 2 |
 | Sunken Cavern | Dangerous underground route, vent hazard and puzzle access | 3 |
 | Old Ruins | Investigation and evidence location | 3 |
@@ -155,7 +155,7 @@ The 10–14 region target for the first full campaign is a production planning e
 
 ### Current Frosthollow cast
 
-The current slice contains Mara, Edrin, Tomas, Sella and a Sentinel. Their current prototype functions are quartermaster, elder, blacksmith, hunter and Royal Guard presence respectively.
+The current slice contains Mara, Edrin, Tomas, Sella and a Sentinel. Their current prototype functions are quartermaster, elder, blacksmith, hunter and Royal Guard presence respectively. The opening gathers these roles around the Mattson House courtyard, with Edrin introducing Ray's return before Mara presents the caravan investigation.
 
 ### Narrative design rules
 
@@ -177,7 +177,7 @@ The current slice contains Mara, Edrin, Tomas, Sella and a Sentinel. Their curre
 
 ### Current narrative thread: The Last Passenger
 
-The current main quest begins with Mara, uses evidence/clue discovery around the eastern ruins, involves a watchtower dispatch and asks Ray to decide the dispatch's fate. The implementation has guarded acceptance, clue and resolution transitions. The story is still prototype content pending a full canon review.
+The opening begins with Ray's return to the Mattson family house at age twenty-two. Edrin reconnects him with the family home and the fifty-year Third Great Peace; Mara then introduces the missing-caravan investigation. The quest uses evidence/clue discovery around the eastern ruins, involves a watchtower dispatch and asks Ray to decide the dispatch's fate. The implementation has guarded acceptance, clue and resolution transitions. The story is still prototype content pending a full canon review.
 
 ### Current hunter contract: Woodland Clearance
 

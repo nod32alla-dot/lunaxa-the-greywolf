@@ -1,7 +1,7 @@
 export type AreaId = 'frosthollow' | 'whispering-wood' | 'sunken-cavern' | 'old-ruins' | 'buried-road';
 export type AreaDefinition = { id:AreaId; name:string; bounds:{left:number;top:number;right:number;bottom:number}; entry:{x:number;y:number}; exits:AreaId[]; danger:1|2|3; description:string };
 export const AREAS:readonly AreaDefinition[] = [
- {id:'frosthollow',name:'Frosthollow',bounds:{left:0,top:380,right:850,bottom:1200},entry:{x:520,y:720},exits:['whispering-wood'],danger:1,description:'A guarded settlement on the northern road.'},
+ {id:'frosthollow',name:'Frosthollow',bounds:{left:0,top:380,right:850,bottom:1200},entry:{x:420,y:760},exits:['whispering-wood'],danger:1,description:'The Mattson homestead anchors a guarded settlement on the northern road.'},
  {id:'whispering-wood',name:'Whispering Wood',bounds:{left:850,top:100,right:1800,bottom:1700},entry:{x:1000,y:400},exits:['frosthollow','sunken-cavern','old-ruins'],danger:2,description:'A dense forest crossed by old hunting tracks.'},
  {id:'sunken-cavern',name:'Sunken Cavern',bounds:{left:1450,top:1050,right:2070,bottom:1700},entry:{x:1550,y:1500},exits:['whispering-wood','old-ruins'],danger:3,description:'A cavern passage beneath the eastern ridge.'},
  {id:'old-ruins',name:'Old Ruins',bounds:{left:1780,top:350,right:2600,bottom:1200},entry:{x:2500,y:600},exits:['whispering-wood','sunken-cavern','buried-road'],danger:3,description:'A weathered ruin site beyond the forest.'},

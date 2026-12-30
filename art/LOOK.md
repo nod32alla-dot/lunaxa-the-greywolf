@@ -35,9 +35,9 @@ See [prompts/mattson-house.md](prompts/mattson-house.md) for the reusable projec
 ## Mattson House interior — playable opening
 - The first new-game spawn is inside the Mattson family home, not outside in the courtyard.
 - Interior footprint is 440×400 world pixels. Keep the floor, walls, furniture, props and actor on the same pixel grid and material ramps as the exterior.
-- The room is rendered from an original isometric pixel-art SVG scene, with timber floorboards, raised stone-and-timber walls, cross-braced windows, fireplace, central table, patterned rug, cabinets, portrait and domestic plants. Interactable anchors remain separate from the backdrop: Edrin’s note, family portrait, old training blade and front door.
-- Collision is limited to the room perimeter; furniture is currently walk-around scenery rather than invisible blockers. Keep a continuous south-facing doorway and a clear path from the spawn to the note and exit.
-- Ray is reparented into the room's depth-sorted layer. The isometric backdrop is a single illustrated plane with separate interaction anchors; full per-prop occlusion and true isometric movement projection remain future polish. The exterior scene remains separate and hidden while inside.
+- The room uses a 2:1 isometric pixel-art cutaway: diamond floor, raised rear walls, cross-braced windows, fireplace, central table, patterned rug, cabinets, portrait and domestic plants. The room's interactables are projected onto the same plane as its floor.
+- Ray's interior movement is projected onto the 2:1 isometric axes (screen X = (u−v)×0.7071; screen Y = (u+v)×0.35355). The exterior retains conventional 3/4 top-down movement. The room perimeter remains collision-bounded and the south doorway is kept open.
+- Ray is reparented into the room's depth-sorted layer. The interior backdrop remains a unified cutaway illustration, so prop-by-prop foreground occlusion and a modular tile-based furniture system are still outstanding; do not describe this as a fully modular isometric tileset.
 - Entering/exiting preserves the player's save position, restores the exterior camera bounds and does not alter the quest state. New saves begin inside; existing saved outdoor positions remain valid.
 
 ## Mattson House opening — scale and motion checks

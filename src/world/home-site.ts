@@ -3,7 +3,7 @@ import type { Rect, Point } from '../player/movement';
 /** Playable interior footprint for Ray's childhood home. */
 export const MATTSON_INTERIOR = {
   bounds: { left: 300, top: 1190, right: 740, bottom: 1590 },
-  spawn: { x: 520, y: 1460 },
+  spawn: { x: 470, y: 1415 },
   exit: { x: 520, y: 1542 },
   note: { x: 520, y: 1382 },
   portrait: { x: 520, y: 1255 },

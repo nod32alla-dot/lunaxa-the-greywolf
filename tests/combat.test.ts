@@ -15,6 +15,7 @@ test('attack follows startup, active and recovery phases', () => {
   assert.equal(combat.update(0.05).phase, 'recovery');
   assert.equal(combat.update(0.05).phase, 'recovery');
   assert.equal(combat.update(0.05).phase, 'recovery');
+  assert.equal(combat.update(0.05).phase, 'recovery');
   assert.equal(combat.update(0.05).phase, 'idle');
 });
 

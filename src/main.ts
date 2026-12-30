@@ -194,7 +194,7 @@ class GameScene extends Phaser.Scene {
       this.add.rectangle(520,1556,92,12,0x4b392d),
       this.add.rectangle(520,1548,72,8,0x94734c)
     ]);
-    for(let i=3;i<room.list.length;i++){const prop=room.list[i] as Phaser.GameObjects.GameObject&{y?:number};if(typeof prop.y==='number')prop.setDepth(prop.y+20)}
+    for(let i=3;i<room.list.length;i++){const prop=room.list[i] as any;if(typeof prop.y==='number'&&typeof prop.setDepth==='function')prop.setDepth(prop.y+20)}
     const seams=this.add.graphics();seams.lineStyle(2,0x7b6b50,.5);
     for(let y=1248;y<1540;y+=32)seams.lineBetween(342,y,698,y);
     for(let x=360;x<700;x+=64)seams.lineBetween(x,1248,x,1540);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isometricMovement, projectIsometricPoint } from '../src/world/isometric';
+import { clampIsometricRoom, isInsideIsometricRoom, isometricMovement, projectIsometricPoint } from '../src/world/isometric';
 
 test('isometric projection preserves the origin', () => {
   assert.deepEqual(projectIsometricPoint({ x: 520, y: 1390 }), { x: 520, y: 1390 });
@@ -22,4 +22,14 @@ test('cardinal controls map to the two diagonal isometric movement axes', () => 
   assert.ok(Math.abs(east.y - 0.35355339) < 1e-7);
   assert.ok(Math.abs(south.x + 0.70710678) < 1e-7);
   assert.ok(Math.abs(south.y - 0.35355339) < 1e-7);
+});
+
+
+test('isometric room clamp keeps Ray on the diamond floor', () => {
+  const outside = { x: 520, y: 1510 };
+  assert.equal(isInsideIsometricRoom(outside), false);
+  const clamped = clampIsometricRoom(outside);
+  assert.equal(isInsideIsometricRoom(clamped), true);
+  assert.ok(Math.abs(clamped.x - 520) < 1e-9);
+  assert.ok(Math.abs(clamped.y - 1487) < 1e-9);
 });

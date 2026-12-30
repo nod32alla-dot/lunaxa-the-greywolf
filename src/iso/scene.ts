@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { gridToScreen, gridDistance, isGridInside, normalizeGridVector, type GridPoint } from './iso-math';
+import { gridToScreen, gridDistance, normalizeGridVector, type GridPoint } from './iso-math';
+import { moveWithGridCollision, navigationKey } from './navigation';
 import { EDRIN_POSITION, FROSTHOLLOW_PROPS, FROSTHOLLOW_SIZE, ISO_ORIGIN, MARA_POSITION, START_POSITION } from './frosthollow-layout';
 
 type NpcId = 'edrin' | 'mara';
@@ -72,7 +73,7 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     }
   }
 
-  private cellKey(col: number, row: number): string { return `${Math.floor(col)},${Math.floor(row)}`; }
+  private cellKey(col: number, row: number): string { return navigationKey(Math.floor(col), Math.floor(row)); }
 
   private createProps(): void {
     for (const prop of FROSTHOLLOW_PROPS) {
@@ -181,10 +182,9 @@ export class IsometricFrosthollowScene extends Phaser.Scene {
     const rowAxis = (right ? 1 : 0) - (left ? 1 : 0);
     const vector = normalizeGridVector(colAxis, rowAxis);
     if (vector.col !== 0 || vector.row !== 0) {
-      const candidate = { col: this.playerGrid.col + vector.col * this.moveSpeed * dt, row: this.playerGrid.row + vector.row * this.moveSpeed * dt };
-      const cell = this.cellKey(candidate.col, candidate.row);
-      if (isGridInside(candidate, FROSTHOLLOW_SIZE.width, FROSTHOLLOW_SIZE.height) && !this.blocked.has(cell)) this.playerGrid = candidate;
-      const movingPoint = gridToScreen(this.playerGrid, ISO_ORIGIN);
+      const delta = { col: vector.col * this.moveSpeed * dt, row: vector.row * this.moveSpeed * dt };
+      this.playerGrid = moveWithGridCollision({ width: FROSTHOLLOW_SIZE.width, height: FROSTHOLLOW_SIZE.height, blocked: this.blocked }, this.playerGrid, delta, 0.18);
+      const movingPoint = gridToScreen(this.playerGrid, this.origin);
       this.player.setPosition(movingPoint.x, movingPoint.y);
       this.player.setFlipX(vector.col < 0);
       this.player.setDepth(100 + movingPoint.y);
